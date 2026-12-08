@@ -4,363 +4,425 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Michael Yin · Welcome aboard</title>
-<meta name="claude:search" content="A personal website styled as a dreamcore early-2000s in-flight safety briefing. Visitors watch a 45-second safety video on a seatback screen, read a boarding pass with background and route, browse projects that rise from a checkerboard floor, and find a call-attendant contact button. Sky gradients, clouds, navy and gold uniform colours, green exit signs.">
-<meta name="description" content="Michael (Baicheng) Yin. Software engineer at Slingshot AI, building Ash. Please give this website your full attention.">
+<meta name="claude:search" content="A personal website styled as a dreamcore, early-2000s in-flight safety briefing on a retro desktop floating above the clouds. Visitors watch a safety video on a CRT television, check a boarding pass, browse projects in a duty-free catalogue, read a safety card and press a call-attendant button. Pastel sky, checkerboard floor, VHS overlay, Windows 98 style windows, airline jokes.">
+<meta name="description" content="Michael (Baicheng) Yin. Software engineer at Slingshot AI. Your safety is my highest priority.">
 <meta property="og:title" content="Michael Yin · Welcome aboard">
-<meta property="og:description" content="Your safety is my highest priority.">
+<meta property="og:description" content="Please give this website your full attention.">
 <meta property="og:image" content="assets/poster.jpg">
-<meta name="theme-color" content="#3f8fe0">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313214a'/%3E%3Cpath d='M12 40h40M12 34h40' stroke='%23d9b44a' stroke-width='4'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#7fb2ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237fb2ff'/%3E%3Cpath d='M2 9h12L9 6V2L7 2v4L2 9zm4 1v3l2-1 2 1v-3z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
 <style>
+/* VOICE: deadpan cabin announcement, read by a sleepy VHS tape.
+   IDEA: a Windows 98 desktop floating in an endless sky; every window is an in-flight safety document.
+   PICTURE: CRT television playing the safety video, above a checkerboard floor that goes on forever.
+   COLOUR+TYPE: pastel sky blue, lavender, bubblegum glow; Win2000 title-bar navy; VT323 for OSD, Tahoma for reading.
+   LAYOUT: menubar at top, CRT hero, then stacked floating windows; footer with exits. */
 :root{
-  --sky-top:#2f7fd6; --sky-mid:#6fb0ee; --sky-low:#cfe6fb;
-  --navy:#13214a; --navy-2:#1d3170; --gold:#d9b44a;
-  --exit:#1fa84f; --ink:#0f1a36; --muted:#4a5b80;
-  --plastic:#eef2f7; --plastic-edge:#c5cfdc;
-  --tile-a:#cfe2f6; --tile-b:#8fb8e6;
-  --font: Frutiger, "Segoe UI", "Trebuchet MS", Verdana, Tahoma, sans-serif;
-  --mono: "Courier New", ui-monospace, Menlo, monospace;
+  --sky1:#5f9cff;--sky2:#a9c9ff;--lav:#e7d2ff;--pink:#ffd3ec;--haze:#fff6fb;
+  --tile-a:#eaf2ff;--tile-b:#9fc0ff;
+  --win:#eef1fb;--win2:#dfe4f4;--hi:#fff;--lo:#8a90a8;--dk:#3b3f55;
+  --title1:#0a246a;--title2:#a6caf0;
+  --ink:#1b1d33;--muted:#4b5170;--exit:#18a84a;--gold:#d9b44a;
+  --osd:"VT323",ui-monospace,"Courier New",monospace;
+  --ui:Tahoma,Verdana,"Segoe UI",sans-serif;
 }
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
-body{font-family:var(--font);color:var(--ink);background:var(--sky-low);overflow-x:hidden;line-height:1.5}
-a{color:inherit}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font:15px/1.5 var(--ui);color:var(--ink);background:var(--sky2);overflow-x:clip}
+a{color:#1b3fb8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
-/* ---------- the endless sky ---------- */
-.world{position:fixed;inset:0;z-index:-1;overflow:hidden;
-  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 38%,var(--sky-low) 58%,#e9f3fd 62%,var(--sky-low) 100%)}
-.cloudbank{position:absolute;left:-10%;right:-10%;top:46%;height:18vh;filter:blur(6px);opacity:.96}
-.cloudbank span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 55%,rgba(255,255,255,0) 72%)}
-.drift{animation:drift 120s linear infinite}
-@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-8%)}}
-.floor{position:absolute;left:-50%;right:-50%;top:60%;height:120vh;transform-origin:top center;
-  transform:perspective(420px) rotateX(62deg);
-  background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--tile-b) 0 50%) 0 0/110px 110px;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%)}
-.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 40%)}
-.bloom{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);mix-blend-mode:screen;pointer-events:none}
-.vhs{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;
-  background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+/* ===== the endless sky ===== */
+.world{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 30%,var(--lav) 48%,var(--pink) 56%,var(--haze) 60%,var(--tile-a) 100%)}
+.rainbow{position:absolute;left:50%;top:58%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);border-radius:50%;opacity:.28;filter:blur(10px);
+  background:radial-gradient(circle,transparent 44%,#ff9ad5 45%,#ffd48a 46.5%,#fff59a 48%,#a8f0b5 49.5%,#9ad0ff 51%,#c7a8ff 52.5%,transparent 54%)}
+.cloudbank{position:absolute;left:-10%;right:-10%;top:47%;height:16vh;filter:blur(7px);animation:drift 160s linear infinite}
+.cloudbank span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 52%,rgba(255,255,255,0) 72%)}
+.high{top:14%;height:10vh;opacity:.55;animation-duration:240s}
+@keyframes drift{to{transform:translateX(-10%)}}
+.floor{position:absolute;left:-60%;right:-60%;top:60%;height:120vh;transform-origin:top center;transform:perspective(360px) rotateX(64deg);
+  background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--tile-b) 0 50%) 0 0/120px 120px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 25%);mask-image:linear-gradient(180deg,transparent,#000 25%)}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,250,.85),rgba(255,255,255,0) 45%)}
+.sparkle{position:absolute;color:#fff;font-size:18px;text-shadow:0 0 8px #fff,0 0 16px #ffc4ea;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.ghost{position:absolute;font:22px var(--osd);color:rgba(255,255,255,.55);letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.8);animation:float 14s ease-in-out infinite;white-space:nowrap}
+@keyframes float{50%{transform:translateY(-14px)}}
 
-/* ---------- one navigation bar, located at the top ---------- */
-nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:6px;
-  padding:10px clamp(12px,3vw,32px);background:rgba(19,33,74,.92);backdrop-filter:blur(8px);
-  border-bottom:2px solid var(--gold);color:#fff}
-nav .name{font-weight:700;letter-spacing:.12em;font-size:14px;margin-right:auto;white-space:nowrap}
-nav .name small{display:block;font-weight:400;letter-spacing:.06em;font-size:10px;color:#b9c6e6}
-nav a.link{font-size:13px;text-decoration:none;padding:7px 11px;border-radius:999px;color:#e6ecfa;transition:background .2s}
-nav a.link:hover,nav a.link:focus-visible{background:rgba(255,255,255,.14);outline:none}
-nav a.exit{background:var(--exit);color:#fff;font-weight:700;display:flex;align-items:center;gap:6px}
-nav a.exit:hover{background:#25bf5b}
-.runner{width:14px;height:14px}
-@media (max-width:720px){nav a.link:not(.exit){display:none} nav .name small{display:none}}
-
-main{position:relative}
-section{padding:96px clamp(16px,5vw,48px) 56px;max-width:1080px;margin:0 auto}
-.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--navy-2);font-weight:700}
-h1,h2{color:var(--navy);font-weight:700;letter-spacing:-.01em}
-h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px}
-.lede{color:var(--muted);max-width:640px}
-
-/* ---------- hero / seatback screen ---------- */
-.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center;padding-top:110px}
-.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:.98;margin:10px 0 18px;text-shadow:0 2px 0 rgba(255,255,255,.6)}
-.hero p{font-size:18px;color:var(--navy-2);max-width:440px}
-.announce{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:12px;
-  background:rgba(255,255,255,.7);border:1px solid rgba(19,33,74,.15);font-size:14px;color:var(--navy)}
-.chime{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,180,74,.25);animation:pulse 2.4s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(217,180,74,0)}}
-.seatback{background:linear-gradient(180deg,#25366b,#101b3c);padding:18px 18px 26px;border-radius:26px;
-  box-shadow:0 30px 60px -20px rgba(15,26,54,.55),inset 0 2px 0 rgba(255,255,255,.15)}
-.screen{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:3px solid #050a1a}
-.screen video{width:100%;height:100%;display:block;object-fit:cover}
-.screen .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
-  background:linear-gradient(180deg,rgba(15,26,54,.05),rgba(15,26,54,.55));color:#fff;border:0;cursor:pointer;font:inherit}
-.play .btn{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
-  box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
-.play:hover .btn{transform:scale(1.07)}
-.play .btn::before{content:"";margin-left:6px;border-left:24px solid var(--navy);border-top:15px solid transparent;border-bottom:15px solid transparent}
-.play span{font-size:14px;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
-.seatback .tray{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#9fb0d8;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
-.tray i{display:inline-block;width:42px;height:6px;border-radius:3px;background:#0a1330;box-shadow:inset 0 1px 2px #000}
-@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:auto}}
-
-/* ---------- boarding pass ---------- */
-.pass{display:grid;grid-template-columns:1fr 240px;background:#fff;border-radius:18px;overflow:hidden;
-  box-shadow:0 24px 50px -24px rgba(15,26,54,.5);margin-top:26px}
-.pass .main{padding:26px 28px}
-.pass .head{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;
-  margin:-26px -28px 22px;padding:14px 28px;border-bottom:3px solid var(--gold)}
-.pass .head b{letter-spacing:.2em;font-size:13px}
-.pass .head span{font-size:12px;color:#b9c6e6;letter-spacing:.1em}
-.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px}
-.field label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
-.field div{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);text-transform:uppercase}
-.field.wide{grid-column:span 3}
-.field.wide div{text-transform:none;font-family:var(--font);font-weight:400;font-size:15px;color:var(--navy)}
-.route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-weight:700;font-size:15px}
-.route em{font-style:normal;color:var(--gold)}
-.stub{border-left:2px dashed var(--plastic-edge);padding:26px 22px;background:#f7f9fc;display:flex;flex-direction:column;justify-content:space-between}
-.stub .seat{font-family:var(--mono);font-size:44px;font-weight:700;color:var(--navy);line-height:1}
-.barcode{height:62px;margin-top:16px;background:repeating-linear-gradient(90deg,#0f1a36 0 2px,transparent 2px 4px,#0f1a36 4px 5px,transparent 5px 8px,#0f1a36 8px 11px,transparent 11px 12px)}
-@media (max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--plastic-edge)}.fields{grid-template-columns:1fr 1fr}.field.wide{grid-column:span 2}}
-
-/* ---------- projects: grey plastic boxes rising from the floor ---------- */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:28px}
-.box{position:relative;padding:22px 22px 20px;border-radius:16px;
-  background:linear-gradient(180deg,#fdfeff,var(--plastic) 60%,#e1e7ef);
-  border:1px solid var(--plastic-edge);box-shadow:0 2px 0 #fff inset,0 18px 30px -18px rgba(15,26,54,.45);
-  opacity:0;transform:translateY(60px) scale(.97);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
-.box.in{opacity:1;transform:none;animation:bob 6s ease-in-out infinite}
-.box:nth-child(2n).in{animation-delay:-2s}.box:nth-child(3n).in{animation-delay:-4s}
-@keyframes bob{50%{transform:translateY(-5px)}}
-.box h3{font-size:18px;color:var(--navy);margin-bottom:6px}
-.box p{font-size:14px;color:var(--muted)}
-.box .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.tag{font-size:11px;padding:3px 9px;border-radius:999px;background:#dfe9f7;color:var(--navy-2)}
-.tag.now{background:var(--navy);color:#fff}
-.tag.retired{background:#eee;color:#777}
-.box a.go{position:absolute;top:18px;right:18px;font-size:12px;text-decoration:none;color:var(--navy-2);border:1px solid var(--plastic-edge);padding:3px 9px;border-radius:999px;background:#fff}
-.box a.go:hover{background:var(--navy);color:#fff}
-@media (prefers-reduced-motion:reduce){.box{opacity:1;transform:none;transition:none}.box.in,.drift,.chime{animation:none}}
-
-/* ---------- safety card ---------- */
-.card{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
-.step{background:rgba(255,255,255,.82);border-radius:16px;padding:20px;border:1px solid rgba(19,33,74,.12)}
-.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;margin-bottom:10px}
-.step h3{font-size:16px;color:var(--navy);margin-bottom:4px}
-.step p{font-size:14px;color:var(--muted)}
-.pic{height:90px;border-radius:10px;margin-bottom:12px;display:grid;place-items:center;background:linear-gradient(180deg,#9fcaf4,#e6f2fd)}
-@media (max-width:760px){.card{grid-template-columns:1fr}}
-
-/* ---------- contact: call attendant ---------- */
-.panel{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:26px;background:linear-gradient(180deg,#e9edf3,#cfd7e2);
-  border-radius:22px;padding:26px 28px;border:1px solid #b8c3d2;box-shadow:inset 0 2px 0 #fff}
-.callbtn{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;
-  background:radial-gradient(circle at 40% 35%,#ffcf8a,#f08a1c 70%);border:5px solid #f4f6f9;box-shadow:0 8px 18px rgba(0,0,0,.25),0 0 0 2px #b8c3d2}
-.callbtn:active{transform:translateY(2px)}
-.panel .lights{display:flex;gap:14px}
-.light{width:54px;height:54px;border-radius:12px;background:#f4f6f9;border:1px solid #b8c3d2;display:grid;place-items:center}
-.links{display:flex;flex-direction:column;gap:6px;font-size:15px}
-.links a{color:var(--navy);font-weight:700}
-
-/* ---------- exits + footer ---------- */
-.exits{display:flex;gap:18px;justify-content:center;margin:30px 0 10px}
-.door{width:120px;height:190px;background:linear-gradient(90deg,#f4f6f9,#dfe5ee);border:2px solid #c5cfdc;border-radius:4px;position:relative;transition:box-shadow .3s}
-.door::before{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:#9aa7ba}
-.door .sign{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--exit);color:#fff;border-radius:4px;padding:3px 8px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
-.door:hover{box-shadow:0 0 50px 12px rgba(255,255,255,.95)}
-footer{text-align:center;padding:30px 16px 120px;color:var(--navy-2);font-size:14px}
-footer .bye{font-size:clamp(20px,3vw,28px);color:var(--navy);font-weight:700;margin-bottom:6px}
-
-/* ---------- cookie (oxygen) panel ---------- */
-.cookie{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:45;width:min(560px,calc(100% - 24px));
-  background:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;
-  box-shadow:0 20px 40px -12px rgba(15,26,54,.45);border:1px solid var(--plastic-edge);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
-.cookie.show{transform:translate(-50%,0)}
-.cookie .tube{width:3px;align-self:stretch;background:linear-gradient(180deg,rgba(143,184,230,.2),#8fb8e6)}
-.cookie p{font-size:13px;color:var(--muted);flex:1}
-.cookie b{color:var(--navy)}
-.cookie button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;background:var(--navy);color:#fff;white-space:nowrap}
-.cookie button.alt{background:#e7edf6;color:var(--navy)}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* ===== VHS layer ===== */
+.vhs{position:fixed;inset:0;z-index:60;pointer-events:none}
+.vhs::before{content:"";position:absolute;inset:0;opacity:.09;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+.vhs::after{content:"";position:absolute;inset:-50%;opacity:.07;animation:grain .6s steps(3) infinite;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+@keyframes grain{33%{transform:translate(-5%,3%)}66%{transform:translate(4%,-4%)}}
+.osd{position:fixed;z-index:61;pointer-events:none;font:26px var(--osd);color:#fff;text-shadow:2px 2px 0 rgba(0,0,0,.35),0 0 8px rgba(255,255,255,.7);letter-spacing:.04em}
+.osd.tl{top:96px;left:18px}.osd.br{bottom:14px;right:18px;text-align:right}
+.osd .blink{animation:blink 1.2s steps(1) infinite}@keyframes blink{50%{opacity:0}}
+@media (max-width:600px){.osd{display:none}}
+.shake{animation:shake .12s linear 8}
+@keyframes shake{25%{transform:translate(3px,-2px) rotate(.3deg)}75%{transform:translate(-3px,2px) rotate(-.3deg)}}
 </style>
 </head>
 <body>
 
 <div class="world" aria-hidden="true">
-  <div class="cloudbank drift" id="clouds"></div>
+  <div class="rainbow"></div>
+  <div class="cloudbank high" id="c2"></div>
+  <div class="cloudbank" id="c1"></div>
   <div class="floor"></div>
-  <div class="bloom"></div>
+  <i class="sparkle" style="left:12%;top:20%">✦</i><i class="sparkle" style="left:82%;top:12%;animation-delay:-1s">✦</i>
+  <i class="sparkle" style="left:66%;top:34%;animation-delay:-2s">✧</i><i class="sparkle" style="left:28%;top:40%;animation-delay:-.5s">✧</i>
+  <span class="ghost" style="left:6%;top:70%">do you remember this place?</span>
+  <span class="ghost" style="right:5%;top:80%;animation-delay:-6s">the clouds are still loading</span>
 </div>
 <div class="vhs" aria-hidden="true"></div>
+<div class="osd tl" aria-hidden="true"><span class="blink">▶</span> PLAY<br>SP</div>
+<div class="osd br" aria-hidden="true" id="stamp">--</div>
 
+<!-- ===== one navigation bar, located at the top ===== -->
+<style>
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:4px;flex-wrap:wrap;padding:5px 8px;
+  background:var(--win);border-bottom:2px solid var(--lo);box-shadow:inset 0 -1px 0 var(--hi),0 2px 12px rgba(60,40,120,.2)}
+.start{display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px;padding:5px 10px;margin-right:auto}
+.start b{font:22px/1 var(--osd);letter-spacing:.05em;color:var(--title1)}
+.bev{font:13px var(--ui);color:var(--ink);text-decoration:none;background:var(--win);padding:6px 11px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo)}
+.bev:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--lo)}
+.bev:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.bev.exit{background:var(--exit);color:#fff;font-weight:700}
+.belt{font:18px var(--osd);letter-spacing:.06em;background:#2a2a35;color:#555a70;padding:4px 10px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);cursor:pointer}
+.belt.on{color:#ffe27a;text-shadow:0 0 8px #ffb800}
+@media (max-width:820px){nav .hide{display:none}nav{flex-wrap:nowrap}.start{padding:5px 4px}}
+</style>
 <nav aria-label="Main">
-  <div class="name">MICHAEL YIN<small>Flight BY-2025 · London</small></div>
-  <a class="link" href="#welcome">Safety video</a>
-  <a class="link" href="#passenger">Passenger</a>
-  <a class="link" href="#projects">Projects</a>
-  <a class="link" href="#safety">Safety card</a>
-  <a class="link" href="#contact">Call attendant</a>
-  <a class="link exit" href="#exits" title="EU passengers, this way">
-    <svg class="runner" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="15" cy="4" r="2.4"/><path d="M13.5 7.5 9 9.6l-1.6 3.6 1.8.8 1.2-2.6 1.6-.6-1.8 5-3.6 3.4 1.4 1.4 4-3.8.8-2.2 2.2 2.2V22h2v-5.8l-2.6-2.6.9-2.6 1.3 1.6H19v-2h-2.4z"/></svg>
-    Exit (EU)
-  </a>
+  <div class="start"><b>MICHAEL YIN</b><span class="hide" style="color:var(--muted);font-weight:400">Flight BY-2025 · LHR → ☁</span></div>
+  <a class="bev hide" href="#ife">In-flight entertainment</a>
+  <a class="bev hide" href="#passenger">Boarding pass</a>
+  <a class="bev hide" href="#dutyfree">Duty free</a>
+  <a class="bev hide" href="#safety">Safety card</a>
+  <a class="bev hide" href="#contact">Call attendant</a>
+  <button class="belt" id="belt" title="Fasten seatbelt sign" aria-pressed="false">⚲<span class="hide"> FASTEN SEATBELT</span></button>
+  <a class="bev exit" href="#exits">🏃︎ Exit (EU)</a>
 </nav>
 
+<!-- ===== marquee ===== -->
+<style>
+.marquee{position:relative;margin-top:44px;overflow:hidden;background:var(--title1);color:#fff;font:21px/1.6 var(--osd);letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--gold)}
+.marquee span{display:inline-block;padding-left:100%;animation:mq 55s linear infinite}
+@keyframes mq{to{transform:translateX(-100%)}}
+@media (max-width:820px){.marquee{margin-top:46px}}
+</style>
+<div class="marquee" aria-label="Cabin announcements"><span>
+✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦
+</span></div>
+
 <main>
-  <section class="hero" id="welcome">
-    <div>
-      <div class="eyebrow">Welcome to this website</div>
-      <h1>Your safety is my highest priority.</h1>
-      <p>I'm Michael (Baicheng) Yin, a software engineer in London building AI therapy at Slingshot AI.</p>
-      <div class="announce"><i class="chime" aria-hidden="true"></i>Please give the following safety video your full attention.</div>
+<!-- ===== hero / CRT ===== -->
+<style>
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px);max-width:1180px;margin:0 auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:calc(100vh - 90px)}
+.kicker{font:24px var(--osd);color:var(--title1);letter-spacing:.06em}
+.hero h1{font:clamp(54px,8vw,104px)/.92 var(--osd);color:var(--title1);margin:6px 0 16px;text-wrap:balance;
+  text-shadow:-3px 0 rgba(255,40,140,.45),3px 0 rgba(0,190,255,.45),0 0 18px #fff,0 0 30px rgba(255,255,255,.9)}
+.hero p{font-size:17px;max-width:440px;color:#22264a}
+.pill{display:inline-flex;align-items:center;gap:10px;margin-top:18px;padding:8px 14px;background:rgba(255,255,255,.75);border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);font-size:14px}
+.crt{background:linear-gradient(160deg,#efe7d6,#cfc5b0);border-radius:28px 28px 22px 22px;padding:22px 22px 18px;
+  box-shadow:0 40px 60px -30px rgba(50,30,110,.6),inset 0 2px 0 #fff,inset 0 -6px 0 #b4a98f}
+.tube{position:relative;aspect-ratio:4/3;border-radius:24px/30px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 4px #2b2a26,0 0 0 6px #8f8673}
+.tube video{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(1.1) contrast(1.05)}
+.tube::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:repeating-linear-gradient(0deg,rgba(0,0,0,.18) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 45%,rgba(255,255,255,.12),rgba(0,0,0,.45) 100%)}
+.tube .play{position:absolute;inset:0;z-index:2;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;
+  background:rgba(10,20,60,.35);color:#fff;font:28px var(--osd);letter-spacing:.06em;text-shadow:0 0 10px #fff}
+.tube .play i{font-style:normal;font-size:64px;line-height:1}
+.knobs{display:flex;justify-content:space-between;align-items:center;margin-top:14px;font:18px var(--osd);color:#6b634f}
+.knobs .k{display:flex;gap:10px}.knobs .k i{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,#9c937c);box-shadow:0 2px 3px rgba(0,0,0,.3)}
+.led{width:8px;height:8px;border-radius:50%;background:#3cff7a;box-shadow:0 0 8px #3cff7a;display:inline-block;margin-right:6px}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:auto}}
+</style>
+<section class="band hero" id="ife">
+  <div>
+    <div class="kicker">WELCOME TO THIS WEBSITE</div>
+    <h1>Your safety is my highest priority.</h1>
+    <p>I'm Michael (Baicheng) Yin, a software engineer in London building AI therapy at Slingshot AI. Your captain today is also your cabin crew, your pilot and the person who wrote the CSS.</p>
+    <div class="pill">🔔︎ Please give the following safety video your full attention.</div>
+  </div>
+  <div class="crt">
+    <div class="tube">
+      <video id="sv" src="assets/safety-video.mp4" poster="assets/poster.jpg" preload="metadata" playsinline>
+        <track kind="captions" src="assets/captions.vtt" srclang="en" label="English" default>
+      </video>
+      <button class="play" id="playBtn" aria-label="Play the safety video"><i>▶</i>PRESS PLAY · 0:39</button>
     </div>
-    <div class="seatback">
-      <div class="screen">
-        <video id="sv" src="assets/safety-video.mp4" poster="assets/poster.jpg" preload="metadata" playsinline></video>
-        <button class="play" id="playBtn" aria-label="Play the safety video"><i class="btn"></i><span>Safety demonstration · 0:45</span></button>
-      </div>
-      <div class="tray"><span>Seat 1A</span><i></i><span>Volume ▲▼</span></div>
-    </div>
-  </section>
+    <div class="knobs"><span><i class="led"></i>CH 03 · SAFETY</span><span class="k"><i></i><i></i></span></div>
+  </div>
+</section>
 
-  <section id="passenger">
-    <div class="eyebrow">Passenger information</div>
-    <h2>Please check your boarding pass.</h2>
-    <p class="lede">The mission: help one billion people with AI therapy. It started with assistive tech for pupils at Richard Cloudesley School and has not landed since.</p>
+<!-- ===== shared window chrome ===== -->
+<style>
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),0 26px 40px -24px rgba(50,30,110,.55)}
+.tb{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;font-weight:700;font-size:13px}
+.tb span{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb button{width:22px;height:20px;font:700 12px/1 var(--ui);background:var(--win);color:#000;cursor:pointer;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.wb{padding:clamp(16px,3vw,28px)}
+.win h2{font:clamp(34px,5vw,50px)/1.02 var(--osd);color:var(--title1);margin-bottom:8px;text-wrap:balance}
+.lede{color:var(--muted);max-width:640px}
+.status{display:flex;gap:2px;padding:2px}.status div{flex:1;font-size:12px;color:var(--muted);padding:2px 6px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+</style>
 
-    <div class="pass">
-      <div class="main">
-        <div class="head"><b>BOARDING PASS</b><span>ECONOMY · PLUS · MINDS</span></div>
-        <div class="fields">
-          <div class="field"><label>Passenger</label><div>YIN / MICHAEL</div></div>
-          <div class="field"><label>Class</label><div>Software Eng</div></div>
-          <div class="field"><label>Operator</label><div>Slingshot AI</div></div>
-          <div class="field wide"><label>Route</label>
-            <div class="route">UCL CS ’25 <em>✈</em> SAMSARA <em>✈</em> SLINGSHOT AI <em>✈</em> 1,000,000,000 MINDS</div>
+<!-- ===== boarding pass ===== -->
+<style>
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 230px;background:#fff;margin-top:20px;border:1px solid #c9cde0}
+.pass .m{padding:20px 22px}
+.fields{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 20px}
+.f label{display:block;font-size:11px;color:var(--muted)}
+.f div{font:24px/1.1 var(--osd);text-transform:uppercase}
+.f.w{grid-column:1/-1}.f.w div{font:15px/1.5 var(--ui);text-transform:none}
+.route{font:24px var(--osd)!important;text-transform:uppercase!important}
+.route em{font-style:normal;color:#e0549b}
+.stub{border-left:2px dashed #b9bfd6;padding:20px;background:#f7f4ff;display:flex;flex-direction:column;gap:10px}
+.seat{font:64px/1 var(--osd);color:var(--title1)}
+.code{height:56px;margin-top:auto;background:repeating-linear-gradient(90deg,#1b1d33 0 2px,transparent 2px 4px,#1b1d33 4px 5px,transparent 5px 8px,#1b1d33 8px 11px,transparent 11px 12px)}
+@media (max-width:720px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed #b9bfd6}.fields{grid-template-columns:1fr 1fr}}
+</style>
+<section class="band" id="passenger">
+  <div class="win">
+    <div class="tb"><span>boarding_pass.exe</span><button aria-hidden="true" tabindex="-1">_</button><button aria-hidden="true" tabindex="-1">□</button><button aria-hidden="true" tabindex="-1">×</button></div>
+    <div class="wb">
+      <h2>Please check your boarding pass.</h2>
+      <p class="lede">Final destination: helping one billion people with AI therapy. It started with assistive tech for pupils at Richard Cloudesley School and the plane has not landed since.</p>
+      <div class="pass">
+        <div class="m">
+          <div class="fields">
+            <div class="f"><label>Passenger</label><div>Yin / Michael</div></div>
+            <div class="f"><label>Class</label><div>Software Eng</div></div>
+            <div class="f"><label>Operated by</label><div>Slingshot AI</div></div>
+            <div class="f w"><label>Route</label><div class="route">UCL CS ’25 <em>✈</em> Samsara <em>✈</em> Slingshot AI <em>✈</em> 1,000,000,000 minds</div></div>
+            <div class="f"><label>Meal</label><div>Chicken or pasta? Yes.</div></div>
+            <div class="f"><label>Baggage</label><div>2 trophies, 1 clarinet</div></div>
+            <div class="f"><label>Status</label><div>On time-ish</div></div>
+            <div class="f w"><label>Currently serving</label><div>Ash, the AI therapy product at a16z-backed Slingshot AI. Previously more than a year at Samsara, intern then full-time, with two internal hackathon wins.</div></div>
           </div>
-          <div class="field wide"><label>Currently serving</label><div>Ash, the AI therapy product at a16z-backed Slingshot AI. Previously more than a year at Samsara, intern then full-time, with two internal hackathon wins.</div></div>
+        </div>
+        <div class="stub">
+          <div class="f"><label>Seat</label></div><div class="seat">1A</div>
+          <div class="f"><label>Gate</label><div>LDN</div></div>
+          <div class="f"><label>Gate closes</label><div>When the PR merges</div></div>
+          <div class="code" aria-hidden="true"></div>
         </div>
       </div>
-      <div class="stub">
-        <div>
-          <div class="field"><label>Seat</label></div>
-          <div class="seat">1A</div>
-          <div class="field" style="margin-top:12px"><label>Gate</label><div>LDN</div></div>
-          <div class="field" style="margin-top:12px"><label>In-flight hobby</label><div>Clarinet</div></div>
+    </div>
+    <div class="status"><div>Boarding group: Zone 1,000,000,000</div><div>Upgrade requests: declined</div></div>
+  </div>
+</section>
+
+<!-- ===== duty free ===== -->
+<style>
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;margin-top:20px}
+.item{background:#fff;border:2px solid;border-color:var(--hi) var(--lo) var(--lo) var(--hi);padding:16px;position:relative;
+  opacity:0;transform:translateY(70px);transition:opacity .8s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.item.in{opacity:1;transform:none;animation:bob 7s ease-in-out infinite}
+.item:nth-child(2n).in{animation-delay:-2.3s}.item:nth-child(3n).in{animation-delay:-4.6s}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.item h3{font:30px/1 var(--osd);color:var(--title1);margin:4px 0 6px}
+.item p{font-size:14px;color:var(--muted)}
+.price{font:20px var(--osd);color:#e0549b;margin-top:10px}
+.sticker{position:absolute;top:-10px;right:10px;background:#fff36b;border:1px solid #c9b200;font:18px var(--osd);padding:0 8px;transform:rotate(4deg)}
+.sticker.lost{background:#ffd3ec;border-color:#e0549b}
+.item a{font-size:13px}
+</style>
+<section class="band" id="dutyfree">
+  <div class="win">
+    <div class="tb"><span>duty_free_catalogue.htm</span><button aria-hidden="true" tabindex="-1">_</button><button aria-hidden="true" tabindex="-1">□</button><button aria-hidden="true" tabindex="-1">×</button></div>
+    <div class="wb">
+      <h2>In the event of boredom, scroll down. Projects will appear automatically.</h2>
+      <p class="lede">Duty-free selection. All items are tax-free because none of them are for sale.</p>
+      <div class="grid">
+        <article class="item"><span class="sticker">NOW SERVING</span><h3>Ash</h3><p>AI therapy at Slingshot AI. The flagship route.</p><div class="price">Not for sale. Ask your therapist.</div></article>
+        <article class="item"><h3>SeeMenu</h3><p>iOS app that reads a menu and explains it with AI. Firebase, Cloud Run, Gemini. Shipped to the App Store.</p><div class="price">Recommended for “chicken or pasta” moments</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">View source ↗</a></article>
+        <article class="item"><h3>MotionInput EyeGaze</h3><p>Control a computer with your eyes, built at UCL for accessibility. Presented at Microsoft; MotionInput was covered by the BBC.</p><div class="price">Hands-free. Like the autopilot.</div></article>
+        <article class="item"><span class="sticker lost">LOST &amp; FOUND</span><h3>Calmify.ai</h3><p>A CBT chatbot from my UCL years. Retired. If found, please return to the crew.</p><div class="price">Last seen: 2025</div></article>
+        <article class="item"><h3>Swarmy</h3><p>A hackathon multi-agent system. Several agents, one shared problem, no one in the cockpit.</p><div class="price">Group booking</div><a href="https://github.com/Baicheng-MiQ/swarmy" target="_blank" rel="noopener">View source ↗</a></article>
+        <article class="item"><h3>TACO Pressure Index</h3><p>Serious data, unserious subject. An index for when policy U-turns become likely.</p><div class="price">Turbulence forecast included</div></article>
+        <article class="item"><span class="sticker">WINNER ×2</span><h3>MemoryHub &amp; Crash Heatmap</h3><p>Two Samsara internal hackathon winners.</p><div class="price">Trophies stowed in the overhead bin</div></article>
+      </div>
+    </div>
+    <div class="status"><div>7 objects</div><div>Prices include VAT, which is £0</div></div>
+  </div>
+</section>
+
+<!-- ===== safety card ===== -->
+<style>
+.card{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px;margin-top:20px}
+.step{background:#fff;border:1px solid #c9cde0;padding:14px}
+.pic{height:96px;display:grid;place-items:center;background:linear-gradient(180deg,#bcd5ff,var(--pink));margin-bottom:10px}
+.step h3{font:26px/1 var(--osd);color:var(--title1)}
+.step p{font-size:14px;color:var(--muted)}
+.n{font:20px var(--osd);color:#e0549b}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+</style>
+<section class="band" id="safety">
+  <div class="win">
+    <div class="tb"><span>safety_card.txt · please read before browsing</span><button aria-hidden="true" tabindex="-1">_</button><button aria-hidden="true" tabindex="-1">□</button><button aria-hidden="true" tabindex="-1">×</button></div>
+    <div class="wb">
+      <h2>This card is located in the seat pocket in front of you.</h2>
+      <div class="card">
+        <div class="step"><div class="pic" aria-hidden="true"><svg width="120" height="64" viewBox="0 0 120 64"><rect x="6" y="6" width="108" height="50" fill="#fff" stroke="#3b3f55"/><rect x="6" y="6" width="108" height="10" fill="#0a246a"/><path d="M68 30v18l4-4 3 7 3-1-3-7h6z" fill="#1b1d33"/></svg></div><div class="n">01</div><h3>Navigation</h3><p>This website has one navigation bar, located at the top. Please locate the link nearest you.</p></div>
+        <div class="step"><div class="pic" aria-hidden="true"><svg width="120" height="80" viewBox="0 0 120 80"><rect x="20" y="0" width="80" height="8" fill="#c9cde0"/><line x1="60" y1="8" x2="60" y2="36" stroke="#9fc0ff" stroke-width="2"/><circle cx="60" cy="50" r="15" fill="#c48a4a"/><circle cx="55" cy="45" r="2.5" fill="#5b3418"/><circle cx="66" cy="49" r="2.5" fill="#5b3418"/><circle cx="58" cy="57" r="2.5" fill="#5b3418"/></svg></div><div class="n">02</div><h3>Cookies</h3><p>This website sets zero cookies. Should one drop from the panel above, accept it before assisting others.</p></div>
+        <div class="step"><div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="56" y="10" width="8" height="40" fill="#3b3f55"/><rect x="20" y="50" width="80" height="12" fill="#3b3f55"/><circle cx="60" cy="8" r="7" fill="#3b3f55"/><rect x="40" y="38" width="40" height="8" fill="#9fc0ff"/></svg></div><div class="n">03</div><h3>Brace position</h3><p>In the event of a 404, lean forward and rest your head gently on the keyboard.</p></div>
+        <div class="step"><div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="26" y="18" width="22" height="46" fill="#fff" stroke="#3b3f55"/><rect x="72" y="18" width="22" height="46" fill="#fff" stroke="#3b3f55"/><rect x="29" y="6" width="16" height="8" fill="#18a84a"/><rect x="75" y="6" width="16" height="8" fill="#18a84a"/><path d="M60 66V44m-6 6 6-6 6 6" stroke="#6bdc7f" stroke-width="3" fill="none"/></svg></div><div class="n">04</div><h3>Exits</h3><p>If you are located in the European Union, please exit immediately. Exits are located at the top of your browser.</p></div>
+      </div>
+      <div class="tools">
+        <button class="bev" id="turb">⚠ Simulate turbulence</button>
+        <button class="bev" id="chimeBtn">🔔︎ Play cabin chime</button>
+        <button class="bev" id="oxy">Drop oxygen masks</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== call attendant ===== -->
+<style>
+.panel{display:flex;flex-wrap:wrap;align-items:center;gap:24px;margin-top:18px;background:linear-gradient(180deg,#f1f2f7,#d3d7e6);padding:20px;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.call{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;cursor:pointer;
+  background:radial-gradient(circle at 40% 35%,#ffd59a,#f08a1c 70%);border:5px solid #f4f6f9;box-shadow:0 8px 18px rgba(0,0,0,.25),0 0 0 2px #b8c3d2}
+.call:active{transform:translateY(2px)}
+.call.lit{box-shadow:0 0 30px 8px #ffb347,0 0 0 2px #b8c3d2}
+.reply{flex:1;min-width:220px}
+.reply .q{font:24px var(--osd);color:var(--title1)}
+.reply .small{font-size:13px;color:var(--muted)}
+</style>
+<section class="band" id="contact">
+  <div class="win">
+    <div class="tb"><span>call_attendant.exe</span><button aria-hidden="true" tabindex="-1">_</button><button aria-hidden="true" tabindex="-1">□</button><button aria-hidden="true" tabindex="-1">×</button></div>
+    <div class="wb">
+      <h2>Need assistance? Press the call button.</h2>
+      <div class="panel">
+        <button class="call" id="call" aria-label="Call the attendant"><svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg></button>
+        <div class="reply" aria-live="polite">
+          <div class="q" id="callMsg">An attendant will be with you shortly.</div>
+          <div>Fastest route: <a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">github.com/Baicheng-MiQ</a></div>
+          <div class="small">This call may be recorded for training purposes. It won't be.</div>
         </div>
-        <div class="barcode" aria-hidden="true"></div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
 
-  <section id="projects">
-    <div class="eyebrow">In the event of boredom</div>
-    <h2>Scroll down. Projects will appear automatically.</h2>
-    <div class="grid">
-      <article class="box">
-        <h3>Ash</h3>
-        <p>AI therapy at Slingshot AI. Engineering on the product that wants to change a billion minds.</p>
-        <div class="meta"><span class="tag now">Now</span><span class="tag">AI</span><span class="tag">Mental health</span></div>
-      </article>
-      <article class="box">
-        <a class="go" href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">Code ↗</a>
-        <h3>SeeMenu</h3>
-        <p>iOS app that reads a menu and explains it with AI. Firebase backend, Cloud Run, Gemini API, shipped to the App Store.</p>
-        <div class="meta"><span class="tag">iOS</span><span class="tag">Gemini</span><span class="tag">Cloud Run</span></div>
-      </article>
-      <article class="box">
-        <h3>MotionInput EyeGaze</h3>
-        <p>Eye-gaze computer control for accessibility, built at UCL. Presented at Microsoft; MotionInput was covered by the BBC.</p>
-        <div class="meta"><span class="tag">Accessibility</span><span class="tag">Computer vision</span><span class="tag">UCL</span></div>
-      </article>
-      <article class="box">
-        <h3>Calmify.ai</h3>
-        <p>A CBT chatbot from my UCL years. Now retired, but it is part of why I fly this route.</p>
-        <div class="meta"><span class="tag retired">Retired</span><span class="tag">CBT</span><span class="tag">LLM</span></div>
-      </article>
-      <article class="box">
-        <a class="go" href="https://github.com/Baicheng-MiQ/swarmy" target="_blank" rel="noopener">Code ↗</a>
-        <h3>Swarmy</h3>
-        <p>Multi-agent system built at a hackathon. Several agents, one shared problem.</p>
-        <div class="meta"><span class="tag">Agents</span><span class="tag">Hackathon</span></div>
-      </article>
-      <article class="box">
-        <h3>TACO Pressure Index</h3>
-        <p>Serious data, unserious subject. An index that measures when policy U-turns become likely.</p>
-        <div class="meta"><span class="tag">Data</span><span class="tag">Satire</span></div>
-      </article>
-      <article class="box">
-        <h3>MemoryHub &amp; Crash Heatmap</h3>
-        <p>Two Samsara internal hackathon winners.</p>
-        <div class="meta"><span class="tag">Samsara</span><span class="tag">Winner ×2</span></div>
-      </article>
-    </div>
-  </section>
-
-  <section id="safety">
-    <div class="eyebrow">Safety card · Please read before browsing</div>
-    <h2>Three things to know.</h2>
-    <div class="card">
-      <div class="step">
-        <div class="pic" aria-hidden="true"><svg width="120" height="60" viewBox="0 0 120 60"><rect x="6" y="8" width="108" height="46" rx="4" fill="#fff" stroke="#8fa3c4"/><rect x="6" y="8" width="108" height="10" rx="3" fill="#13214a"/><circle cx="14" cy="13" r="2" fill="#d9b44a"/><circle cx="21" cy="13" r="2" fill="#d9b44a"/><path d="M70 30v16l4-4 3 7 3-1-3-7h6z" fill="#13214a"/></svg></div>
-        <div class="n">1</div><h3>Navigation</h3><p>This website has one navigation bar, located at the top. Please locate the link nearest you.</p>
-      </div>
-      <div class="step">
-        <div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="20" y="2" width="80" height="8" fill="#c5cfdc"/><line x1="60" y1="10" x2="60" y2="34" stroke="#8fb8e6" stroke-width="2"/><circle cx="60" cy="46" r="14" fill="#c48a4a"/><circle cx="55" cy="42" r="2.5" fill="#5b3418"/><circle cx="65" cy="45" r="2.5" fill="#5b3418"/><circle cx="58" cy="52" r="2.5" fill="#5b3418"/></svg></div>
-        <div class="n">2</div><h3>Cookies</h3><p>This website sets no cookies. Should one drop from the panel above, please accept it before assisting others.</p>
-      </div>
-      <div class="step">
-        <div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="26" y="18" width="22" height="46" fill="#fff" stroke="#8fa3c4"/><rect x="72" y="18" width="22" height="46" fill="#fff" stroke="#8fa3c4"/><rect x="29" y="6" width="16" height="8" fill="#1fa84f"/><rect x="75" y="6" width="16" height="8" fill="#1fa84f"/><path d="M60 66V44m-6 6 6-6 6 6" stroke="#7bd36b" stroke-width="3" fill="none"/></svg></div>
-        <div class="n">3</div><h3>Exits</h3><p>If you are located in the European Union, please exit immediately. Exits are located at the top of your browser.</p>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="eyebrow">Need assistance?</div>
-    <h2>Press the call button.</h2>
-    <div class="panel">
-      <a class="callbtn" href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener" aria-label="Contact Michael on GitHub">
-        <svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg>
-      </a>
-      <div class="links">
-        <span>An attendant will be with you shortly.</span>
-        <a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">github.com/Baicheng-MiQ</a>
-      </div>
-      <div class="lights" aria-hidden="true">
-        <div class="light"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 3h6l-1 6h3l-6 12 1-8H8z" fill="#d9b44a"/></svg></div>
-        <div class="light"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#13214a" stroke-width="2"/><path d="M5 19 19 5" stroke="#c0392b" stroke-width="2.4"/></svg></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="exits">
-    <div class="exits" aria-hidden="true">
-      <div class="door"><div class="sign">EXIT</div></div>
-      <div class="door"><div class="sign">EXIT</div></div>
-    </div>
-  </section>
+<!-- ===== exits ===== -->
+<style>
+.exits{display:flex;gap:clamp(16px,6vw,60px);justify-content:center;padding-top:30px}
+.door{width:120px;height:196px;background:linear-gradient(90deg,#fbfcff,#dfe5f4);border:2px solid #c5cfdc;position:relative;transition:box-shadow .4s,background .4s}
+.door::before{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:#9aa7ba}
+.door .sign{position:absolute;top:-30px;left:50%;transform:translateX(-50%);background:var(--exit);color:#fff;padding:1px 8px;font:18px var(--osd);white-space:nowrap}
+.door:hover{background:#fff;box-shadow:0 0 70px 24px #fff}
+.door span{position:absolute;bottom:8px;left:0;right:0;text-align:center;font:16px var(--osd);color:var(--muted)}
+footer{text-align:center;padding:30px 16px 110px;color:#2b2f55}
+footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2px 0 rgba(255,40,140,.5),2px 0 rgba(0,190,255,.5),0 0 18px #fff;margin-bottom:12px}
+.badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:14px 0}
+.badge{font:17px var(--osd);padding:2px 8px;background:#000;color:#9dff9d;border:2px outset #ccc}
+.badge.b2{background:#ffd3ec;color:#a0205e}.badge.b3{background:#fff36b;color:#000}
+.counter{font:20px var(--osd);letter-spacing:.08em;background:#000;color:#ff5f5f;padding:2px 8px;display:inline-block}
+</style>
+<section class="band" id="exits" aria-label="Exits">
+  <div class="exits">
+    <div class="door" aria-hidden="true"><div class="sign">EXIT · EU</div><span>this way, please</span></div>
+    <div class="door" aria-hidden="true"><div class="sign">EXIT · ALSO EU</div><span>or this way</span></div>
+  </div>
+</section>
 </main>
 
 <footer>
   <div class="bye">Thank you for your attention. Enjoy your visit.</div>
-  <div>© <span id="yr"></span> Michael (Baicheng) Yin · London · No cookies were harmed in the making of this website.</div>
+  <div>You have been here for <span class="counter" id="visits">000000</span> seconds. You have been here before.</div>
+  <div class="badges"><span class="badge">BEST VIEWED IN IE6 @ 800×600</span><span class="badge b2">NO COOKIES INSIDE</span><span class="badge b3">⚠ UNDER CONSTRUCTION SINCE 2003</span></div>
+  <div style="font-size:13px">© <span id="yr"></span> Michael (Baicheng) Yin · London · No cookies were harmed in the making of this website.</div>
 </footer>
 
-<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
-  <i class="tube" aria-hidden="true"></i>
-  <p><b>This website uses no cookies.</b> Please accept them anyway, before assisting others.</p>
-  <button class="alt" data-close>Assist others</button>
-  <button data-close>Accept</button>
+<!-- ===== cookies.exe dialog ===== -->
+<style>
+.dlg{position:fixed;left:50%;bottom:16px;z-index:55;width:min(440px,calc(100% - 20px));transform:translate(-50%,170%);transition:transform .8s cubic-bezier(.2,.9,.3,1.25)}
+.dlg.show{transform:translate(-50%,0)}
+.dlg .body{display:flex;gap:12px;align-items:flex-start;padding:14px}
+.dlg .body p{font-size:13px}
+.dlg .btns{display:flex;gap:8px;justify-content:flex-end;padding:0 14px 14px;flex-wrap:wrap}
+.masks{position:fixed;top:0;left:0;right:0;z-index:58;display:flex;justify-content:space-around;pointer-events:none;opacity:0;transition:opacity .2s}.masks.drop{opacity:1}
+.mask{width:2px;height:0;background:rgba(160,190,255,.8);position:relative;transition:height 1.2s cubic-bezier(.3,1.4,.5,1)}
+.mask::after{content:"";position:absolute;bottom:-22px;left:-14px;width:30px;height:24px;border-radius:40% 40% 50% 50%;background:#ffe36b;box-shadow:inset 0 -4px 0 #d9b200}
+.masks.drop .mask{height:var(--h)}
+</style>
+<div class="dlg win" id="dlg" role="dialog" aria-labelledby="dlgT">
+  <div class="tb"><span id="dlgT">cookies.exe</span><button data-x aria-label="Close">×</button></div>
+  <div class="body">
+    <svg width="36" height="36" viewBox="0 0 32 32" aria-hidden="true"><path d="M16 2 31 29H1z" fill="#ffd400" stroke="#000"/><rect x="14.5" y="11" width="3" height="10" fill="#000"/><rect x="14.5" y="23" width="3" height="3" fill="#000"/></svg>
+    <p id="dlgMsg"><b>This website uses 0 cookies.</b> Please accept them anyway, before assisting others.</p>
+  </div>
+  <div class="btns"><button class="bev" data-assist>Assist others first</button><button class="bev" data-x><b>Accept all 0</b></button></div>
 </div>
+<div class="masks" id="masks" aria-hidden="true"></div>
 
 <script>
-// clouds
-(function(){
-  var c=document.getElementById('clouds');
-  for(var i=0;i<26;i++){
-    var s=document.createElement('span'),w=120+Math.random()*260;
-    s.style.width=w+'px';s.style.height=w*.62+'px';
-    s.style.left=(i/26*112-4)+'%';s.style.bottom=(-w*.18+Math.random()*12)+'px';
-    c.appendChild(s);
-  }
-})();
-// video
-var v=document.getElementById('sv'),pb=document.getElementById('playBtn');
-pb.addEventListener('click',function(){pb.remove();v.controls=true;v.play();});
-v.addEventListener('play',function(){v.controls=true;if(pb.isConnected)pb.remove();});
-// projects appear automatically
-var io=new IntersectionObserver(function(es){es.forEach(function(e,i){
-  if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},i*90);io.unobserve(e.target);}
-})},{threshold:.15});
-document.querySelectorAll('.box').forEach(function(b){io.observe(b)});
-// the oxygen cookie (no storage, no cookies)
-var ck=document.getElementById('cookie');
-setTimeout(function(){ck.classList.add('show')},3500);
-ck.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){ck.classList.remove('show')})});
-document.getElementById('yr').textContent=new Date().getFullYear();
+{
+  // clouds
+  const fill=(id,n,min,max)=>{const c=document.getElementById(id);for(let i=0;i<n;i++){const s=document.createElement('span'),w=min+Math.random()*(max-min);
+    s.style.cssText=`width:${w}px;height:${w*.6}px;left:${i/n*112-4}%;bottom:${-w*.18+Math.random()*12}px`;c.appendChild(s)}};
+  fill('c1',26,120,380);fill('c2',12,80,220);
+
+  // VCR timestamp, always 2003
+  const st=document.getElementById('stamp');
+  const tick=()=>{const d=new Date(),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],p=n=>String(n).padStart(2,'0');
+    st.innerHTML=`${M[d.getMonth()]}.${p(d.getDate())} 2003<br>${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};
+  tick();setInterval(tick,1000);
+
+  // video
+  const v=document.getElementById('sv'),pb=document.getElementById('playBtn');
+  pb.addEventListener('click',()=>{pb.remove();v.controls=true;v.play()});
+  v.addEventListener('play',()=>{v.controls=true;pb.isConnected&&pb.remove()});
+
+  // cabin chime (two-tone, synthesized)
+  let ac;
+  const chime=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
+    [[880,0],[660,.42]].forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
+      g.gain.setValueAtTime(0,ac.currentTime+t);g.gain.linearRampToValueAtTime(.18,ac.currentTime+t+.02);g.gain.exponentialRampToValueAtTime(.0001,ac.currentTime+t+1.4);
+      o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+1.5)})}catch(e){}};
+  document.getElementById('chimeBtn').addEventListener('click',chime);
+
+  // seatbelt sign
+  const belt=document.getElementById('belt');
+  belt.addEventListener('click',()=>{const on=belt.classList.toggle('on');belt.setAttribute('aria-pressed',on);chime()});
+
+  // turbulence
+  document.getElementById('turb').addEventListener('click',()=>{const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
+    if(!belt.classList.contains('on')){belt.classList.add('on');belt.setAttribute('aria-pressed',true);chime()}});
+
+  // oxygen masks
+  const masks=document.getElementById('masks');
+  for(let i=0;i<9;i++){const m=document.createElement('i');m.className='mask';m.style.setProperty('--h',(80+Math.random()*120)+'px');masks.appendChild(m)}
+  document.getElementById('oxy').addEventListener('click',e=>{const on=masks.classList.toggle('drop');e.currentTarget.textContent=on?'Stow oxygen masks':'Drop oxygen masks'});
+
+  // projects appear automatically
+  const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.12});
+  document.querySelectorAll('.item').forEach(b=>io.observe(b));
+
+  // call attendant
+  const replies=['An attendant will be with you shortly.','Estimated wait: 3 to 5 business days.','The attendant is currently serving the trolley.','Your call is important to us. Please hold.','Have you tried GitHub instead?'];
+  let r=0;const call=document.getElementById('call'),cm=document.getElementById('callMsg');
+  call.addEventListener('click',()=>{r=(r+1)%replies.length;cm.textContent=replies[r];call.classList.add('lit');chime();setTimeout(()=>call.classList.remove('lit'),1500)});
+
+  // cookies.exe
+  const dlg=document.getElementById('dlg'),msg=document.getElementById('dlgMsg');
+  setTimeout(()=>dlg.classList.add('show'),3500);
+  dlg.querySelectorAll('[data-x]').forEach(b=>b.addEventListener('click',()=>dlg.classList.remove('show')));
+  dlg.querySelector('[data-assist]').addEventListener('click',e=>{msg.innerHTML='<b>Very kind.</b> Everyone else has been assisted. You may now accept your 0 cookies.';e.currentTarget.remove()});
+
+  // time on board, nothing stored
+  const t0=Date.now(),vc=document.getElementById('visits');
+  setInterval(()=>{vc.textContent=String(Math.floor((Date.now()-t0)/1000)).padStart(6,'0')},1000);
+  document.getElementById('yr').textContent=new Date().getFullYear();
+}
 </script>
 </body>
 </html>
