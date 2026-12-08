@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Michael Yin · Welcome aboard</title>
+<meta name="description" content="Michael (Baicheng) Yin. Software engineer at Slingshot AI, building Ash. Please give this website your full attention.">
+<meta property="og:title" content="Michael Yin · Welcome aboard">
+<meta property="og:description" content="Your safety is my highest priority.">
+<meta property="og:image" content="assets/poster.jpg">
+<meta name="theme-color" content="#3f8fe0">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2313214a'/%3E%3Cpath d='M12 40h40M12 34h40' stroke='%23d9b44a' stroke-width='4'/%3E%3Ccircle cx='32' cy='22' r='7' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+:root{
+  --sky-top:#2f7fd6; --sky-mid:#6fb0ee; --sky-low:#cfe6fb;
+  --navy:#13214a; --navy-2:#1d3170; --gold:#d9b44a;
+  --exit:#1fa84f; --ink:#0f1a36; --muted:#4a5b80;
+  --plastic:#eef2f7; --plastic-edge:#c5cfdc;
+  --tile-a:#cfe2f6; --tile-b:#8fb8e6;
+  --font: Frutiger, "Segoe UI", "Trebuchet MS", Verdana, Tahoma, sans-serif;
+  --mono: "Courier New", ui-monospace, Menlo, monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{font-family:var(--font);color:var(--ink);background:var(--sky-low);overflow-x:hidden;line-height:1.5}
+a{color:inherit}
+
+/* ---------- the endless sky ---------- */
+.world{position:fixed;inset:0;z-index:-1;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky-top) 0%,var(--sky-mid) 38%,var(--sky-low) 58%,#e9f3fd 62%,var(--sky-low) 100%)}
+.cloudbank{position:absolute;left:-10%;right:-10%;top:46%;height:18vh;filter:blur(6px);opacity:.96}
+.cloudbank span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 55%,rgba(255,255,255,0) 72%)}
+.drift{animation:drift 120s linear infinite}
+@keyframes drift{from{transform:translateX(0)}to{transform:translateX(-8%)}}
+.floor{position:absolute;left:-50%;right:-50%;top:60%;height:120vh;transform-origin:top center;
+  transform:perspective(420px) rotateX(62deg);
+  background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--tile-b) 0 50%) 0 0/110px 110px;
+  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 22%);mask-image:linear-gradient(180deg,transparent 0%,#000 22%)}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 40%)}
+.bloom{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,rgba(255,255,255,.55),rgba(255,255,255,0) 60%);mix-blend-mode:screen;pointer-events:none}
+.vhs{position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.06;
+  background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* ---------- one navigation bar, located at the top ---------- */
+nav{position:fixed;top:0;left:0;right:0;z-index:40;display:flex;align-items:center;gap:6px;
+  padding:10px clamp(12px,3vw,32px);background:rgba(19,33,74,.92);backdrop-filter:blur(8px);
+  border-bottom:2px solid var(--gold);color:#fff}
+nav .name{font-weight:700;letter-spacing:.12em;font-size:14px;margin-right:auto;white-space:nowrap}
+nav .name small{display:block;font-weight:400;letter-spacing:.06em;font-size:10px;color:#b9c6e6}
+nav a.link{font-size:13px;text-decoration:none;padding:7px 11px;border-radius:999px;color:#e6ecfa;transition:background .2s}
+nav a.link:hover,nav a.link:focus-visible{background:rgba(255,255,255,.14);outline:none}
+nav a.exit{background:var(--exit);color:#fff;font-weight:700;display:flex;align-items:center;gap:6px}
+nav a.exit:hover{background:#25bf5b}
+.runner{width:14px;height:14px}
+@media (max-width:720px){nav a.link:not(.exit){display:none} nav .name small{display:none}}
+
+main{position:relative}
+section{padding:96px clamp(16px,5vw,48px) 56px;max-width:1080px;margin:0 auto}
+.eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--navy-2);font-weight:700}
+h1,h2{color:var(--navy);font-weight:700;letter-spacing:-.01em}
+h2{font-size:clamp(26px,4vw,36px);margin:6px 0 10px}
+.lede{color:var(--muted);max-width:640px}
+
+/* ---------- hero / seatback screen ---------- */
+.hero{min-height:100vh;display:grid;grid-template-columns:1fr 1.1fr;gap:clamp(20px,4vw,56px);align-items:center;padding-top:110px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:.98;margin:10px 0 18px;text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.hero p{font-size:18px;color:var(--navy-2);max-width:440px}
+.announce{display:inline-flex;align-items:center;gap:10px;margin-top:22px;padding:10px 16px;border-radius:12px;
+  background:rgba(255,255,255,.7);border:1px solid rgba(19,33,74,.15);font-size:14px;color:var(--navy)}
+.chime{width:10px;height:10px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(217,180,74,.25);animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 9px rgba(217,180,74,0)}}
+.seatback{background:linear-gradient(180deg,#25366b,#101b3c);padding:18px 18px 26px;border-radius:26px;
+  box-shadow:0 30px 60px -20px rgba(15,26,54,.55),inset 0 2px 0 rgba(255,255,255,.15)}
+.screen{position:relative;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:3px solid #050a1a}
+.screen video{width:100%;height:100%;display:block;object-fit:cover}
+.screen .play{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  background:linear-gradient(180deg,rgba(15,26,54,.05),rgba(15,26,54,.55));color:#fff;border:0;cursor:pointer;font:inherit}
+.play .btn{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .2s}
+.play:hover .btn{transform:scale(1.07)}
+.play .btn::before{content:"";margin-left:6px;border-left:24px solid var(--navy);border-top:15px solid transparent;border-bottom:15px solid transparent}
+.play span{font-size:14px;letter-spacing:.04em;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.seatback .tray{display:flex;justify-content:space-between;align-items:center;margin-top:14px;color:#9fb0d8;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.tray i{display:inline-block;width:42px;height:6px;border-radius:3px;background:#0a1330;box-shadow:inset 0 1px 2px #000}
+@media (max-width:860px){.hero{grid-template-columns:1fr;min-height:auto}}
+
+/* ---------- boarding pass ---------- */
+.pass{display:grid;grid-template-columns:1fr 240px;background:#fff;border-radius:18px;overflow:hidden;
+  box-shadow:0 24px 50px -24px rgba(15,26,54,.5);margin-top:26px}
+.pass .main{padding:26px 28px}
+.pass .head{display:flex;justify-content:space-between;align-items:center;background:var(--navy);color:#fff;
+  margin:-26px -28px 22px;padding:14px 28px;border-bottom:3px solid var(--gold)}
+.pass .head b{letter-spacing:.2em;font-size:13px}
+.pass .head span{font-size:12px;color:#b9c6e6;letter-spacing:.1em}
+.fields{display:grid;grid-template-columns:repeat(3,1fr);gap:18px 22px}
+.field label{display:block;font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.field div{font-family:var(--mono);font-weight:700;font-size:17px;color:var(--ink);text-transform:uppercase}
+.field.wide{grid-column:span 3}
+.field.wide div{text-transform:none;font-family:var(--font);font-weight:400;font-size:15px;color:var(--navy)}
+.route{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-family:var(--mono);font-weight:700;font-size:15px}
+.route em{font-style:normal;color:var(--gold)}
+.stub{border-left:2px dashed var(--plastic-edge);padding:26px 22px;background:#f7f9fc;display:flex;flex-direction:column;justify-content:space-between}
+.stub .seat{font-family:var(--mono);font-size:44px;font-weight:700;color:var(--navy);line-height:1}
+.barcode{height:62px;margin-top:16px;background:repeating-linear-gradient(90deg,#0f1a36 0 2px,transparent 2px 4px,#0f1a36 4px 5px,transparent 5px 8px,#0f1a36 8px 11px,transparent 11px 12px)}
+@media (max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--plastic-edge)}.fields{grid-template-columns:1fr 1fr}.field.wide{grid-column:span 2}}
+
+/* ---------- projects: grey plastic boxes rising from the floor ---------- */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:22px;margin-top:28px}
+.box{position:relative;padding:22px 22px 20px;border-radius:16px;
+  background:linear-gradient(180deg,#fdfeff,var(--plastic) 60%,#e1e7ef);
+  border:1px solid var(--plastic-edge);box-shadow:0 2px 0 #fff inset,0 18px 30px -18px rgba(15,26,54,.45);
+  opacity:0;transform:translateY(60px) scale(.97);transition:opacity .8s ease,transform .9s cubic-bezier(.2,.8,.2,1)}
+.box.in{opacity:1;transform:none;animation:bob 6s ease-in-out infinite}
+.box:nth-child(2n).in{animation-delay:-2s}.box:nth-child(3n).in{animation-delay:-4s}
+@keyframes bob{50%{transform:translateY(-5px)}}
+.box h3{font-size:18px;color:var(--navy);margin-bottom:6px}
+.box p{font-size:14px;color:var(--muted)}
+.box .meta{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.tag{font-size:11px;padding:3px 9px;border-radius:999px;background:#dfe9f7;color:var(--navy-2)}
+.tag.now{background:var(--navy);color:#fff}
+.tag.retired{background:#eee;color:#777}
+.box a.go{position:absolute;top:18px;right:18px;font-size:12px;text-decoration:none;color:var(--navy-2);border:1px solid var(--plastic-edge);padding:3px 9px;border-radius:999px;background:#fff}
+.box a.go:hover{background:var(--navy);color:#fff}
+@media (prefers-reduced-motion:reduce){.box{opacity:1;transform:none;transition:none}.box.in,.drift,.chime{animation:none}}
+
+/* ---------- safety card ---------- */
+.card{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
+.step{background:rgba(255,255,255,.82);border-radius:16px;padding:20px;border:1px solid rgba(19,33,74,.12)}
+.step .n{width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font-weight:700;display:grid;place-items:center;font-size:13px;margin-bottom:10px}
+.step h3{font-size:16px;color:var(--navy);margin-bottom:4px}
+.step p{font-size:14px;color:var(--muted)}
+.pic{height:90px;border-radius:10px;margin-bottom:12px;display:grid;place-items:center;background:linear-gradient(180deg,#9fcaf4,#e6f2fd)}
+@media (max-width:760px){.card{grid-template-columns:1fr}}
+
+/* ---------- contact: call attendant ---------- */
+.panel{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:26px;background:linear-gradient(180deg,#e9edf3,#cfd7e2);
+  border-radius:22px;padding:26px 28px;border:1px solid #b8c3d2;box-shadow:inset 0 2px 0 #fff}
+.callbtn{width:96px;height:96px;border-radius:50%;flex:none;display:grid;place-items:center;text-decoration:none;
+  background:radial-gradient(circle at 40% 35%,#ffcf8a,#f08a1c 70%);border:5px solid #f4f6f9;box-shadow:0 8px 18px rgba(0,0,0,.25),0 0 0 2px #b8c3d2}
+.callbtn:active{transform:translateY(2px)}
+.panel .lights{display:flex;gap:14px}
+.light{width:54px;height:54px;border-radius:12px;background:#f4f6f9;border:1px solid #b8c3d2;display:grid;place-items:center}
+.links{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.links a{color:var(--navy);font-weight:700}
+
+/* ---------- exits + footer ---------- */
+.exits{display:flex;gap:18px;justify-content:center;margin:30px 0 10px}
+.door{width:120px;height:190px;background:linear-gradient(90deg,#f4f6f9,#dfe5ee);border:2px solid #c5cfdc;border-radius:4px;position:relative;transition:box-shadow .3s}
+.door::before{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:#9aa7ba}
+.door .sign{position:absolute;top:-34px;left:50%;transform:translateX(-50%);background:var(--exit);color:#fff;border-radius:4px;padding:3px 8px;display:flex;align-items:center;gap:4px;font-size:11px;font-weight:700}
+.door:hover{box-shadow:0 0 50px 12px rgba(255,255,255,.95)}
+footer{text-align:center;padding:30px 16px 120px;color:var(--navy-2);font-size:14px}
+footer .bye{font-size:clamp(20px,3vw,28px);color:var(--navy);font-weight:700;margin-bottom:6px}
+
+/* ---------- cookie (oxygen) panel ---------- */
+.cookie{position:fixed;left:50%;bottom:18px;transform:translate(-50%,160%);z-index:45;width:min(560px,calc(100% - 24px));
+  background:#fff;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:center;
+  box-shadow:0 20px 40px -12px rgba(15,26,54,.45);border:1px solid var(--plastic-edge);transition:transform .7s cubic-bezier(.2,.9,.3,1.2)}
+.cookie.show{transform:translate(-50%,0)}
+.cookie .tube{width:3px;align-self:stretch;background:linear-gradient(180deg,rgba(143,184,230,.2),#8fb8e6)}
+.cookie p{font-size:13px;color:var(--muted);flex:1}
+.cookie b{color:var(--navy)}
+.cookie button{font:inherit;font-size:13px;font-weight:700;border:0;border-radius:999px;padding:9px 14px;cursor:pointer;background:var(--navy);color:#fff;white-space:nowrap}
+.cookie button.alt{background:#e7edf6;color:var(--navy)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<div class="world" aria-hidden="true">
+  <div class="cloudbank drift" id="clouds"></div>
+  <div class="floor"></div>
+  <div class="bloom"></div>
+</div>
+<div class="vhs" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <div class="name">MICHAEL YIN<small>Flight BY-2025 · London</small></div>
+  <a class="link" href="#welcome">Safety video</a>
+  <a class="link" href="#passenger">Passenger</a>
+  <a class="link" href="#projects">Projects</a>
+  <a class="link" href="#safety">Safety card</a>
+  <a class="link" href="#contact">Call attendant</a>
+  <a class="link exit" href="#exits" title="EU passengers, this way">
+    <svg class="runner" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="15" cy="4" r="2.4"/><path d="M13.5 7.5 9 9.6l-1.6 3.6 1.8.8 1.2-2.6 1.6-.6-1.8 5-3.6 3.4 1.4 1.4 4-3.8.8-2.2 2.2 2.2V22h2v-5.8l-2.6-2.6.9-2.6 1.3 1.6H19v-2h-2.4z"/></svg>
+    Exit (EU)
+  </a>
+</nav>
+
+<main>
+  <section class="hero" id="welcome">
+    <div>
+      <div class="eyebrow">Welcome to this website</div>
+      <h1>Your safety is my highest priority.</h1>
+      <p>I'm Michael (Baicheng) Yin, a software engineer in London building AI therapy at Slingshot AI.</p>
+      <div class="announce"><i class="chime" aria-hidden="true"></i>Please give the following safety video your full attention.</div>
+    </div>
+    <div class="seatback">
+      <div class="screen">
+        <video id="sv" src="assets/safety-video.mp4" poster="assets/poster.jpg" preload="metadata" playsinline></video>
+        <button class="play" id="playBtn" aria-label="Play the safety video"><i class="btn"></i><span>Safety demonstration · 0:45</span></button>
+      </div>
+      <div class="tray"><span>Seat 1A</span><i></i><span>Volume ▲▼</span></div>
+    </div>
+  </section>
+
+  <section id="passenger">
+    <div class="eyebrow">Passenger information</div>
+    <h2>Please check your boarding pass.</h2>
+    <p class="lede">The mission: help one billion people with AI therapy. It started with assistive tech for pupils at Richard Cloudesley School and has not landed since.</p>
+
+    <div class="pass">
+      <div class="main">
+        <div class="head"><b>BOARDING PASS</b><span>ECONOMY · PLUS · MINDS</span></div>
+        <div class="fields">
+          <div class="field"><label>Passenger</label><div>YIN / MICHAEL</div></div>
+          <div class="field"><label>Class</label><div>Software Eng</div></div>
+          <div class="field"><label>Operator</label><div>Slingshot AI</div></div>
+          <div class="field wide"><label>Route</label>
+            <div class="route">UCL CS ’25 <em>✈</em> SAMSARA <em>✈</em> SLINGSHOT AI <em>✈</em> 1,000,000,000 MINDS</div>
+          </div>
+          <div class="field wide"><label>Currently serving</label><div>Ash, the AI therapy product at a16z-backed Slingshot AI. Previously more than a year at Samsara, intern then full-time, with two internal hackathon wins.</div></div>
+        </div>
+      </div>
+      <div class="stub">
+        <div>
+          <div class="field"><label>Seat</label></div>
+          <div class="seat">1A</div>
+          <div class="field" style="margin-top:12px"><label>Gate</label><div>LDN</div></div>
+          <div class="field" style="margin-top:12px"><label>In-flight hobby</label><div>Clarinet</div></div>
+        </div>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="eyebrow">In the event of boredom</div>
+    <h2>Scroll down. Projects will appear automatically.</h2>
+    <div class="grid">
+      <article class="box">
+        <h3>Ash</h3>
+        <p>AI therapy at Slingshot AI. Engineering on the product that wants to change a billion minds.</p>
+        <div class="meta"><span class="tag now">Now</span><span class="tag">AI</span><span class="tag">Mental health</span></div>
+      </article>
+      <article class="box">
+        <a class="go" href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">Code ↗</a>
+        <h3>SeeMenu</h3>
+        <p>iOS app that reads a menu and explains it with AI. Firebase backend, Cloud Run, Gemini API, shipped to the App Store.</p>
+        <div class="meta"><span class="tag">iOS</span><span class="tag">Gemini</span><span class="tag">Cloud Run</span></div>
+      </article>
+      <article class="box">
+        <h3>MotionInput EyeGaze</h3>
+        <p>Eye-gaze computer control for accessibility, built at UCL. Presented at Microsoft; MotionInput was covered by the BBC.</p>
+        <div class="meta"><span class="tag">Accessibility</span><span class="tag">Computer vision</span><span class="tag">UCL</span></div>
+      </article>
+      <article class="box">
+        <h3>Calmify.ai</h3>
+        <p>A CBT chatbot from my UCL years. Now retired, but it is part of why I fly this route.</p>
+        <div class="meta"><span class="tag retired">Retired</span><span class="tag">CBT</span><span class="tag">LLM</span></div>
+      </article>
+      <article class="box">
+        <a class="go" href="https://github.com/Baicheng-MiQ/swarmy" target="_blank" rel="noopener">Code ↗</a>
+        <h3>Swarmy</h3>
+        <p>Multi-agent system built at a hackathon. Several agents, one shared problem.</p>
+        <div class="meta"><span class="tag">Agents</span><span class="tag">Hackathon</span></div>
+      </article>
+      <article class="box">
+        <h3>TACO Pressure Index</h3>
+        <p>Serious data, unserious subject. An index that measures when policy U-turns become likely.</p>
+        <div class="meta"><span class="tag">Data</span><span class="tag">Satire</span></div>
+      </article>
+      <article class="box">
+        <h3>MemoryHub &amp; Crash Heatmap</h3>
+        <p>Two Samsara internal hackathon winners.</p>
+        <div class="meta"><span class="tag">Samsara</span><span class="tag">Winner ×2</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="safety">
+    <div class="eyebrow">Safety card · Please read before browsing</div>
+    <h2>Three things to know.</h2>
+    <div class="card">
+      <div class="step">
+        <div class="pic" aria-hidden="true"><svg width="120" height="60" viewBox="0 0 120 60"><rect x="6" y="8" width="108" height="46" rx="4" fill="#fff" stroke="#8fa3c4"/><rect x="6" y="8" width="108" height="10" rx="3" fill="#13214a"/><circle cx="14" cy="13" r="2" fill="#d9b44a"/><circle cx="21" cy="13" r="2" fill="#d9b44a"/><path d="M70 30v16l4-4 3 7 3-1-3-7h6z" fill="#13214a"/></svg></div>
+        <div class="n">1</div><h3>Navigation</h3><p>This website has one navigation bar, located at the top. Please locate the link nearest you.</p>
+      </div>
+      <div class="step">
+        <div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="20" y="2" width="80" height="8" fill="#c5cfdc"/><line x1="60" y1="10" x2="60" y2="34" stroke="#8fb8e6" stroke-width="2"/><circle cx="60" cy="46" r="14" fill="#c48a4a"/><circle cx="55" cy="42" r="2.5" fill="#5b3418"/><circle cx="65" cy="45" r="2.5" fill="#5b3418"/><circle cx="58" cy="52" r="2.5" fill="#5b3418"/></svg></div>
+        <div class="n">2</div><h3>Cookies</h3><p>This website sets no cookies. Should one drop from the panel above, please accept it before assisting others.</p>
+      </div>
+      <div class="step">
+        <div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70"><rect x="26" y="18" width="22" height="46" fill="#fff" stroke="#8fa3c4"/><rect x="72" y="18" width="22" height="46" fill="#fff" stroke="#8fa3c4"/><rect x="29" y="6" width="16" height="8" fill="#1fa84f"/><rect x="75" y="6" width="16" height="8" fill="#1fa84f"/><path d="M60 66V44m-6 6 6-6 6 6" stroke="#7bd36b" stroke-width="3" fill="none"/></svg></div>
+        <div class="n">3</div><h3>Exits</h3><p>If you are located in the European Union, please exit immediately. Exits are located at the top of your browser.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="eyebrow">Need assistance?</div>
+    <h2>Press the call button.</h2>
+    <div class="panel">
+      <a class="callbtn" href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener" aria-label="Contact Michael on GitHub">
+        <svg width="40" height="40" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg>
+      </a>
+      <div class="links">
+        <span>An attendant will be with you shortly.</span>
+        <a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">github.com/Baicheng-MiQ</a>
+      </div>
+      <div class="lights" aria-hidden="true">
+        <div class="light"><svg width="26" height="26" viewBox="0 0 24 24"><path d="M9 3h6l-1 6h3l-6 12 1-8H8z" fill="#d9b44a"/></svg></div>
+        <div class="light"><svg width="26" height="26" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="#13214a" stroke-width="2"/><path d="M5 19 19 5" stroke="#c0392b" stroke-width="2.4"/></svg></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="exits">
+    <div class="exits" aria-hidden="true">
+      <div class="door"><div class="sign">EXIT</div></div>
+      <div class="door"><div class="sign">EXIT</div></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="bye">Thank you for your attention. Enjoy your visit.</div>
+  <div>© <span id="yr"></span> Michael (Baicheng) Yin · London · No cookies were harmed in the making of this website.</div>
+</footer>
+
+<div class="cookie" id="cookie" role="dialog" aria-label="Cookie notice">
+  <i class="tube" aria-hidden="true"></i>
+  <p><b>This website uses no cookies.</b> Please accept them anyway, before assisting others.</p>
+  <button class="alt" data-close>Assist others</button>
+  <button data-close>Accept</button>
+</div>
+
+<script>
+// clouds
+(function(){
+  var c=document.getElementById('clouds');
+  for(var i=0;i<26;i++){
+    var s=document.createElement('span'),w=120+Math.random()*260;
+    s.style.width=w+'px';s.style.height=w*.62+'px';
+    s.style.left=(i/26*112-4)+'%';s.style.bottom=(-w*.18+Math.random()*12)+'px';
+    c.appendChild(s);
+  }
+})();
+// video
+var v=document.getElementById('sv'),pb=document.getElementById('playBtn');
+pb.addEventListener('click',function(){pb.remove();v.controls=true;v.play();});
+v.addEventListener('play',function(){v.controls=true;if(pb.isConnected)pb.remove();});
+// projects appear automatically
+var io=new IntersectionObserver(function(es){es.forEach(function(e,i){
+  if(e.isIntersecting){setTimeout(function(){e.target.classList.add('in')},i*90);io.unobserve(e.target);}
+})},{threshold:.15});
+document.querySelectorAll('.box').forEach(function(b){io.observe(b)});
+// the oxygen cookie (no storage, no cookies)
+var ck=document.getElementById('cookie');
+setTimeout(function(){ck.classList.add('show')},3500);
+ck.querySelectorAll('[data-close]').forEach(function(b){b.addEventListener('click',function(){ck.classList.remove('show')})});
+document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
