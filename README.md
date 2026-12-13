@@ -7,4 +7,4 @@ Personal website of Michael (Baicheng) Yin. Retro dreamcore in-flight safety the
 - `assets/captions.vtt`: English captions
 - `assets/poster.jpg`: video poster / social preview
 
-Hosted on GitHub Pages from `main` / root.
+Deployed on Vercel at https://www.yinbaicheng.com (static, no build step).
