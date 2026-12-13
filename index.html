@@ -4,433 +4,345 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Baicheng Yin</title>
-<meta name="claude:search" content="Personal website of Baicheng Yin, a product engineer in London, styled as a dreamy early-2000s in-flight safety briefing in a Frutiger Aero sky. Visitors watch a short safety video on a glossy seatback screen, read a boarding pass, a flight log of past roles, projects, press coverage from the BBC and UCL, and a safety card with airline jokes. Endless pale sky, clouds and a checkerboard floor behind frosted glass windows, VHS timestamp.">
+<meta name="claude:search" content="Personal website of Baicheng Yin, a product engineer in London, styled as a calm early-2000s airline safety briefing. Visitors watch a short safety video, read a boarding pass, a flight log of past roles, projects, press coverage from the BBC and UCL, and a safety card with airline jokes. Pale sky hero with clouds and a checkerboard floor, navy and gold, serif headings.">
 <meta name="description" content="Baicheng Yin, product engineer at Ash by Slingshot AI in London. UCL Computer Science 2025, ex-Samsara, MotionInput EyeGaze (BBC News, UCL News).">
 <meta property="og:title" content="Baicheng Yin">
 <meta property="og:description" content="Product engineer at Ash by Slingshot AI. Your safety is my highest priority.">
 <meta property="og:image" content="assets/poster.jpg">
-<meta name="theme-color" content="#8dbbeb">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2378b3ee'/%3E%3Cstop offset='1' stop-color='%23d6eafb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='15' fill='%2310264a'%3EBY%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#dbe8f6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23122046'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia' font-size='16' fill='%23d4b86a'%3EBY%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
 <style>
-/* VOICE: a calm, deadpan cabin announcement drifting through a dream.
-   IDEA: the safety video's liminal sky is the whole site; each section is a frosted Frutiger Aero window floating in it.
-   PICTURE: the video on a glossy seatback screen, endless clouds, a checkerboard floor that never ends.
-   COLOUR+TYPE: sky blues, white glass, navy ink, aqua accent, exit green. Instrument Serif headings, Nunito Sans body, VT323 for VHS marks only.
-   LAYOUT: fixed sky behind everything; hero, then glass windows stacked with air between them. */
+/* VOICE: a polite, deadpan cabin announcement. The jokes live in the words; the design stays straight.
+   IDEA: an early-2000s airline safety card, printed and calm, opening onto a liminal sky.
+   PICTURE: the safety video on a slim seatback screen, above a pale sky, cloud bank and checkerboard floor.
+   COLOUR+TYPE: navy ink, uniform gold, sky blue, white. Instrument Serif for headings, Inter for reading.
+   LAYOUT: one quiet hero, then sections on white with hairline rules, generous space. */
 :root{
-  --ink:#10264a;--ink2:#34507a;--muted:#5f7699;
-  --glass:rgba(255,255,255,.58);--glass2:rgba(255,255,255,.78);--edge:rgba(255,255,255,.85);
-  --aqua:#1f8fd0;--aqua2:#62c3f2;--gold:#b8954a;--exit:#21a35a;
-  --serif:"Instrument Serif",Georgia,serif;--sans:"Nunito Sans","Segoe UI",Frutiger,Tahoma,sans-serif;--osd:"VT323",ui-monospace,monospace;
+  --ink:#122046;--ink2:#3d4a6b;--muted:#6b7591;--line:#e3e7ef;
+  --paper:#fbfbf9;--white:#fff;--gold:#b8954a;--gold2:#d4b86a;--sky:#dbe8f6;--exit:#1e8f4e;
+  --serif:"Instrument Serif",Georgia,"Times New Roman",serif;
+  --sans:Inter,-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;
   --mono:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:80px;color-scheme:light}
-body{font:16px/1.6 var(--sans);color:var(--ink);background:#cfe3f7;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:72px;color-scheme:light}
+body{font:16px/1.6 var(--sans);color:var(--ink);background:var(--paper);overflow-x:clip;-webkit-font-smoothing:antialiased}
 a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,18px)}
-h2{font:400 clamp(36px,5vw,54px)/1.05 var(--serif);text-wrap:balance;margin-bottom:12px;text-shadow:0 1px 0 rgba(255,255,255,.7)}
+.wrap{max-width:1120px;margin:0 auto;padding:0 max(5vw,20px)}
+section.band{padding:clamp(64px,9vw,120px) 0;border-top:1px solid var(--line)}
+.label{font-size:13px;color:var(--gold);font-weight:500;margin-bottom:10px}
+h2{font:400 clamp(36px,5vw,52px)/1.05 var(--serif);letter-spacing:-.01em;text-wrap:balance;margin-bottom:14px}
 h2 em{color:var(--muted)}
 .lede{color:var(--ink2);max-width:620px;font-size:17px}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease,transform .8s ease}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style>
 </head>
 <body>
 
-<!-- ===== the endless sky (fixed behind everything) ===== -->
+<!-- ===== nav ===== -->
 <style>
-.sky{position:fixed;inset:0;z-index:-1;overflow:hidden;background:linear-gradient(180deg,#6aa6e6 0%,#9cc6f0 32%,#d3e7f9 52%,#f4f9fe 58%,#e3eefa 100%)}
-.sun{position:absolute;left:50%;top:44%;width:120vmax;height:60vmax;transform:translate(-50%,-50%);background:radial-gradient(ellipse at center,rgba(255,255,255,.75),rgba(255,255,255,0) 55%)}
-.clouds{position:absolute;left:-10%;right:-10%;height:140px;filter:blur(9px);animation:drift 220s linear infinite}
-.clouds.c1{top:47%}.clouds.c2{top:16%;height:80px;opacity:.5;animation-duration:320s}
-.clouds span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 50%,rgba(255,255,255,0) 72%)}
-@keyframes drift{to{transform:translateX(-9%)}}
-.floor{position:absolute;left:-60%;right:-60%;top:58%;height:110vh;transform-origin:top center;transform:perspective(360px) rotateX(66deg);
-  background:repeating-conic-gradient(#f2f7fd 0 25%,#b9d3ef 0 50%) 0 0/120px 120px;
-  -webkit-mask-image:linear-gradient(180deg,transparent,#000 22%);mask-image:linear-gradient(180deg,transparent,#000 22%)}
-.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.9),rgba(255,255,255,0) 40%)}
-.bubble{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 28%,rgba(255,255,255,.95) 0 6%,rgba(255,255,255,.25) 18%,rgba(170,215,250,.12) 55%,rgba(255,255,255,.4) 70%,transparent 72%);animation:rise 26s ease-in-out infinite}
-@keyframes rise{50%{transform:translateY(-40px)}}
-.ghost{position:absolute;font:21px var(--osd);letter-spacing:.06em;color:rgba(255,255,255,.62);text-shadow:0 0 12px rgba(255,255,255,.8);white-space:nowrap}
-.grain{position:fixed;inset:0;z-index:70;pointer-events:none;opacity:.05;
-  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
-.osd{position:fixed;z-index:65;pointer-events:none;font:20px/1.1 var(--osd);letter-spacing:.05em;color:rgba(255,255,255,.88);text-shadow:0 1px 2px rgba(16,38,74,.35)}
-.osd.br{right:18px;bottom:14px;text-align:right}
-.osd.tl{left:18px;top:84px}
-.osd.bl{left:18px;bottom:14px;color:rgba(255,255,255,.7)}
-.osd .b{animation:blink 1.4s steps(1) infinite}@keyframes blink{50%{opacity:0}}
-@media (max-width:700px){.osd,.ghost{display:none}}
+nav{position:fixed;inset:0 0 auto 0;z-index:50;transition:background .3s,box-shadow .3s}
+nav.solid{background:rgba(251,251,249,.86);backdrop-filter:saturate(1.4) blur(12px);box-shadow:0 1px 0 var(--line)}
+nav .wrap{display:flex;align-items:center;gap:22px;height:64px}
+.brand{font:400 22px/1 var(--serif);text-decoration:none;margin-right:auto}
+nav a.l{font-size:14px;color:var(--ink2);text-decoration:none}
+nav a.l:hover{color:var(--ink)}
+.exit{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;color:#fff;background:var(--exit);padding:6px 12px;border-radius:4px;text-decoration:none}
+.belt{display:inline-flex;align-items:center;gap:7px;font:500 12px var(--sans);color:var(--muted);background:none;border:1px solid var(--line);border-radius:999px;padding:5px 11px;cursor:pointer}
+.belt i{width:8px;height:8px;border-radius:50%;background:#c9ced9}
+.belt.on{color:var(--ink);border-color:var(--gold2)}.belt.on i{background:var(--gold2);box-shadow:0 0 8px var(--gold2)}
+@media (max-width:860px){nav a.l,.belt span{display:none}}
 </style>
-<div class="sky" aria-hidden="true">
-  <div class="sun"></div>
-  <div class="clouds c2" id="c2"></div>
-  <div class="clouds c1" id="c1"></div>
-  <div class="floor"></div>
-  <i class="bubble" style="width:90px;height:90px;left:8%;top:62%"></i>
-  <i class="bubble" style="width:46px;height:46px;left:86%;top:30%;animation-delay:-8s"></i>
-  <i class="bubble" style="width:64px;height:64px;left:74%;top:70%;animation-delay:-15s"></i>
-</div>
-<div class="grain" aria-hidden="true"></div>
-<div class="osd tl" aria-hidden="true"><span class="b">▶</span> PLAY</div>
-<div class="osd br" aria-hidden="true" id="stamp"></div>
-<div class="osd bl" aria-hidden="true">do you remember this place?</div>
-
-<!-- ===== nav: one navigation bar, located at the top ===== -->
-<style>
-nav{position:fixed;inset:12px 0 auto 0;z-index:60}
-nav .bar{display:flex;align-items:center;gap:6px;height:56px;padding:0 10px 0 18px;border-radius:16px;
-  background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.46));backdrop-filter:blur(14px) saturate(1.3);
-  border:1px solid var(--edge);box-shadow:0 10px 30px -12px rgba(16,38,74,.3),inset 0 1px 0 #fff}
-.brand{font:400 23px/1 var(--serif);text-decoration:none;margin-right:auto}
-nav a.l{font-size:14px;font-weight:600;color:var(--ink2);text-decoration:none;padding:7px 11px;border-radius:10px}
-nav a.l:hover{background:rgba(255,255,255,.7)}
-.pill{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:999px;font:700 13px var(--sans);text-decoration:none;cursor:pointer;border:1px solid rgba(255,255,255,.7);color:#fff;
-  background:linear-gradient(180deg,#5cc6f5 0%,#1f8fd0 52%,#1679b8 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px -4px rgba(16,90,160,.6);text-shadow:0 1px 0 rgba(0,40,90,.3)}
-.pill:hover{filter:brightness(1.06)}
-.pill.green{background:linear-gradient(180deg,#6fdc96 0%,#21a35a 52%,#178a4a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6),0 4px 10px -4px rgba(20,120,60,.6)}
-.pill.white{color:var(--ink);text-shadow:none;background:linear-gradient(180deg,#fff,#e6eef8);border-color:#fff;box-shadow:inset 0 1px 0 #fff,0 4px 10px -6px rgba(16,38,74,.4)}
-.belt{display:inline-flex;align-items:center;gap:7px;font:700 12px var(--sans);color:var(--muted);background:rgba(255,255,255,.5);border:1px solid var(--edge);border-radius:999px;padding:7px 12px;cursor:pointer}
-.belt i{width:9px;height:9px;border-radius:50%;background:#b9c4d4}
-.belt.on{color:var(--ink)}.belt.on i{background:#ffc94a;box-shadow:0 0 10px #ffb400}
-.ann{display:flex;justify-content:center;margin-top:8px}
-.ann span{font-size:12.5px;color:var(--ink2);background:rgba(255,255,255,.55);border:1px solid var(--edge);backdrop-filter:blur(10px);border-radius:999px;padding:4px 14px;transition:opacity .5s;text-align:center}
-@media (max-width:900px){nav a.l,.belt span{display:none}}
-</style>
-<nav aria-label="Main"><div class="wrap">
-  <div class="bar">
-    <a class="brand" href="#top">Baicheng Yin</a>
-    <a class="l" href="#passenger">About</a>
-    <a class="l" href="#log">Experience</a>
-    <a class="l" href="#projects">Projects</a>
-    <a class="l" href="#press">Press</a>
-    <a class="l" href="#contact">Contact</a>
-    <button class="belt" id="belt" aria-pressed="false" title="Fasten seatbelt sign"><i></i><span>Fasten seatbelt</span></button>
-    <a class="pill green" href="#exits" title="For passengers in the European Union"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="4" r="2.4"/><path d="M13.5 7.5 9 9.6l-1.6 3.6 1.8.8 1.2-2.6 1.6-.6-1.8 5-3.6 3.4 1.4 1.4 4-3.8.8-2.2 2.2 2.2V22h2v-5.8l-2.6-2.6.9-2.6 1.3 1.6H19v-2h-2.4z"/></svg>Exit (EU)</a>
-  </div>
-  <div class="ann" aria-live="polite"><span id="ann">Please keep your cursor fastened while the seatbelt sign is illuminated.</span></div>
+<nav id="nav" aria-label="Main"><div class="wrap">
+  <a class="brand" href="#top">Baicheng Yin</a>
+  <a class="l" href="#passenger">About</a>
+  <a class="l" href="#log">Experience</a>
+  <a class="l" href="#projects">Projects</a>
+  <a class="l" href="#press">Press</a>
+  <a class="l" href="#contact">Contact</a>
+  <button class="belt" id="belt" aria-pressed="false" title="Fasten seatbelt sign"><i></i><span>Fasten seatbelt</span></button>
+  <a class="exit" href="#exits" title="For passengers in the European Union"><svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="15" cy="4" r="2.4"/><path d="M13.5 7.5 9 9.6l-1.6 3.6 1.8.8 1.2-2.6 1.6-.6-1.8 5-3.6 3.4 1.4 1.4 4-3.8.8-2.2 2.2 2.2V22h2v-5.8l-2.6-2.6.9-2.6 1.3 1.6H19v-2h-2.4z"/></svg>Exit (EU)</a>
 </div></nav>
 
 <!-- ===== hero ===== -->
 <style>
-.hero{min-height:100svh;display:flex;align-items:center}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:130px;padding-bottom:80px;width:100%}
-.hero .pre{font-size:15px;color:var(--ink2);margin-bottom:14px}
-.hero h1{font:400 clamp(66px,9.5vw,130px)/.9 var(--serif);letter-spacing:-.02em;color:var(--ink);text-shadow:0 2px 0 rgba(255,255,255,.6),0 0 40px rgba(255,255,255,.9)}
-.hero .motto{font:italic 400 clamp(22px,2.6vw,30px)/1.2 var(--serif);color:var(--ink2);margin:16px 0 20px}
+.hero{position:relative;min-height:100svh;display:flex;align-items:center;overflow:hidden;
+  background:linear-gradient(180deg,#9fc1ea 0%,#c4dbf3 34%,#e7eff8 56%,var(--paper) 100%)}
+.clouds{position:absolute;left:-10%;right:-10%;top:52%;height:120px;filter:blur(10px);opacity:.9;animation:drift 200s linear infinite}
+.clouds span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 50%,rgba(255,255,255,0) 72%)}
+@keyframes drift{to{transform:translateX(-8%)}}
+.floor{position:absolute;left:-60%;right:-60%;top:64%;height:90vh;transform-origin:top center;transform:perspective(380px) rotateX(66deg);
+  background:repeating-conic-gradient(#e9f0f8 0 25%,#d7e3f1 0 50%) 0 0/120px 120px;opacity:.85;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent);mask-image:linear-gradient(180deg,transparent,#000 30%,#000 60%,transparent)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(32px,5vw,72px);align-items:center;padding-top:96px;padding-bottom:64px;width:100%}
+.hero .pre{font-size:14px;color:var(--ink2);margin-bottom:18px}
+.hero h1{font:400 clamp(64px,9vw,124px)/.92 var(--serif);letter-spacing:-.02em}
+.hero .motto{font:italic 400 clamp(22px,2.6vw,30px)/1.2 var(--serif);color:var(--ink2);margin:18px 0 22px}
 .hero p.sum{max-width:460px;color:var(--ink2)}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.cta .pill{min-height:46px;padding:0 20px;font-size:15px}
-.tv{border-radius:26px;padding:14px;background:linear-gradient(180deg,#fdfefe,#dbe6f2);border:1px solid #fff;
-  box-shadow:0 40px 80px -36px rgba(16,38,74,.55),inset 0 1px 0 #fff,inset 0 -3px 0 rgba(120,150,190,.25)}
-.screen{position:relative;aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:#000;box-shadow:inset 0 0 0 1px rgba(0,0,0,.4)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:6px;font:500 15px var(--sans);text-decoration:none;cursor:pointer;border:1px solid var(--ink);background:var(--ink);color:#fff}
+.btn.ghost{background:transparent;color:var(--ink);border-color:rgba(18,32,70,.25)}
+.btn:hover{transform:translateY(-1px)}
+.seat{background:#141d36;border-radius:18px;padding:12px;box-shadow:0 40px 80px -40px rgba(18,32,70,.55),inset 0 1px 0 rgba(255,255,255,.08)}
+.screen{position:relative;aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:#000}
 .screen video{width:100%;height:100%;object-fit:cover;display:block}
-.screen::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
-  background:linear-gradient(160deg,rgba(255,255,255,.22) 0%,rgba(255,255,255,0) 38%),repeating-linear-gradient(0deg,rgba(0,0,0,.08) 0 1px,transparent 1px 3px)}
-.screen .play{position:absolute;inset:0;z-index:2;border:0;cursor:pointer;display:grid;place-items:center;background:radial-gradient(circle,rgba(16,38,74,0) 30%,rgba(16,38,74,.3))}
-.screen .play i{width:78px;height:78px;border-radius:50%;display:grid;place-items:center;
-  background:linear-gradient(180deg,#ffffff,#d9e8f7);border:1px solid #fff;box-shadow:inset 0 1px 0 #fff,0 12px 30px rgba(0,0,0,.3)}
-.screen .play i::before{content:"";margin-left:6px;border-left:22px solid var(--aqua);border-top:13px solid transparent;border-bottom:13px solid transparent}
-.tvcap{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 6px 2px;font:18px var(--osd);letter-spacing:.04em;color:#6b84a8}
-.tvcap .led{display:inline-block;width:8px;height:8px;border-radius:50%;background:#37d27a;box-shadow:0 0 8px #37d27a;margin-right:8px;vertical-align:1px}
-@media (max-width:880px){.hero .wrap{grid-template-columns:1fr;padding-top:168px}.hero{min-height:auto}}
+.screen .play{position:absolute;inset:0;border:0;cursor:pointer;display:grid;place-items:center;background:linear-gradient(180deg,rgba(18,32,70,0),rgba(18,32,70,.35))}
+.screen .play i{width:72px;height:72px;border-radius:50%;background:rgba(255,255,255,.94);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.screen .play i::before{content:"";margin-left:5px;border-left:20px solid var(--ink);border-top:12px solid transparent;border-bottom:12px solid transparent}
+.cap{display:flex;justify-content:space-between;gap:12px;padding:10px 4px 2px;font-size:12px;color:#8e98b5}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr}.hero{min-height:auto}}
 </style>
-<header class="hero" id="top"><div class="wrap">
-  <div>
-    <div class="pre">Welcome aboard. Your captain today is</div>
-    <h1>Baicheng Yin</h1>
-    <div class="motto">Your safety is my highest priority.</div>
-    <p class="sum">Product engineer at Ash by Slingshot AI in London, building an AI made for therapy. UCL Computer Science, ex-Samsara. Also your cabin crew, your co-pilot and the person who wrote the CSS.</p>
-    <div class="cta">
-      <button class="pill" id="watch">▶ Watch the safety briefing</button>
-      <a class="pill white" href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn</a>
+<header class="hero" id="top">
+  <div class="clouds" id="clouds" aria-hidden="true"></div>
+  <div class="floor" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <div class="pre">Welcome aboard. Your captain today is</div>
+      <h1>Baicheng Yin</h1>
+      <div class="motto">Your safety is my highest priority.</div>
+      <p class="sum">Product engineer at Ash by Slingshot AI in London, building an AI made for therapy. UCL Computer Science, ex-Samsara. Also your cabin crew, your co-pilot and the person who wrote the CSS.</p>
+      <div class="cta">
+        <button class="btn" id="watch">Watch the safety briefing</button>
+        <a class="btn ghost" href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn</a>
+      </div>
+    </div>
+    <div>
+      <div class="seat">
+        <div class="screen">
+          <video id="sv" src="assets/safety-video.mp4" poster="assets/poster.jpg" preload="metadata" playsinline>
+            <track kind="captions" src="assets/captions.vtt" srclang="en" label="English" default>
+          </video>
+          <button class="play" id="playBtn" aria-label="Play the safety briefing"><i></i></button>
+        </div>
+        <div class="cap"><span>Safety briefing · 0:39</span><span>Please give it your full attention</span></div>
+      </div>
     </div>
   </div>
-  <div class="tv">
-    <div class="screen">
-      <video id="sv" src="assets/safety-video.mp4" poster="assets/poster.jpg" preload="metadata" playsinline>
-        <track kind="captions" src="assets/captions.vtt" srclang="en" label="English" default>
-      </video>
-      <button class="play" id="playBtn" aria-label="Play the safety briefing"><i></i></button>
-    </div>
-    <div class="tvcap"><span><i class="led"></i>CH 03 · SAFETY BRIEFING</span><span>0:39</span></div>
-  </div>
-</div></header>
-
-<!-- ===== shared glass window ===== -->
-<style>
-main section{padding:clamp(28px,5vw,56px) 0}
-.win{border-radius:20px;overflow:hidden;background:var(--glass);backdrop-filter:blur(18px) saturate(1.25);border:1px solid var(--edge);
-  box-shadow:0 30px 60px -34px rgba(16,38,74,.5),inset 0 1px 0 #fff;opacity:0;transform:translateY(40px);transition:opacity .9s ease,transform 1s cubic-bezier(.2,.8,.2,1)}
-.win.in{opacity:1;transform:none}
-.tb{display:flex;align-items:center;gap:10px;height:40px;padding:0 14px;color:#fff;font:700 13px var(--sans);text-shadow:0 1px 0 rgba(0,40,90,.35);
-  background:linear-gradient(180deg,rgba(130,195,245,.95) 0%,rgba(52,140,214,.95) 50%,rgba(36,118,192,.95) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
-.tb span{margin-right:auto;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tb i{width:13px;height:13px;border-radius:50%;background:linear-gradient(180deg,#fff,#c9def2);box-shadow:inset 0 -1px 1px rgba(0,0,0,.15)}
-.tb i:last-child{background:linear-gradient(180deg,#ffb3a3,#e0533c)}
-.wb{padding:clamp(22px,4vw,40px)}
-.card-w{background:var(--glass2);border:1px solid #fff;border-radius:14px;box-shadow:inset 0 1px 0 #fff,0 8px 20px -14px rgba(16,38,74,.35)}
-</style>
+</header>
 
 <main>
 <!-- ===== boarding pass ===== -->
 <style>
-.pass{display:grid;grid-template-columns:minmax(0,1fr) 230px;overflow:hidden;margin-top:28px;padding:0}
-.pass .m{padding:24px 26px}
-.pass .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:16px;margin-bottom:20px;border-bottom:1px solid rgba(16,38,74,.12)}
-.pass .top b{font:400 24px var(--serif)}
-.pass .top span{font:18px var(--osd);color:var(--muted)}
-.flds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px 22px}
-.f label{display:block;font-size:12px;color:var(--muted)}
-.f div{font:600 15px/1.35 var(--mono)}
+.pass{display:grid;grid-template-columns:minmax(0,1fr) 240px;background:var(--white);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:40px;box-shadow:0 24px 48px -32px rgba(18,32,70,.35)}
+.pass .m{padding:28px 30px}
+.pass .top{display:flex;justify-content:space-between;align-items:center;padding-bottom:18px;margin-bottom:22px;border-bottom:1px solid var(--line);font-size:13px;color:var(--muted)}
+.pass .top b{font:400 22px var(--serif);color:var(--ink)}
+.flds{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px 24px}
+.f label{display:block;font-size:12px;color:var(--muted);margin-bottom:2px}
+.f div{font:500 15px/1.35 var(--mono);color:var(--ink)}
 .f.w{grid-column:1/-1}.f.w div{font:15px/1.6 var(--sans);color:var(--ink2)}
-.f.w div.route{display:flex;flex-wrap:wrap;gap:6px 12px;font:600 15px var(--mono);color:var(--ink)}
-.route i{font-style:normal;color:var(--aqua)}
-.stub{position:relative;border-left:2px dashed rgba(16,38,74,.18);padding:24px 22px;background:rgba(255,255,255,.5);display:flex;flex-direction:column;gap:14px}
-.seatno{font:400 64px/1 var(--serif);color:var(--aqua)}
-.code{height:50px;margin-top:auto;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.8}
-@media (max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed rgba(16,38,74,.18)}.flds{grid-template-columns:1fr 1fr}}
+.route{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;font:500 15px var(--mono)}
+.route i{font-style:normal;color:var(--gold)}
+.stub{position:relative;border-left:2px dashed var(--line);padding:28px 24px;background:#f7f8fb;display:flex;flex-direction:column;gap:16px}
+.stub::before,.stub::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--paper);border:1px solid var(--line)}
+.stub::before{top:-11px}.stub::after{bottom:-11px}
+.seatno{font:400 64px/1 var(--serif)}
+.code{height:52px;margin-top:auto;background:repeating-linear-gradient(90deg,var(--ink) 0 2px,transparent 2px 4px,var(--ink) 4px 5px,transparent 5px 8px,var(--ink) 8px 11px,transparent 11px 12px);opacity:.85}
+@media (max-width:760px){.pass{grid-template-columns:1fr}.stub{border-left:0;border-top:2px dashed var(--line)}.stub::before,.stub::after{display:none}.flds{grid-template-columns:1fr 1fr}}
 </style>
-<section id="passenger"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>boarding_pass.exe</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>Final destination: a billion minds.</h2>
-      <p class="lede">I want to help a billion people through AI therapy. The flight took off at UCL, when pupils from Richard Cloudesley School played Minecraft with nothing but their eyes and a webcam, on software I helped build. It has not landed since.</p>
-      <div class="pass card-w">
-        <div class="m">
-          <div class="top"><b>Boarding pass</b><span>FLIGHT BY 2025 · LDN</span></div>
-          <div class="flds">
-            <div class="f"><label>Passenger</label><div>YIN / BAICHENG</div></div>
-            <div class="f"><label>Class</label><div>Product Engineer</div></div>
-            <div class="f"><label>Operated by</label><div>Ash by Slingshot AI</div></div>
-            <div class="f w"><label>Route</label><div class="route">UCL CS ’25 <i>✈</i> Samsara <i>✈</i> Slingshot AI <i>✈</i> 1,000,000,000 minds</div></div>
-            <div class="f"><label>Meal</label><div>Chicken or pasta? Yes.</div></div>
-            <div class="f"><label>Baggage</label><div>2 trophies, 1 clarinet</div></div>
-            <div class="f"><label>Status</label><div>On time-ish</div></div>
-            <div class="f w"><label>Currently serving</label><div>Ash, the AI built for mental health at a16z-backed Slingshot AI, since August 2026. Slingshot got in touch partly because of Calmify.ai, a mental health chatbot I built in 2023 that thousands of people used.</div></div>
-          </div>
-        </div>
-        <div class="stub">
-          <div class="f"><label>Seat</label></div><div class="seatno">1A</div>
-          <div class="f"><label>Gate closes</label><div>When the PR merges</div></div>
-          <div class="f"><label>Boarding group</label><div>Zone 1,000,000,000</div></div>
-          <div class="code" aria-hidden="true"></div>
-        </div>
+<section class="band" id="passenger"><div class="wrap reveal">
+  <div class="label">Passenger information</div>
+  <h2>Final destination: a billion minds.</h2>
+  <p class="lede">I want to help a billion people through AI therapy. The flight took off at UCL, when pupils from Richard Cloudesley School played Minecraft with nothing but their eyes and a webcam, on software I helped build. It has not landed since.</p>
+  <div class="pass">
+    <div class="m">
+      <div class="top"><b>Boarding pass</b><span>Flight BY 2025 · London</span></div>
+      <div class="flds">
+        <div class="f"><label>Passenger</label><div>YIN / BAICHENG</div></div>
+        <div class="f"><label>Class</label><div>Product Engineer</div></div>
+        <div class="f"><label>Operated by</label><div>Ash by Slingshot AI</div></div>
+        <div class="f w"><label>Route</label><div class="route">UCL CS ’25 <i>→</i> Samsara <i>→</i> Slingshot AI <i>→</i> 1,000,000,000 minds</div></div>
+        <div class="f"><label>Meal</label><div>Chicken or pasta? Yes.</div></div>
+        <div class="f"><label>Baggage</label><div>2 trophies, 1 clarinet</div></div>
+        <div class="f"><label>Status</label><div>On time-ish</div></div>
+        <div class="f w"><label>Currently serving</label><div>Ash, the AI built for mental health at a16z-backed Slingshot AI, since August 2026. Slingshot got in touch partly because of Calmify.ai, a mental health chatbot I built in 2023 that thousands of people used.</div></div>
       </div>
+    </div>
+    <div class="stub">
+      <div class="f"><label>Seat</label></div><div class="seatno">1A</div>
+      <div class="f"><label>Gate closes</label><div>When the PR merges</div></div>
+      <div class="f"><label>Boarding group</label><div>Zone 1,000,000,000</div></div>
+      <div class="code" aria-hidden="true"></div>
     </div>
   </div>
 </div></section>
 
 <!-- ===== flight log ===== -->
 <style>
-.log{list-style:none;margin-top:26px;position:relative;padding-left:34px}
-.log::before{content:"";position:absolute;left:12px;top:10px;bottom:10px;border-left:2px dotted rgba(31,143,208,.45)}
-.log li{position:relative;padding:16px 20px;margin-bottom:12px}
-.log li::before{content:"✈";position:absolute;left:-34px;top:16px;width:26px;height:26px;display:grid;place-items:center;font-size:12px;color:#fff;border-radius:50%;
-  background:linear-gradient(180deg,#5cc6f5,#1f8fd0);border:1px solid #fff;box-shadow:0 2px 6px rgba(16,90,160,.35)}
-.log .when{font:19px var(--osd);letter-spacing:.04em;color:var(--aqua)}
-.log h3{font:400 25px/1.15 var(--serif)}
+.log{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.log li{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;padding:24px 0;border-bottom:1px solid var(--line)}
+.log .when{font:500 13px/1.8 var(--mono);color:var(--muted);white-space:nowrap}
+.log h3{font:400 26px/1.15 var(--serif)}
 .log h3 span{color:var(--muted)}
-.log p{color:var(--ink2);font-size:15px;margin-top:4px}
+.log p{color:var(--ink2);margin-top:6px;max-width:640px}
+@media (max-width:640px){.log li{grid-template-columns:1fr;gap:4px}}
 </style>
-<section id="log"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>flight_log.txt</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>Previous legs of this journey.</h2>
-      <ol class="log">
-        <li class="card-w"><div class="when">AUG 2026 → NOW</div><h3>Product Engineer <span>· Ash by Slingshot AI</span></h3><p>Building Ash, an AI designed for therapy. Ideas go from a chat to something real in days. Podium at my first hackathon here.</p></li>
-        <li class="card-w"><div class="when">2025 → 2026</div><h3>Software Engineer <span>· Samsara</span></h3><p>Returned full-time after graduating and spent more than a year on compliance software used by fleets across Europe.</p></li>
-        <li class="card-w"><div class="when">SUMMER 2024</div><h3>Software Engineer Intern <span>· Samsara</span></h3><p>Built a tool for engineers across the company to share feedback on the internal developer platform; it is still running. Won Hacksara, the internal hackathon, twice.</p></li>
-        <li class="card-w"><div class="when">2023 → 2024</div><h3>MotionInput EyeGaze <span>· UCL Computer Science</span></h3><p>Worked on webcam eye-gaze control in Professor Dean Mohamedally's MotionInput project. Pupils from Richard Cloudesley School used it to play Minecraft and Rocket League, covered by BBC News and UCL News.</p></li>
-        <li class="card-w"><div class="when">SUMMER 2023</div><h3>Research Intern <span>· City University of Hong Kong</span></h3><p>Trained a model to spot safety hazards on construction sites from photos, through UCL's Summer Tuition Fee Free Scheme.</p></li>
-        <li class="card-w"><div class="when">2022 → 2025</div><h3>BSc Computer Science <span>· UCL</span></h3><p>Built Calmify.ai and SeeMenu on the side. Hackathons at HackLondon, ICHack and Entrepreneur First.</p></li>
-      </ol>
-    </div>
-  </div>
+<section class="band" id="log"><div class="wrap reveal">
+  <div class="label">Flight log</div>
+  <h2>Previous legs of this journey.</h2>
+  <ol class="log">
+    <li><div class="when">Aug 2026 – now</div><div><h3>Product Engineer <span>· Ash by Slingshot AI</span></h3><p>Building Ash, an AI designed for therapy. Ideas go from a chat to something real in days. Podium at my first hackathon here.</p></div></li>
+    <li><div class="when">2025 – 2026</div><div><h3>Software Engineer <span>· Samsara</span></h3><p>Returned full-time after graduating and spent more than a year on compliance software used by fleets across Europe.</p></div></li>
+    <li><div class="when">Summer 2024</div><div><h3>Software Engineer Intern <span>· Samsara</span></h3><p>Built a tool for engineers across the company to share feedback on the internal developer platform; it is still running. Won Hacksara, the internal hackathon, twice.</p></div></li>
+    <li><div class="when">2023 – 2024</div><div><h3>MotionInput EyeGaze <span>· UCL Computer Science</span></h3><p>Worked on webcam eye-gaze control in Professor Dean Mohamedally's MotionInput project. Pupils from Richard Cloudesley School used it to play Minecraft and Rocket League, covered by BBC News and UCL News.</p></div></li>
+    <li><div class="when">Summer 2023</div><div><h3>Research Intern <span>· City University of Hong Kong</span></h3><p>Trained a model to spot safety hazards on construction sites from photos, through UCL's Summer Tuition Fee Free Scheme.</p></div></li>
+    <li><div class="when">2022 – 2025</div><div><h3>BSc Computer Science <span>· UCL</span></h3><p>Built Calmify.ai and SeeMenu on the side. Hackathons at HackLondon, ICHack and Entrepreneur First.</p></div></li>
+  </ol>
 </div></section>
 
 <!-- ===== projects ===== -->
 <style>
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
-.item{padding:20px;display:flex;flex-direction:column;gap:6px;transition:transform .3s}
-.item:hover{transform:translateY(-4px)}
-.item .meta{display:flex;justify-content:space-between;gap:8px;font:17px var(--osd);letter-spacing:.03em;color:var(--muted)}
-.item .meta b{font-weight:400;color:var(--aqua)}
-.item h3{font:400 26px/1.1 var(--serif)}
-.item p{color:var(--ink2);font-size:14.5px}
-.item .note{font:italic 17px var(--serif);color:var(--muted);margin-top:auto;padding-top:6px}
-.item a{font-size:14px;font-weight:700;text-decoration:none;color:var(--aqua)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-top:36px}
+.item{background:var(--white);padding:26px 26px 24px;display:flex;flex-direction:column;gap:8px}
+.item .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.item .meta b{font-weight:500;color:var(--gold)}
+.item h3{font:400 28px/1.1 var(--serif)}
+.item p{color:var(--ink2);font-size:15px}
+.item .note{font:italic 17px var(--serif);color:var(--muted);margin-top:auto;padding-top:8px}
+.item a{font-size:14px;font-weight:500;text-decoration:none;color:var(--ink)}
 .item a:hover{text-decoration:underline}
 @media (max-width:1000px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:600px){.grid{grid-template-columns:1fr}}
 </style>
-<section id="projects"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>duty_free_catalogue.htm</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>In the event of boredom, scroll down. <em>Projects will appear automatically.</em></h2>
-      <div class="grid">
-        <article class="item card-w"><div class="meta"><span>2026 → NOW</span><b>NOW SERVING</b></div><h3>Ash</h3><p>An AI built for mental health, at Slingshot AI.</p><div class="note">Not for sale. Ask your therapist.</div></article>
-        <article class="item card-w"><div class="meta"><span>2023 → 2024</span><b>BBC NEWS</b></div><h3>MotionInput EyeGaze</h3><p>Control a computer by looking at the screen, using only a webcam. Tested with pupils at Richard Cloudesley School.</p><div class="note">Hands-free, like the autopilot.</div><a href="#press">See the coverage →</a></article>
-        <article class="item card-w"><div class="meta"><span>2023</span><b>RETIRED</b></div><h3>Calmify.ai</h3><p>An early experiment in AI for mental health, built right after ChatGPT came out. Thousands of people used it.</p><div class="note">If found, please return to the crew.</div></article>
-        <article class="item card-w"><div class="meta"><span>iOS</span><b>APP STORE</b></div><h3>SeeMenu</h3><p>Reads a menu and explains it with AI. Firebase, Cloud Run and Gemini.</p><div class="note">For chicken-or-pasta moments.</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">Source →</a></article>
-        <article class="item card-w"><div class="meta"><span>EF HACKATHON</span><b>3RD OF 50</b></div><h3>Jury Sim</h3><p>A multi-agent model that uses psychometric data to predict jury behaviour and help lawyers pick jurors. Built in 30 hours.</p><div class="note">Verdict: podium.</div><a href="https://github.com/Baicheng-MiQ/jury-sim" target="_blank" rel="noopener">Source →</a></article>
-        <article class="item card-w"><div class="meta"><span>SAMSARA</span><b>WINNER ×2</b></div><h3>MemoryHub &amp; Crash Heatmap</h3><p>Two wins at Hacksara, Samsara's internal hackathon.</p><div class="note">Trophies stowed in the overhead bin.</div></article>
-        <article class="item card-w"><div class="meta"><span>DATA</span><b>LIVE</b></div><h3>TACO Pressure Index</h3><p>Serious data, unserious subject. An index for when policy U-turns become likely.</p><div class="note">Turbulence forecast included.</div><a href="https://taco.yinbaicheng.com" target="_blank" rel="noopener">Visit →</a></article>
-        <article class="item card-w"><div class="meta"><span>HACKATHON</span><b>AGENTS</b></div><h3>Swarmy</h3><p>A multi-agent system: several agents, one shared problem.</p><div class="note">Group booking.</div><a href="https://github.com/Baicheng-MiQ/swarmy" target="_blank" rel="noopener">Source →</a></article>
-      </div>
-    </div>
+<section class="band" id="projects"><div class="wrap reveal">
+  <div class="label">Duty free</div>
+  <h2>In the event of boredom, scroll down. <em>Projects will appear automatically.</em></h2>
+  <div class="grid">
+    <article class="item"><div class="meta"><span>2026 – now</span><b>Now serving</b></div><h3>Ash</h3><p>An AI built for mental health, at Slingshot AI.</p><div class="note">Not for sale. Ask your therapist.</div></article>
+    <article class="item"><div class="meta"><span>2023 – 2024</span><b>BBC News</b></div><h3>MotionInput EyeGaze</h3><p>Control a computer by looking at the screen, using only a webcam. Tested with pupils at Richard Cloudesley School.</p><div class="note">Hands-free, like the autopilot.</div><a href="#press">See the coverage →</a></article>
+    <article class="item"><div class="meta"><span>2023</span><b>Retired</b></div><h3>Calmify.ai</h3><p>An early experiment in AI for mental health, built right after ChatGPT came out. Thousands of people used it to work through what was on their minds.</p><div class="note">If found, please return to the crew.</div></article>
+    <article class="item"><div class="meta"><span>iOS</span><b>App Store</b></div><h3>SeeMenu</h3><p>Reads a menu and explains it with AI. Firebase, Cloud Run and Gemini.</p><div class="note">For chicken-or-pasta moments.</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">Source →</a></article>
+    <article class="item"><div class="meta"><span>Entrepreneur First</span><b>3rd of 50</b></div><h3>Jury Sim</h3><p>A multi-agent model that uses psychometric data to predict jury behaviour and help lawyers pick jurors. Built in 30 hours.</p><div class="note">Verdict: podium.</div><a href="https://github.com/Baicheng-MiQ/jury-sim" target="_blank" rel="noopener">Source →</a></article>
+    <article class="item"><div class="meta"><span>Samsara</span><b>Winner ×2</b></div><h3>MemoryHub &amp; Crash Heatmap</h3><p>Two wins at Hacksara, Samsara's internal hackathon.</p><div class="note">Trophies stowed in the overhead bin.</div></article>
+    <article class="item"><div class="meta"><span>Data</span><b>Live</b></div><h3>TACO Pressure Index</h3><p>Serious data, unserious subject. An index for when policy U-turns become likely.</p><div class="note">Turbulence forecast included.</div><a href="https://taco.yinbaicheng.com" target="_blank" rel="noopener">Visit →</a></article>
+    <article class="item"><div class="meta"><span>Hackathon</span><b>Agents</b></div><h3>Swarmy</h3><p>A multi-agent system: several agents, one shared problem.</p><div class="note">Group booking.</div><a href="https://github.com/Baicheng-MiQ/swarmy" target="_blank" rel="noopener">Source →</a></article>
   </div>
 </div></section>
 
 <!-- ===== press ===== -->
 <style>
-.press{list-style:none;margin-top:26px;display:flex;flex-direction:column;gap:12px}
-.press a{display:grid;grid-template-columns:110px minmax(0,1fr) 90px;gap:20px;align-items:baseline;padding:18px 22px;text-decoration:none;transition:transform .3s}
-.press a:hover{transform:translateX(4px)}
-.press .src{font:19px var(--osd);letter-spacing:.04em}
-.press .src.bbc{color:#b80000}.press .src.ucl{color:var(--ink)}
-.press h3{font:400 24px/1.15 var(--serif)}
-.press p{color:var(--ink2);font-size:14.5px;margin-top:4px}
-.press .d{font:18px var(--osd);color:var(--muted);text-align:right;white-space:nowrap}
-@media (max-width:640px){.press a{grid-template-columns:1fr;gap:2px}.press .d{text-align:left}}
+.press{list-style:none;margin-top:36px;border-top:1px solid var(--line)}
+.press a{display:grid;grid-template-columns:120px minmax(0,1fr) 90px;gap:24px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.press .src{font:600 12px var(--sans);color:var(--ink)}
+.press .src.bbc::before{content:"";display:inline-block;width:8px;height:8px;background:#b80000;margin-right:8px}
+.press .src.ucl::before{content:"";display:inline-block;width:8px;height:8px;background:var(--ink);margin-right:8px}
+.press h3{font:400 26px/1.15 var(--serif)}
+.press p{color:var(--ink2);font-size:15px;margin-top:6px}
+.press .d{font:500 13px var(--mono);color:var(--muted);text-align:right;white-space:nowrap}
+.press a:hover h3{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+@media (max-width:640px){.press a{grid-template-columns:1fr;gap:4px}.press .d{text-align:left}}
 </style>
-<section id="press"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>inflight_magazine.pdf</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>Press. <em>Please take a copy, it is complimentary.</em></h2>
-      <ul class="press">
-        <li><a class="card-w" href="https://www.ucl.ac.uk/study/case-studies/2026/dec/tech-good-how-ucl-careers-helped-computer-science-alum-launch-his-ai-career" target="_blank" rel="noopener"><span class="src ucl">UCL</span><div><h3>Tech for good: how UCL Careers helped a Computer Science alum launch his AI career</h3><p>My story, from MotionInput and Calmify.ai to Samsara and Slingshot AI.</p></div><span class="d">DEC 2026</span></a></li>
-        <li><a class="card-w" href="https://www.bbc.co.uk/news/articles/cyxen4v97dro" target="_blank" rel="noopener"><span class="src bbc">BBC NEWS</span><div><h3>Can touchless tech create ‘equitable’ gaming?</h3><p>BBC technology reporter Paul Carter tries UCL MotionInput, including playing Minecraft with his eyes, alongside Richard Cloudesley School pupils.</p></div><span class="d">APR 2024</span></a></li>
-        <li><a class="card-w" href="https://www.youtube.com/watch?v=LRuSoooK7qw" target="_blank" rel="noopener"><span class="src bbc">BBC CLICK</span><div><h3>Can touchless technology make gaming more accessible?</h3><p>The BBC Click segment filmed during the same visit.</p></div><span class="d">APR 2024</span></a></li>
-        <li><a class="card-w" href="https://www.ucl.ac.uk/news/2024/apr/ai-enhanced-touchless-computing-helps-users-take-control-their-gaming-experience" target="_blank" rel="noopener"><span class="src ucl">UCL NEWS</span><div><h3>AI enhanced touchless computing helps users take control of their gaming experience</h3><p>UCL's write-up of the visit, with a photo of me helping a pupil get set up on MotionInput.</p></div><span class="d">APR 2024</span></a></li>
-      </ul>
-    </div>
-  </div>
+<section class="band" id="press"><div class="wrap reveal">
+  <div class="label">In-flight magazine</div>
+  <h2>Press. Please take a copy, it is complimentary.</h2>
+  <ul class="press">
+    <li><a href="https://www.ucl.ac.uk/study/case-studies/2026/dec/tech-good-how-ucl-careers-helped-computer-science-alum-launch-his-ai-career" target="_blank" rel="noopener"><span class="src ucl">UCL</span><div><h3>Tech for good: how UCL Careers helped a Computer Science alum launch his AI career</h3><p>My story, from MotionInput and Calmify.ai to Samsara and Slingshot AI.</p></div><span class="d">Dec 2026</span></a></li>
+    <li><a href="https://www.bbc.co.uk/news/articles/cyxen4v97dro" target="_blank" rel="noopener"><span class="src bbc">BBC News</span><div><h3>Can touchless tech create ‘equitable’ gaming?</h3><p>BBC technology reporter Paul Carter tries UCL MotionInput, including playing Minecraft with his eyes, alongside Richard Cloudesley School pupils.</p></div><span class="d">Apr 2024</span></a></li>
+    <li><a href="https://www.youtube.com/watch?v=LRuSoooK7qw" target="_blank" rel="noopener"><span class="src bbc">BBC Click</span><div><h3>Can touchless technology make gaming more accessible?</h3><p>The BBC Click segment filmed during the same visit.</p></div><span class="d">Apr 2024</span></a></li>
+    <li><a href="https://www.ucl.ac.uk/news/2024/apr/ai-enhanced-touchless-computing-helps-users-take-control-their-gaming-experience" target="_blank" rel="noopener"><span class="src ucl">UCL News</span><div><h3>AI enhanced touchless computing helps users take control of their gaming experience</h3><p>UCL's write-up of the visit, with a photo of me helping a pupil get set up on MotionInput.</p></div><span class="d">Apr 2024</span></a></li>
+  </ul>
 </div></section>
 
 <!-- ===== safety card ===== -->
 <style>
-.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:26px}
-.step{padding:20px}
-.step .pic{height:86px;border-radius:10px;margin-bottom:14px;display:grid;place-items:center;background:linear-gradient(180deg,#a9cff3,#eaf4fd);box-shadow:inset 0 1px 0 #fff}
-.step .n{font:18px var(--osd);color:var(--aqua)}
-.step h3{font:400 23px/1.15 var(--serif);margin-bottom:4px}
+.card{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px;margin-top:36px}
+.step{background:var(--white);border:1px solid var(--line);border-radius:12px;padding:22px}
+.step svg{display:block;width:100%;height:84px;margin-bottom:16px}
+.step .n{font:500 12px var(--mono);color:var(--gold)}
+.step h3{font:400 24px/1.15 var(--serif);margin:2px 0 6px}
 .step p{font-size:14px;color:var(--ink2)}
-.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.tools{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 @media (max-width:900px){.card{grid-template-columns:1fr 1fr}}
 @media (max-width:520px){.card{grid-template-columns:1fr}}
 .shake{animation:shake .12s linear 8}
 @keyframes shake{25%{transform:translate(2px,-1px)}75%{transform:translate(-2px,1px)}}
 </style>
-<section id="safety"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>safety_card.txt</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>This card is located in the seat pocket in front of you.</h2>
-      <div class="card">
-        <div class="step card-w"><div class="pic" aria-hidden="true"><svg width="120" height="62" viewBox="0 0 120 62" fill="none" stroke="#10264a" stroke-width="1.5"><rect x="8" y="6" width="104" height="50" rx="4" fill="#fff"/><path d="M8 18h104"/><path d="M66 30v18l4-4 3 7 3-1-3-7h6z" fill="#10264a"/></svg></div><div class="n">01</div><h3>Navigation</h3><p>This website has one navigation bar, located at the top. Please locate the link nearest you.</p></div>
-        <div class="step card-w"><div class="pic" aria-hidden="true"><svg width="120" height="72" viewBox="0 0 120 72" fill="none" stroke="#10264a" stroke-width="1.5"><rect x="24" y="2" width="72" height="9" rx="2" fill="#fff"/><path d="M60 11v22"/><circle cx="60" cy="48" r="15" fill="#d9b27c"/><circle cx="55" cy="44" r="2" fill="#10264a"/><circle cx="65" cy="48" r="2" fill="#10264a"/><circle cx="58" cy="55" r="2" fill="#10264a"/></svg></div><div class="n">02</div><h3>Cookies</h3><p>This website sets zero cookies. Should one drop from the panel above, accept it before assisting others.</p></div>
-        <div class="step card-w"><div class="pic" aria-hidden="true"><svg width="120" height="66" viewBox="0 0 120 66" fill="none" stroke="#10264a" stroke-width="1.5"><rect x="22" y="48" width="76" height="9" rx="2" fill="#fff"/><path d="M52 48 46 28l20-9 13 6"/><circle cx="84" cy="20" r="7" fill="#fff"/><path d="M36 62h48"/></svg></div><div class="n">03</div><h3>Brace position</h3><p>In the event of a 404, lean forward and rest your head gently on the keyboard.</p></div>
-        <div class="step card-w"><div class="pic" aria-hidden="true"><svg width="120" height="70" viewBox="0 0 120 70" fill="none" stroke="#10264a" stroke-width="1.5"><rect x="20" y="18" width="26" height="50" fill="#fff"/><rect x="74" y="18" width="26" height="50" fill="#fff"/><rect x="23" y="5" width="20" height="9" fill="#21a35a" stroke="none"/><rect x="77" y="5" width="20" height="9" fill="#21a35a" stroke="none"/><path d="M60 68V46m-6 6 6-6 6 6" stroke="#21a35a" stroke-width="2"/></svg></div><div class="n">04</div><h3>Exits</h3><p>If you are located in the European Union, please exit immediately. Exits are located at the top of your browser.</p></div>
-      </div>
-      <div class="tools">
-        <button class="pill white" id="chimeBtn">Play cabin chime</button>
-        <button class="pill white" id="turb">Simulate turbulence</button>
-      </div>
-    </div>
+<section class="band" id="safety"><div class="wrap reveal">
+  <div class="label">Safety card</div>
+  <h2>This card is located in the seat pocket in front of you.</h2>
+  <div class="card">
+    <div class="step"><svg viewBox="0 0 160 84" fill="none" stroke="#122046" stroke-width="1.5" aria-hidden="true"><rect x="20" y="10" width="120" height="64" rx="4"/><line x1="20" y1="24" x2="140" y2="24"/><path d="M88 40v20l5-5 4 8 4-2-4-8h7z" fill="#122046"/></svg><div class="n">01</div><h3>Navigation</h3><p>This website has one navigation bar, located at the top. Please locate the link nearest you.</p></div>
+    <div class="step"><svg viewBox="0 0 160 84" fill="none" stroke="#122046" stroke-width="1.5" aria-hidden="true"><rect x="40" y="4" width="80" height="10" rx="2"/><line x1="80" y1="14" x2="80" y2="40"/><circle cx="80" cy="56" r="16" fill="#e9dcc0"/><circle cx="74" cy="51" r="2" fill="#122046"/><circle cx="86" cy="55" r="2" fill="#122046"/><circle cx="78" cy="63" r="2" fill="#122046"/></svg><div class="n">02</div><h3>Cookies</h3><p>This website sets zero cookies. Should one drop from the panel above, accept it before assisting others.</p></div>
+    <div class="step"><svg viewBox="0 0 160 84" fill="none" stroke="#122046" stroke-width="1.5" aria-hidden="true"><rect x="40" y="62" width="80" height="10" rx="2"/><path d="M70 62 64 40l20-10 14 6"/><circle cx="104" cy="30" r="7"/><line x1="56" y1="76" x2="124" y2="76"/></svg><div class="n">03</div><h3>Brace position</h3><p>In the event of a 404, lean forward and rest your head gently on the keyboard.</p></div>
+    <div class="step"><svg viewBox="0 0 160 84" fill="none" stroke="#122046" stroke-width="1.5" aria-hidden="true"><rect x="38" y="22" width="28" height="56"/><rect x="94" y="22" width="28" height="56"/><rect x="42" y="8" width="20" height="9" fill="#1e8f4e" stroke="none"/><rect x="98" y="8" width="20" height="9" fill="#1e8f4e" stroke="none"/><path d="M80 80V56m-6 6 6-6 6 6" stroke="#1e8f4e"/></svg><div class="n">04</div><h3>Exits</h3><p>If you are located in the European Union, please exit immediately. Exits are located at the top of your browser.</p></div>
+  </div>
+  <div class="tools">
+    <button class="btn ghost" id="chimeBtn">Play cabin chime</button>
+    <button class="btn ghost" id="turb">Simulate turbulence</button>
   </div>
 </div></section>
 
 <!-- ===== contact ===== -->
 <style>
-.panel{display:flex;flex-wrap:wrap;align-items:center;gap:26px;margin-top:26px;padding:24px}
-.call{width:88px;height:88px;flex:none;border-radius:50%;border:4px solid #fff;cursor:pointer;display:grid;place-items:center;
-  background:radial-gradient(circle at 40% 30%,#8fd8ff,#1f8fd0 65%,#14679f);box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 10px 24px -8px rgba(16,90,160,.6);transition:box-shadow .3s}
-.call:active{transform:translateY(2px)}
-.call.lit{box-shadow:inset 0 2px 0 rgba(255,255,255,.6),0 0 0 6px rgba(255,201,74,.45),0 0 36px 8px rgba(255,201,74,.55)}
+.panel{display:flex;flex-wrap:wrap;align-items:center;gap:28px;margin-top:36px;padding:28px;background:var(--white);border:1px solid var(--line);border-radius:14px}
+.call{width:84px;height:84px;flex:none;border-radius:50%;border:0;cursor:pointer;display:grid;place-items:center;background:var(--ink);box-shadow:0 0 0 6px #eef1f6,0 0 0 7px var(--line);transition:box-shadow .3s}
+.call.lit{box-shadow:0 0 0 6px #f4ecd9,0 0 0 7px var(--gold2),0 0 30px 6px rgba(212,184,106,.6)}
 .reply{flex:1;min-width:240px}
 .reply .q{font:400 28px/1.2 var(--serif)}
-.reply .links{margin-top:10px;display:flex;gap:10px;flex-wrap:wrap}
-.reply .small{font-size:13px;color:var(--muted);margin-top:10px}
+.reply .links{margin-top:10px;display:flex;gap:18px;font-weight:500}
+.reply .small{font-size:13px;color:var(--muted);margin-top:8px}
 </style>
-<section id="contact"><div class="wrap">
-  <div class="win">
-    <div class="tb"><span>call_attendant.exe</span><i></i><i></i><i></i></div>
-    <div class="wb">
-      <h2>Need assistance? Press the call button.</h2>
-      <div class="panel card-w">
-        <button class="call" id="call" aria-label="Call the attendant"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg></button>
-        <div class="reply" aria-live="polite">
-          <div class="q" id="callMsg">An attendant will be with you shortly.</div>
-          <div class="links"><a class="pill" href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn</a><a class="pill white" href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">GitHub</a></div>
-          <div class="small">This call may be recorded for training purposes. It won't be.</div>
-        </div>
-      </div>
+<section class="band" id="contact"><div class="wrap reveal">
+  <div class="label">Call attendant</div>
+  <h2>Need assistance? Press the call button.</h2>
+  <div class="panel">
+    <button class="call" id="call" aria-label="Call the attendant"><svg width="34" height="34" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg></button>
+    <div class="reply" aria-live="polite">
+      <div class="q" id="callMsg">An attendant will be with you shortly.</div>
+      <div class="links"><a href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn →</a><a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">GitHub →</a></div>
+      <div class="small">This call may be recorded for training purposes. It won't be.</div>
     </div>
   </div>
 </div></section>
 </main>
 
-<!-- ===== exits + footer ===== -->
+<!-- ===== footer ===== -->
 <style>
-.exits{display:flex;justify-content:center;gap:clamp(24px,8vw,90px);padding:70px 0 10px}
-.door{position:relative;width:110px;height:180px;border-radius:3px;background:linear-gradient(90deg,#fdfeff,#e2ebf6);border:1px solid #fff;box-shadow:0 20px 30px -18px rgba(16,38,74,.45);transition:box-shadow .5s}
-.door::before{content:"";position:absolute;right:12px;top:50%;width:8px;height:8px;border-radius:50%;background:#9fb0c8}
-.door .sign{position:absolute;top:-28px;left:50%;transform:translateX(-50%);background:var(--exit);color:#fff;font:17px var(--osd);letter-spacing:.06em;padding:0 8px;border-radius:2px;white-space:nowrap;box-shadow:0 0 12px rgba(33,163,90,.6)}
-.door:hover{box-shadow:0 0 80px 30px #fff}
-footer{text-align:center;padding:40px 18px 120px}
-footer .bye{font:400 clamp(30px,4vw,46px)/1.1 var(--serif);text-shadow:0 0 30px #fff}
+footer{border-top:1px solid var(--line);padding:72px 0 120px;text-align:center}
+footer .bye{font:400 clamp(30px,4vw,44px)/1.1 var(--serif)}
 footer .bye em{color:var(--muted)}
-footer .sm{font-size:13px;color:var(--ink2);margin-top:12px}
+footer .sm{font-size:13px;color:var(--muted);margin-top:14px}
+.signs{display:flex;justify-content:center;gap:16px;margin-bottom:36px}
+.sign{display:inline-flex;align-items:center;gap:6px;background:var(--exit);color:#fff;font:600 12px var(--sans);padding:5px 10px;border-radius:3px}
 </style>
-<div class="exits" id="exits" aria-hidden="true">
-  <div class="door"><div class="sign">EXIT · EU</div></div>
-  <div class="door"><div class="sign">EXIT · ALSO EU</div></div>
-</div>
-<footer>
-  <div class="bye">Thank you for your attention. <em>Enjoy your visit.</em></div>
-  <div class="sm">© <span id="yr"></span> Baicheng Yin · London · No cookies, no trackers. You have been here before.</div>
+<footer id="exits">
+  <div class="wrap">
+    <div class="signs" aria-hidden="true"><span class="sign">EXIT</span><span class="sign">EXIT</span></div>
+    <div class="bye">Thank you for your attention. <em>Enjoy your visit.</em></div>
+    <div class="sm">© <span id="yr"></span> Baicheng Yin · London · This website uses no cookies and no trackers.</div>
+  </div>
 </footer>
 
 <!-- ===== cookie toast ===== -->
 <style>
-.toast{position:fixed;left:18px;bottom:18px;z-index:62;max-width:360px;border-radius:14px;overflow:hidden;background:var(--glass2);backdrop-filter:blur(16px);border:1px solid #fff;
-  box-shadow:0 20px 40px -18px rgba(16,38,74,.45);transform:translateY(150%);opacity:0;transition:transform .7s cubic-bezier(.2,.9,.3,1.15),opacity .6s}
+.toast{position:fixed;left:20px;bottom:20px;z-index:60;max-width:360px;background:var(--white);border:1px solid var(--line);border-radius:12px;padding:16px 18px;box-shadow:0 20px 40px -20px rgba(18,32,70,.35);font-size:14px;color:var(--ink2);transform:translateY(140%);opacity:0;transition:transform .6s ease,opacity .6s}
 .toast.show{transform:none;opacity:1}
-.toast .tb{height:32px;font-size:12px}
-.toast .body{padding:14px 16px;font-size:14px;color:var(--ink2)}
-.toast .body b{color:var(--ink)}
-.toast .row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
-.toast .pill{min-height:32px;font-size:12.5px}
-@media (max-width:520px){.toast{left:10px;right:10px;max-width:none}}
+.toast b{color:var(--ink);font-weight:600}
+.toast .row{display:flex;gap:10px;margin-top:12px}
+.toast button{font:500 13px var(--sans);border-radius:6px;padding:8px 12px;cursor:pointer;border:1px solid var(--line);background:#fff;color:var(--ink)}
+.toast button.p{background:var(--ink);color:#fff;border-color:var(--ink)}
+@media (max-width:520px){.toast{left:12px;right:12px;max-width:none}}
 </style>
-<div class="toast" id="toast" role="dialog" aria-labelledby="tt">
-  <div class="tb"><span id="tt">cookies.exe</span><i></i></div>
-  <div class="body"><div id="toastMsg"><b>This website uses 0 cookies.</b> Please accept them anyway, before assisting others.</div>
-    <div class="row"><button class="pill white" data-assist>Assist others first</button><button class="pill" data-x>Accept all 0</button></div></div>
+<div class="toast" id="toast" role="dialog" aria-label="Cookie notice">
+  <div id="toastMsg"><b>This website uses 0 cookies.</b> Please accept them anyway, before assisting others.</div>
+  <div class="row"><button data-assist>Assist others first</button><button class="p" data-x>Accept all 0</button></div>
 </div>
 
 <script>
 {
   // clouds
-  const fill=(id,n,a,b)=>{const c=document.getElementById(id);for(let i=0;i<n;i++){const s=document.createElement('span'),w=a+Math.random()*(b-a);
-    s.style.cssText=`width:${w}px;height:${w*.55}px;left:${i/n*112-4}%;bottom:${-w*.2+Math.random()*10}px`;c.appendChild(s)}};
-  fill('c1',24,140,360);fill('c2',10,90,220);
+  const c=document.getElementById('clouds');
+  for(let i=0;i<22;i++){const s=document.createElement('span'),w=140+Math.random()*300;
+    s.style.cssText=`width:${w}px;height:${w*.55}px;left:${i/22*112-4}%;bottom:${-w*.2+Math.random()*10}px`;c.appendChild(s)}
 
-  // VHS timestamp
-  const st=document.getElementById('stamp'),M=['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'],p=n=>String(n).padStart(2,'0');
-  const tick=()=>{const d=new Date();st.innerHTML=`${M[d.getMonth()]}.${p(d.getDate())} 2003<br>${p(d.getHours())}:${p(d.getMinutes())}:${p(d.getSeconds())}`};tick();setInterval(tick,1000);
-
-  // cabin announcements
-  const lines=['Please keep your cursor fastened while the seatbelt sign is illuminated.','This is a non-smoking website.','Life vests are located under your scrollbar. Do not inflate inside the website.','We are currently cruising at 60 frames per second.','The captain has switched off dark mode.','Cabin crew, prepare for doomscrolling.'];
-  let li=0;const ann=document.getElementById('ann');
-  setInterval(()=>{ann.style.opacity=0;setTimeout(()=>{li=(li+1)%lines.length;ann.textContent=lines[li];ann.style.opacity=1},500)},6000);
+  // nav background on scroll
+  const nav=document.getElementById('nav');
+  const onScroll=()=>nav.classList.toggle('solid',scrollY>40);onScroll();addEventListener('scroll',onScroll,{passive:true});
 
   // video
   const v=document.getElementById('sv'),pb=document.getElementById('playBtn');
@@ -439,7 +351,7 @@ footer .sm{font-size:13px;color:var(--ink2);margin-top:12px}
   document.getElementById('watch').addEventListener('click',()=>{v.scrollIntoView({behavior:'smooth',block:'center'});play()});
   v.addEventListener('play',()=>{v.controls=true;pb.isConnected&&pb.remove()});
 
-  // cabin chime + seatbelt + turbulence
+  // cabin chime
   let ac;
   const chime=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
     [[880,0],[660,.42]].forEach(([f,t])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.value=f;
@@ -451,16 +363,16 @@ footer .sm{font-size:13px;color:var(--ink2);margin-top:12px}
   belt.addEventListener('click',()=>{setBelt(!belt.classList.contains('on'));chime()});
   document.getElementById('turb').addEventListener('click',()=>{const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');if(!belt.classList.contains('on')){setBelt(true);chime()}});
 
-  // windows float in
-  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.06});
-  document.querySelectorAll('.win').forEach(el=>io.observe(el));
+  // reveal
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 
   // call attendant
   const replies=['An attendant will be with you shortly.','Estimated wait: 3 to 5 business days.','The attendant is currently serving the trolley.','Your call is important to us. Please hold.','Have you tried LinkedIn instead?'];
   let r=0;const call=document.getElementById('call'),cm=document.getElementById('callMsg');
   call.addEventListener('click',()=>{r=(r+1)%replies.length;cm.textContent=replies[r];call.classList.add('lit');chime();setTimeout(()=>call.classList.remove('lit'),1500)});
 
-  // cookies.exe, nothing stored
+  // cookie toast, nothing stored
   const t=document.getElementById('toast'),tm=document.getElementById('toastMsg');
   setTimeout(()=>t.classList.add('show'),4000);
   t.querySelector('[data-x]').addEventListener('click',()=>t.classList.remove('show'));
