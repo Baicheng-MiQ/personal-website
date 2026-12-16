@@ -200,12 +200,59 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .chan{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqi;text-align:center;padding:6cqi;color:#fff;font:5cqi/1.15 var(--osd);letter-spacing:.05em}
 .chan.show{display:flex}
 .chan small{font:2.8cqi/1.4 var(--ui);letter-spacing:0;opacity:.9;max-width:80%}
-.chan.map{background:radial-gradient(circle at 60% 40%,#2f6fbf,#0d2a5c)}
 .chan.snow{background-color:#3a3d44;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='1.2' numOctaves='1'/%3E%3C/filter%3E%3Crect width='120' height='120' filter='url(%23n)'/%3E%3C/svg%3E");animation:snow .15s steps(2) infinite}
 @keyframes snow{50%{background-position:37px 21px}}
 .chan.snow b{background:rgba(0,0,0,.65);padding:.5cqi 2cqi;font-weight:400}
-.chan.duty{background:linear-gradient(180deg,#7a1f3d,#2a0b1a)}
+.osdch{position:absolute;left:3cqi;top:9.5cqi;z-index:9;display:none;padding:1cqi 2cqi;background:rgba(0,0,0,.72);color:#7dff9a;font:4cqi/1 var(--osd);letter-spacing:.08em}
+.osdch.show{display:block}
+.chan .ttl{font:3.6cqi/1 var(--osd);letter-spacing:.1em;color:#ffd84a}
+.chan.map,.chan.news,.chan.game{padding:0}
+.chan.map svg{position:absolute;inset:0;width:100%;height:100%}
+.chan.map .panel{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.6cqi 3cqi;padding:1.6cqi 3cqi;background:rgba(0,10,40,.8);font:2.8cqi/1.15 var(--osd);color:#9fd0ff;text-align:left;letter-spacing:.04em}
+.chan.map .panel span{display:block;color:#ffd84a;font-size:3.6cqi}
 .chan.music{background:linear-gradient(180deg,#123a2a,#061a12)}
+.eq{display:flex;align-items:flex-end;gap:1cqi;height:22cqi;margin:2cqi 0}
+.eq i{display:block;width:3cqi;height:8%;background:linear-gradient(180deg,#d8ff9a,#2fbf5a);transition:height .12s}
+.np{font:4cqi/1.2 var(--osd)}.np b{font-weight:400;color:#d8ff9a}
+.chan.duty{background:linear-gradient(180deg,#7a1f3d,#2a0b1a)}
+.duty .ix{font:3cqi var(--osd);opacity:.7}.duty .nm{font:7.5cqi/1.05 var(--osd)}.duty .ds{font:3cqi/1.4 var(--ui);opacity:.9;max-width:80%}
+.duty .pr{margin-top:1cqi;background:#ffd84a;color:#2a0b1a;font:5cqi/1.1 var(--osd);padding:.4cqi 2.5cqi;transform:rotate(-3deg)}
+.chan.news{background:linear-gradient(180deg,#0b1a3f,#050c22);justify-content:flex-start;text-align:left;align-items:stretch}
+.news .bar{display:flex;justify-content:space-between;padding:1.6cqi 3cqi;background:#c0122a;font:4.2cqi/1 var(--osd);letter-spacing:.08em}
+.news .hl{padding:5cqi 5cqi 0;font:6.4cqi/1.1 var(--osd);text-wrap:balance}
+.news .src{padding:2cqi 5cqi 1cqi;font:3.4cqi var(--osd);color:#ffd84a;letter-spacing:.06em}
+.news small{padding:0 5cqi;max-width:none}
+.news .tick{position:absolute;left:0;right:0;bottom:0;overflow:hidden;white-space:nowrap;background:#fff;color:#0b1a3f;font:3.6cqi/1.6 var(--osd)}
+.news .tick span{display:inline-block;padding-left:100%;animation:mq 40s linear infinite}
+.chan.capt{background:linear-gradient(160deg,#0a246a,#3a6fc0);flex-direction:row;align-items:stretch;padding:5cqi;gap:4cqi;text-align:left}
+.capt img{width:34%;object-fit:cover;object-position:50% 6%;border:.6cqi solid #fff;box-shadow:0 2cqi 4cqi rgba(0,0,0,.4)}
+.capt .cr{flex:1;display:flex;flex-direction:column;min-height:0;gap:1.5cqi}
+.capt .roll{position:relative;flex:1;overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(transparent,#000 12%,#000 88%,transparent)}
+.capt .rl2{position:absolute;left:0;right:0;top:0;animation:roll 26s linear infinite;font:4.2cqi/1.3 var(--osd)}
+.capt .rl2 p.h{color:#ffd84a;margin-top:2.5cqi;font-size:3.4cqi;letter-spacing:.1em}
+.capt small{max-width:none}
+@keyframes roll{from{transform:translateY(46cqi)}to{transform:translateY(-100%)}}
+.chan.game{background:#9ea78e}
+.game canvas{position:absolute;inset:0;width:100%;height:100%}
+.gmsg{position:relative;display:flex;flex-direction:column;gap:1.5cqi;font:7cqi/1.05 var(--osd);color:#232a1b;background:rgba(158,167,142,.9);padding:2cqi 4cqi;border:.5cqi solid #232a1b}
+.gmsg small{color:#232a1b;font:3.2cqi/1.4 var(--osd);opacity:1;max-width:none}
+.gsc{position:absolute;left:2cqi;top:1.5cqi;font:3.6cqi var(--osd);color:#232a1b}
+.chan.calm{background:radial-gradient(circle at 50% 42%,#dcecff,#79abe6 55%,#3f78c4)}
+.calm .bub{position:absolute;left:50%;top:42%;width:14cqi;height:14cqi;margin:-7cqi 0 0 -7cqi;border-radius:50%;background:radial-gradient(circle at 38% 32%,#fff,#dff0ff 55%,rgba(255,255,255,.35));box-shadow:0 0 0 .5cqi rgba(255,255,255,.95),0 0 0 1.2cqi rgba(255,255,255,.35),0 0 8cqi rgba(255,255,255,.9);animation:box 16s infinite}
+@keyframes box{0%{transform:scale(1);animation-timing-function:ease-in-out}25%{transform:scale(2.4)}50%{transform:scale(2.4);animation-timing-function:ease-in-out}75%{transform:scale(1)}100%{transform:scale(1)}}
+.calm .bt{position:absolute;left:0;right:0;top:42%;transform:translateY(-50%);font:6cqi/1 var(--osd);color:#10264a;letter-spacing:.06em}
+.calm small{position:absolute;left:6cqi;right:6cqi;bottom:4cqi;max-width:none;color:#10264a;opacity:.85}
+/* programme guide card */
+.deck{display:flex;justify-content:center;align-items:flex-start;gap:44px;margin-top:30px;flex-wrap:wrap}
+.deck .rmt{margin:0}
+.guide{width:196px;padding:12px 14px 10px;background:#fbfaf5;border:1px solid #d9d4c6;box-shadow:0 14px 22px -14px rgba(20,20,40,.5);transform:rotate(3deg);color:#1b1d33}
+.guide .gh{font:21px/1 var(--osd);letter-spacing:.06em;color:#0a246a;border-bottom:2px solid #0a246a;padding-bottom:5px;margin-bottom:6px}
+.guide ol{list-style:none}
+.guide button{display:flex;gap:8px;width:100%;border:0;background:none;font:17px/1.2 var(--osd);letter-spacing:.03em;color:inherit;text-align:left;padding:2px 5px;cursor:pointer}
+.guide button b{font-weight:400;color:#c0122a;width:20px}
+.guide button:hover{background:#e8edf8}
+.guide button.cur{background:#0a246a;color:#fff}.guide button.cur b{color:#ffd84a}
+.guide .gf{font:12px/1.4 var(--ui);color:#4b5170;margin-top:6px}
 .vosd{position:absolute;right:3cqi;top:9cqi;z-index:8;display:none;padding:1cqi 2cqi;background:rgba(0,0,0,.7);color:#7dff9a;font:3.6cqi/1 var(--osd);letter-spacing:.08em}
 .vosd.show{display:block}
 .tube{container-type:inline-size;position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;border-radius:3px;box-shadow:inset 0 0 0 2px #111}
@@ -271,11 +318,13 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
           <span class="skip" id="skip" role="button" tabindex="0">SKIP ▸▸</span>
           <div class="chan" id="chan" aria-live="polite"></div>
           <div class="vosd" id="vosd" aria-hidden="true"></div>
+          <div class="osdch" id="osdch" aria-hidden="true"></div>
           <div class="done" id="done">CLEARED FOR TAKEOFF ✈<small>Thank you for your attention. Please scroll to your destination.</small></div>
         </div>
         <span class="ch" aria-hidden="true">CH 3</span><i class="pw" aria-hidden="true"></i>
       </div>
     </div>
+    <div class="deck">
     <div class="rmt" role="group" aria-label="Seat remote control">
       <div class="body">
         <div class="stow" aria-hidden="true">STOW FOR<br>TAXI, TAKE-OFF<br>AND LANDING</div>
@@ -294,6 +343,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
         </div>
       </div>
       <svg class="cord" viewBox="0 0 40 70" fill="none" stroke="#9c9b94" stroke-width="3" aria-hidden="true"><path d="M20 0v6c-9 2-9 8 0 10s9 8 0 10-9 8 0 10 9 8 0 10-9 8 0 10v14"/></svg>
+    </div>
+    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
     </div>
   </div>
 </section>
@@ -606,33 +657,101 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
   document.getElementById('chimeBtn').addEventListener('click',chime);
 
 
-  // seat remote
-  const seg=document.getElementById('seg'),chan=document.getElementById('chan'),vosd=document.getElementById('vosd');
-  const CH={1:['map','CH 1 · AIRSHOW MAP','Altitude 35,000 ft · Ground speed 870 km/h · Destination: a billion minds · Time to destination: working on it'],
-            2:['snow','<b>CH 2 · NO SIGNAL</b>','Please do not adjust your set. Adjust your expectations.'],
-            4:['music','CH 4 · AUDIO ONLY','Now playing: Cabin Chime (Extended Mix). Put your headphones on, then press ▶.'],
-            5:['duty','CH 5 · DUTY FREE','Projects at tax-free prices of £0.00. Press ▶ to browse the catalogue.']};
-  let ch=3,vol=7,osdT;
+  // seat remote + channels
+  const seg=document.getElementById('seg'),chan=document.getElementById('chan'),vosd=document.getElementById('vosd'),osdch=document.getElementById('osdch'),lcdi=document.getElementById('lcdi'),mode=document.querySelector('.dk.m'),bch=document.querySelector('.bezel .ch');
+  const NAMES={1:'AIRSHOW',2:'NO SIGNAL',3:'SAFETY VIDEO',4:'AUDIO',5:'DUTY FREE',6:'IN-FLIGHT NEWS',7:'MEET THE CAPTAIN',8:'GAMES',9:'CALM'};
+  const ICON={1:'✈',2:'×',4:'♪',5:'£',6:'N',7:'★',8:'◆',9:'○'};
+  let ch=3,vol=7,osdT,osdT2,cleanup=null,game=null;
+  const pad=n=>String(n).padStart(2,'0');
+
+  // CH4 boarding music, synthesized
+  const music={playing:false,timer:null,bars:null,bt:null,i:0,
+    note(m,t,d,type,g){const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=440*Math.pow(2,(m-69)/12);
+      const lv=g*(vol/10);e.gain.setValueAtTime(0,t);e.gain.linearRampToValueAtTime(lv,t+.02);e.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(e).connect(ac.destination);o.start(t);o.stop(t+d+.05)},
+    start(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume()}catch(e){return}
+      const mel=[72,76,79,76,74,79,81,79,72,76,79,84,81,79,76,74],bass=[48,45,41,43];let next=ac.currentTime+.06;const beat=.32;this.i=0;this.playing=true;
+      this.timer=setInterval(()=>{while(next<ac.currentTime+.25){const k=this.i%16;this.note(mel[k],next,.5,'triangle',.08);if(k%4===0)this.note(bass[(k/4)|0],next,1.2,'sine',.12);next+=beat;this.i++}
+        if(this.bars)this.bars.forEach(b=>b.style.height=(15+Math.random()*85)+'%')},60);
+      if(this.bt)this.bt.textContent='▶ PLAYING · MODE to stop';mode.classList.add('on')},
+    stop(){clearInterval(this.timer);this.playing=false;if(this.bars)this.bars.forEach(b=>b.style.height='8%');if(this.bt)this.bt.textContent='Press MODE to play. Headphones recommended, not provided.';mode.classList.remove('on')}};
+
+  // CH8 snake
+  const newGame=(el)=>{const cv=el.querySelector('canvas'),msg=el.querySelector('.gmsg'),sc=el.querySelector('.gsc'),W=24,H=18;
+    const r=cv.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;const cx=cv.getContext('2d'),cw=cv.width/W,chh=cv.height/H;
+    const g={alive:true,paused:false,s:[[8,9],[7,9],[6,9]],d:[1,0],nd:[1,0],f:null,n:0,t:null,
+      dir(k){const m={u:[0,-1],d:[0,1],l:[-1,0],r:[1,0]}[k];if(m&&!(m[0]===-g.d[0]&&m[1]===-g.d[1]))g.nd=m}};
+    const food=()=>{let p;do{p=[Math.random()*W|0,Math.random()*H|0]}while(g.s.some(q=>q[0]===p[0]&&q[1]===p[1]));g.f=p};food();
+    const draw=()=>{cx.fillStyle='#9ea78e';cx.fillRect(0,0,cv.width,cv.height);cx.fillStyle='#232a1b';g.s.forEach(([x,y])=>cx.fillRect(x*cw+1,y*chh+1,cw-2,chh-2));
+      const[fx,fy]=g.f;cx.fillStyle='#6b4520';cx.beginPath();cx.arc(fx*cw+cw/2,fy*chh+chh/2,Math.min(cw,chh)*.42,0,7);cx.fill();cx.fillStyle='#2a1708';
+      [[-.15,-.1],[.15,.05],[-.02,.18]].forEach(([a,b])=>{cx.fillRect(fx*cw+cw/2+a*cw-1.5*dpr,fy*chh+chh/2+b*chh-1.5*dpr,3*dpr,3*dpr)})};
+    g.t=setInterval(()=>{if(g.paused||!g.alive)return;g.d=g.nd;const h=[g.s[0][0]+g.d[0],g.s[0][1]+g.d[1]];
+      if(h[0]<0||h[1]<0||h[0]>=W||h[1]>=H||g.s.some(q=>q[0]===h[0]&&q[1]===h[1])){g.alive=false;msg.innerHTML='COOKIES DECLINED<br>GAME OVER<small>'+g.n+' accepted · MODE to retry</small>';msg.style.display='';return}
+      g.s.unshift(h);if(h[0]===g.f[0]&&h[1]===g.f[1]){g.n++;sc.textContent='COOKIES ACCEPTED: '+g.n;food()}else g.s.pop();draw()},140);
+    msg.style.display='none';draw();return g};
+
+  const CHS={
+    1:{cls:'map',enter(el){
+      el.innerHTML=`<svg viewBox="0 0 400 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="oc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2160b0"/><stop offset="1" stop-color="#0b2a63"/></linearGradient></defs>
+        <rect width="400" height="300" fill="url(#oc)"/><g stroke="rgba(255,255,255,.12)">${[40,80,120,160,200,240,280,320,360].map(x=>`<line x1="${x}" y1="0" x2="${x}" y2="300"/>`).join('')}${[50,100,150,200,250].map(y=>`<line x1="0" y1="${y}" x2="400" y2="${y}"/>`).join('')}</g>
+        <g fill="#cdb37a" stroke="#a68a50" stroke-width="1.2"><path d="M118 70c22-18 60-12 70 12 8 22-14 34-6 58-16 12-44 2-54-18-10-16-22-34-10-52z"/><path d="M92 92c-8-6-4-20 6-18 8 2 10 10 6 16-3 5-7 6-12 2zM84 104c-4-4 0-10 5-8 3 2 2 7-5 8z"/><path d="M212 118c34-30 112-24 156 6 30 22 26 92-10 122-40 34-112 26-136-6-22-28-34-92-10-122z"/><path d="M40 200c20-14 52-8 60 10 6 16-10 40-32 40-24 0-46-34-28-50z"/></g>
+        <path id="route" d="M98 98C170 30 300 50 318 176" fill="none" stroke="#ffd84a" stroke-width="1.6" stroke-dasharray="4 4"/><path id="flown" d="M98 98C170 30 300 50 318 176" fill="none" stroke="#ffd84a" stroke-width="2.4"/>
+        <circle cx="98" cy="98" r="3" fill="#fff"/><circle cx="318" cy="176" r="3.5" fill="#ff5a4a"/>
+        <g font-family="VT323,monospace" font-size="13" fill="#fff"><text x="60" y="122">LONDON</text><text x="268" y="196">1,000,000,000 MINDS</text></g>
+        <g id="plane"><path d="M8 0L-4-2-6-8-8-8-7-2-10-1-11-4-12-4-12 4-11 4-10 1-7 2-8 8-6 8-4 2z" fill="#fff" stroke="#10264a" stroke-width=".6"/></g></svg>
+        <div class="panel"><div>ALTITUDE<span>35,000 FT</span></div><div>GROUND SPEED<span>870 KM/H</span></div><div>OUTSIDE TEMP<span>−56 °C</span></div><div>LONDON TIME<span id="mt">--:--</span></div><div>MINDS TO GO<span id="md">1,000,000,000</span></div><div>ARRIVAL<span>WORKING ON IT</span></div></div>`;
+      const route=el.querySelector('#route'),fl=el.querySelector('#flown'),pl=el.querySelector('#plane'),md=el.querySelector('#md'),mt=el.querySelector('#mt'),L=route.getTotalLength(),t0=performance.now();let raf;
+      const step=now=>{const f=((now-t0)/60000)%1,p=route.getPointAtLength(f*L),q=route.getPointAtLength(Math.min(L,f*L+1));
+        pl.setAttribute('transform',`translate(${p.x} ${p.y}) rotate(${Math.atan2(q.y-p.y,q.x-p.x)*57.3})`);fl.style.strokeDasharray=`${f*L} ${L}`;
+        md.textContent=Math.round(1e9*(1-f)).toLocaleString('en-GB');const d=new Date();mt.textContent=pad(d.getHours())+':'+pad(d.getMinutes());raf=requestAnimationFrame(step)};
+      raf=requestAnimationFrame(step);return()=>cancelAnimationFrame(raf)}},
+    2:{cls:'snow',enter(el){el.innerHTML='<b>CH 2 · NO SIGNAL</b><small>Please do not adjust your set. Adjust your expectations.</small>'}},
+    4:{cls:'music',enter(el){el.innerHTML=`<div class="ttl">CH 4 · AUDIO</div><div class="eq">${'<i></i>'.repeat(18)}</div><div class="np">Now playing: <b>Boarding Music (Extended Mix)</b></div><small id="ast"></small>`;
+      music.bars=[...el.querySelectorAll('.eq i')];music.bt=el.querySelector('#ast');music.stop();return()=>{music.stop();music.bars=null;music.bt=null}},
+      mode(){music.playing?music.stop():music.start()}},
+    5:{cls:'duty',enter(el){const items=[['Ash','An AI built for mental health, at Slingshot AI.','NOT FOR SALE'],['MotionInput EyeGaze','Control a computer with your eyes and a webcam.','£0.00'],['Calmify.ai','A CBT chatbot from 2023. Thousands of users.','DISCONTINUED'],['SeeMenu','Reads a menu and explains it with AI.','£0.00'],['Jury Sim','Predicts jury behaviour. 3rd of 50 at Entrepreneur First.','£0.00'],['MemoryHub & Crash Heatmap','Two wins at Samsara’s Hacksara.','£0.00'],['TACO Pressure Index','Turbulence forecasts for policy U-turns.','£0.00'],['Swarmy','Several agents, one shared problem.','£0.00']];
+      let i=0;const show=()=>{const[a,b,c]=items[i];el.innerHTML=`<div class="ttl">CH 5 · DUTY FREE</div><div class="ix">ITEM ${i+1} OF ${items.length}</div><div class="nm"></div><div class="ds"></div><div class="pr"></div><small>MODE to browse the full catalogue</small>`;
+        el.querySelector('.nm').textContent=a;el.querySelector('.ds').textContent=b;el.querySelector('.pr').textContent=c;i=(i+1)%items.length};
+      show();const iv=setInterval(show,3500);return()=>clearInterval(iv)},mode(){location.hash='dutyfree'}},
+    6:{cls:'news',enter(el){const hs=[['BBC reporter plays Minecraft with his eyes using UCL’s MotionInput','BBC NEWS · APR 2024'],['UCL profiles Computer Science alum on the route from MotionInput to Slingshot AI','UCL · DEC 2026'],['Richard Cloudesley School pupils put touchless computing to the test','UCL NEWS · APR 2024'],['Local engineer wins Samsara hackathon. Then does it again.','CABIN DESK'],['Website confirmed to use zero cookies. Visitors urged to accept them anyway.','CABIN DESK'],['Captain insists flight will not depart until safety video is watched','CABIN DESK']];
+      el.innerHTML=`<div class="bar"><span>IN-FLIGHT NEWS</span><span>LIVE*</span></div><div class="hl"></div><div class="src"></div><small>*Recorded. MODE to read the full stories.</small><div class="tick"><span>${hs.map(h=>'✦ '+h[0]).join('  ')}  ✦</span></div>`;
+      let i=0;const hl=el.querySelector('.hl'),src=el.querySelector('.src');const show=()=>{hl.textContent=hs[i][0];src.textContent=hs[i][1];i=(i+1)%hs.length};show();const iv=setInterval(show,5000);return()=>clearInterval(iv)},mode(){location.hash='press'}},
+    7:{cls:'capt',enter(el){const ls=[['h','YOUR CAPTAIN'],['','Baicheng Yin'],['','Product Engineer, Ash by Slingshot AI'],['h','FLIGHT HOURS'],['','Samsara · 2024 to 2026'],['','UCL Computer Science · 2025'],['','MotionInput EyeGaze · on BBC News'],['h','CERTIFICATIONS'],['','2× Hacksara winner'],['','3rd of 50, Entrepreneur First'],['h','ON BOARD'],['','Calmify.ai, built 2023'],['','A clarinet'],['h','DESTINATION'],['','A billion people helped by AI therapy'],['h','UNIFORM'],['','Skirt. Heels. Confidence.']];
+      el.innerHTML=`<img src="assets/preview.jpg" alt=""><div class="cr"><div class="ttl">CH 7 · MEET THE CAPTAIN</div><div class="roll"><div class="rl2">${ls.map(([c,t])=>`<p class="${c}">${t}</p>`).join('')}</div></div><small>MODE to read the flight log</small></div>`},mode(){location.hash='log'}},
+    8:{cls:'game',enter(el){el.innerHTML='<canvas></canvas><div class="gsc">COOKIES ACCEPTED: 0</div><div class="gmsg">SNAKE<small>Collect cookies. Accept every one.<br>MODE to start · CH and VOL to steer · arrow keys work too</small></div>';
+      return()=>{if(game){clearInterval(game.t);game=null}}},
+      mode(){if(game&&game.alive){game.paused=!game.paused;const m=chan.querySelector('.gmsg');m.innerHTML='PAUSED<small>MODE to resume</small>';m.style.display=game.paused?'':'none'}else{if(game)clearInterval(game.t);chan.querySelector('.gsc').textContent='COOKIES ACCEPTED: 0';game=newGame(chan)}}},
+    9:{cls:'calm',enter(el){el.innerHTML='<div class="bub"></div><div class="bt">Breathe in</div><small>CH 9 · CALM · Box breathing, four seconds each. A short break from the doomscroll.</small>';
+      const w=['Breathe in','Hold','Breathe out','Hold'];let i=0;const bt=el.querySelector('.bt');const iv=setInterval(()=>{i=(i+1)%4;bt.textContent=w[i]},4000);return()=>clearInterval(iv)}}
+  };
+
   const showVol=()=>{vosd.textContent='VOL '+'▮'.repeat(vol)+'▯'.repeat(10-vol);vosd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>vosd.classList.remove('show'),1400)};
-  const setCh=n=>{ch=(n+5-1)%5+1;seg.textContent=String(ch).padStart(2,'0');document.getElementById('lcdi').textContent=ch===4?'♪':ch===3?(v.paused?'▶':'❚❚'):'';document.querySelector('.bezel .ch').textContent='CH '+ch;
-    if(ch===3){chan.className='chan';chan.innerHTML=''}else{v.pause();const c=CH[ch];chan.className='chan show '+c[0];chan.innerHTML=c[1]+'<small>'+c[2]+'</small>'}};
+  const setCh=n=>{if(cleanup){cleanup();cleanup=null}if(game){clearInterval(game.t);game=null}
+    ch=((n-1)%9+9)%9+1;seg.textContent=pad(ch);bch.textContent='CH '+ch;lcdi.textContent=ch===3?(v.paused?'▶':'❚❚'):ICON[ch];
+    osdch.textContent='CH '+pad(ch)+' · '+NAMES[ch];osdch.classList.add('show');clearTimeout(osdT2);osdT2=setTimeout(()=>osdch.classList.remove('show'),2000);
+    document.querySelectorAll('.guide [data-ch]').forEach(x=>x.classList.toggle('cur',+x.dataset.ch===ch));
+    if(ch===3){chan.className='chan';chan.innerHTML='';mode.classList.toggle('on',!v.paused);return}
+    v.pause();mode.classList.remove('on');chan.className='chan show '+CHS[ch].cls;cleanup=CHS[ch].enter(chan)||null};
   const press=b=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),120)};
+  const steer={chu:'u',chd:'d',vold:'l',volu:'r'};
   document.querySelectorAll('.rmt [data-k]').forEach(b=>b.addEventListener('click',()=>{press(b);const k=b.dataset.k;
+    if(game&&game.alive&&!game.paused&&steer[k]){game.dir(steer[k]);return}
     if(k==='chu')setCh(ch+1);
     else if(k==='chd')setCh(ch-1);
     else if(k==='volu'||k==='vold'){vol=Math.max(0,Math.min(10,vol+(k==='volu'?1:-1)));v.volume=vol/10;v.muted=vol===0;showVol()}
     else if(k==='play'){
-      if(ch===5){location.hash='dutyfree';return}
-      if(ch===4){chime();return}
-      if(ch!==3)setCh(3);
+      if(ch!==3){CHS[ch].mode&&CHS[ch].mode();return}
       if(pb.isConnected||v.paused&&!v.ended)start();else if(v.ended){done.classList.remove('show');v.currentTime=0;v.play()}else v.pause()}
     else if(k==='light'){const on=document.getElementById('rl1').classList.toggle('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
     else if(k==='call'){document.getElementById('attLamp').classList.add('on');b.classList.add('on');b.setAttribute('aria-pressed',true);chime()}
     else if(k==='cancel'){document.getElementById('attLamp').classList.remove('on');const c=document.querySelector('.cb.cbc');c.classList.remove('on');c.setAttribute('aria-pressed',false)}
   }));
+  document.querySelectorAll('.guide [data-ch]').forEach(b=>b.addEventListener('click',()=>setCh(+b.dataset.ch)));
+  document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('input,textarea,[contenteditable]'))return;
+    const ak={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];
+    if(ak&&game&&game.alive&&!game.paused){e.preventDefault();game.dir(ak)}
+    else if(/^[1-9]$/.test(e.key)&&!e.metaKey&&!e.ctrlKey&&!e.altKey)setCh(+e.key)});
   v.volume=vol/10;
-  const lcdi=document.getElementById('lcdi'),mode=document.querySelector('.dk.m');
-  v.addEventListener('play',()=>{if(ch===3)lcdi.textContent='❚❚';mode.classList.add('on')});v.addEventListener('pause',()=>{if(ch===3)lcdi.textContent='▶';mode.classList.remove('on')});
+  v.addEventListener('play',()=>{if(ch===3){lcdi.textContent='❚❚';mode.classList.add('on')}});v.addEventListener('pause',()=>{if(ch===3){lcdi.textContent='▶';mode.classList.remove('on')}});
   // seatbelt sign
   const belt=document.getElementById('belt');
   belt.addEventListener('click',()=>{const on=belt.classList.toggle('on');belt.setAttribute('aria-pressed',on);document.getElementById('beltSign').classList.toggle('lit',on);chime()});
