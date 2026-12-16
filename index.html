@@ -167,24 +167,34 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
   box-shadow:0 0 0 3px #cbc7bd,0 0 0 4px #a9a499,0 30px 40px -24px rgba(20,20,50,.6),inset 0 1px 0 rgba(255,255,255,.08)}
 .bezel .pw{position:absolute;right:12px;bottom:6px;width:5px;height:5px;border-radius:50%;background:#43e07a;box-shadow:0 0 6px #43e07a}
 .bezel .ch{position:absolute;left:12px;bottom:3px;font:13px var(--osd);letter-spacing:.08em;color:#5d606a}
-/* armrest passenger control unit */
-.pcu{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:12px 14px;width:fit-content;max-width:100%;margin:34px auto 0;padding:14px 18px;border-radius:14px 14px 22px 22px;
-  background:linear-gradient(180deg,#55575e,#34363b 60%,#2b2c30);box-shadow:0 18px 30px -16px rgba(20,20,40,.7),inset 0 1px 0 rgba(255,255,255,.2),inset 0 -3px 0 rgba(0,0,0,.4);
-  transform:perspective(900px) rotateX(22deg);transform-origin:50% 0}
-.pcu .jacks{display:flex;gap:7px}
-.pcu .jacks i{width:13px;height:13px;border-radius:50%;background:radial-gradient(circle,#000 0 38%,#888a90 42% 58%,#2b2c30 62%)}
-.seg{min-width:54px;padding:2px 8px;border-radius:4px;background:#180504;box-shadow:inset 0 1px 4px #000;font:30px/1 var(--osd);letter-spacing:.12em;color:#ff4433;text-shadow:0 0 8px rgba(255,60,40,.8);text-align:center}
-.seg small{display:block;font:11px/1 var(--ui);letter-spacing:.08em;color:#7a3a33;text-shadow:none;margin-top:2px}
-.pair{display:flex;flex-direction:column;align-items:center;gap:3px}
-.pair span{font:600 10px/1 var(--ui);letter-spacing:.1em;color:#b9bcc4}
-.pk{width:40px;height:28px;border:0;border-radius:6px;cursor:pointer;font:700 14px var(--ui);color:#3b3d42;
-  background:linear-gradient(180deg,#f1efe9,#c9c5bb);box-shadow:0 3px 0 #8e8a80,0 4px 6px rgba(0,0,0,.4),inset 0 1px 0 #fff}
-.pk:active,.pk.down{transform:translateY(2px);box-shadow:0 1px 0 #8e8a80,0 2px 3px rgba(0,0,0,.4),inset 0 1px 0 #fff}
-.pk.round{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
-.pk.call{background:linear-gradient(180deg,#9cc8ff,#4f8fe0);color:#fff;box-shadow:0 3px 0 #2d5f9e,0 4px 6px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.6)}
-.pk.playk{width:58px;height:44px;border-radius:10px;background:linear-gradient(180deg,#ffe9a8,#e0b84a);box-shadow:0 3px 0 #9c7a22,0 4px 6px rgba(0,0,0,.4),inset 0 1px 0 #fff}
-.pk svg{width:20px;height:20px}
-.pcu .lbl2{font:600 10px var(--ui);letter-spacing:.1em;color:#b9bcc4;text-align:center;margin-top:3px}
+/* PTV handset, modelled on a 747-400 economy remote */
+.rmt{position:relative;width:118px;margin:30px auto 0;transform:rotate(-9deg);transform-origin:50% 0}
+.rmt .body{position:relative;padding:14px 12px 16px;border-radius:56px 56px 50px 50px/70px 70px 60px 60px;
+  background:linear-gradient(100deg,#bdbcb4 0%,#d9d8d1 30%,#d1d0c8 70%,#b4b3ab 100%);
+  box-shadow:0 18px 24px -12px rgba(20,20,40,.55),inset 0 2px 1px rgba(255,255,255,.7),inset 0 -3px 4px rgba(0,0,0,.18)}
+.rmt .stow{font:700 7.5px/1.15 Arial,Helvetica,sans-serif;letter-spacing:.02em;text-align:center;color:#222;margin-top:4px}
+.lcd{margin:8px auto 0;width:74px;height:30px;border-radius:3px;display:flex;align-items:center;justify-content:center;gap:4px;
+  background:linear-gradient(180deg,#9ea78e,#b4bca3);box-shadow:inset 0 1px 3px rgba(0,0,0,.45),0 0 0 2px #a9a8a0;font:26px/1 var(--osd);color:#232a1b;letter-spacing:.06em}
+.lcd i{font-style:normal;font-size:14px;opacity:.85}
+.dpad{position:relative;width:96px;height:96px;margin:12px auto 0}
+.dk{position:absolute;border:0;padding:0;cursor:pointer;font:700 8.5px/1 Arial,Helvetica,sans-serif;color:#2d331f;
+  background:linear-gradient(180deg,#f0f6d8,#d6e3a8);box-shadow:0 0 6px rgba(190,230,90,.75),0 2px 0 #9aa070,inset 0 1px 0 #fff;display:grid;place-items:center}
+.dk:active,.dk.down{transform:translateY(1px);box-shadow:0 0 9px rgba(190,230,90,.95),0 1px 0 #9aa070}
+.dk.u,.dk.d{left:30px;width:36px;height:24px;border-radius:7px}
+.dk.u{top:0;border-radius:12px 12px 7px 7px}.dk.d{bottom:0;border-radius:7px 7px 12px 12px}
+.dk.l,.dk.r{top:30px;width:24px;height:36px;border-radius:7px;line-height:.95;text-align:center}
+.dk.l{left:0;border-radius:12px 7px 7px 12px}.dk.r{right:0;border-radius:7px 12px 12px 7px}
+.dk.m{left:30px;top:32px;width:36px;height:32px;border-radius:50%;font-size:7.5px;background:linear-gradient(180deg,#f3f3ec,#d3d2ca);box-shadow:0 2px 0 #9b9a92,inset 0 1px 0 #fff}
+.dk.m.on{background:linear-gradient(180deg,#f0f6d8,#d6e3a8);box-shadow:0 0 6px rgba(190,230,90,.75),0 2px 0 #9aa070}
+.well{margin:12px auto 0;width:88px;padding:8px 6px 9px;border-radius:28px 28px 34px 34px;background:linear-gradient(180deg,#c3c2ba,#cfcec7);box-shadow:inset 0 2px 4px rgba(0,0,0,.25),0 1px 0 rgba(255,255,255,.6);
+  display:grid;grid-template-columns:1fr 1fr;justify-items:center;gap:6px 4px}
+.cb{width:30px;height:30px;border-radius:50%;border:0;padding:0;cursor:pointer;display:grid;place-items:center;
+  background:radial-gradient(circle at 50% 40%,#2c2f2a,#121410);box-shadow:0 0 0 2px #b8d86a,0 0 7px rgba(190,230,90,.7),0 2px 2px rgba(0,0,0,.4)}
+.cb svg{width:17px;height:17px}
+.cb.lt{grid-column:1/-1}
+.cb.on{box-shadow:0 0 0 2px #ffe27a,0 0 14px 3px rgba(255,220,100,.9)}
+.cb.cbc.on{box-shadow:0 0 0 2px #7fc0ff,0 0 14px 3px rgba(100,170,255,.9)}
+.cord{display:block;width:40px;height:70px;margin:-4px auto 0}
 .rl.on{background:radial-gradient(circle,#fffdf0,#ffe58a 70%);box-shadow:inset 0 0 0 2px #e8cf7a,0 0 18px 8px rgba(255,232,150,.85)}
 .att.on{background:#8cc0ff;box-shadow:0 0 12px 4px rgba(80,160,255,.8)}
 .chan{position:absolute;inset:0;z-index:7;display:none;flex-direction:column;align-items:center;justify-content:center;gap:1.5cqi;text-align:center;padding:6cqi;color:#fff;font:5cqi/1.15 var(--osd);letter-spacing:.05em}
@@ -198,7 +208,6 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .chan.music{background:linear-gradient(180deg,#123a2a,#061a12)}
 .vosd{position:absolute;right:3cqi;top:9cqi;z-index:8;display:none;padding:1cqi 2cqi;background:rgba(0,0,0,.7);color:#7dff9a;font:3.6cqi/1 var(--osd);letter-spacing:.08em}
 .vosd.show{display:block}
-@media (max-width:520px){.pcu{width:100%;gap:10px 12px;padding:12px}.pcu .jacks{display:none}}
 .tube{container-type:inline-size;position:relative;aspect-ratio:4/3;overflow:hidden;background:#000;border-radius:3px;box-shadow:inset 0 0 0 2px #111}
 .tube video,.tube .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
 .tube::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:4;background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,0) 40%),repeating-linear-gradient(0deg,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
@@ -267,14 +276,24 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
         <span class="ch" aria-hidden="true">CH 3</span><i class="pw" aria-hidden="true"></i>
       </div>
     </div>
-    <div class="pcu" role="group" aria-label="Seat remote control">
-      <div class="jacks" aria-hidden="true"><i></i><i></i></div>
-      <div class="seg" id="seg" aria-label="Channel">03<small>CHANNEL</small></div>
-      <div class="pair"><button class="pk" data-k="chu" aria-label="Channel up">▲</button><span>CH</span><button class="pk" data-k="chd" aria-label="Channel down">▼</button></div>
-      <div class="pair"><button class="pk" data-k="volu" aria-label="Volume up">+</button><span>VOL</span><button class="pk" data-k="vold" aria-label="Volume down">−</button></div>
-      <div><button class="pk playk" data-k="play" aria-label="Play or pause"><svg viewBox="0 0 24 24" fill="#3b3d42"><path d="M3 5v14l9-7z"/><rect x="14" y="5" width="3" height="14"/><rect x="19" y="5" width="3" height="14"/></svg></button><div class="lbl2">PLAY</div></div>
-      <div><button class="pk round" data-k="light" aria-label="Reading light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="#3b3d42" stroke-width="2"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3z"/></svg></button><div class="lbl2">LIGHT</div></div>
-      <div><button class="pk round call" data-k="call" aria-label="Call attendant" aria-pressed="false"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="6" r="3.2"/><path d="M6 21v-5.5C6 12.5 8.7 11 12 11s6 1.5 6 4.5V21z"/></svg></button><div class="lbl2">CALL</div></div>
+    <div class="rmt" role="group" aria-label="Seat remote control">
+      <div class="body">
+        <div class="stow" aria-hidden="true">STOW FOR<br>TAXI, TAKE-OFF<br>AND LANDING</div>
+        <div class="lcd" aria-label="Channel"><span id="seg">03</span><i id="lcdi">▶</i></div>
+        <div class="dpad">
+          <button class="dk u" data-k="chu" aria-label="Channel up">▲<br>CH</button>
+          <button class="dk l" data-k="vold" aria-label="Volume down">▼<br>V<br>O<br>L</button>
+          <button class="dk m" data-k="play" aria-label="Mode: play or pause">MODE</button>
+          <button class="dk r" data-k="volu" aria-label="Volume up">V<br>O<br>L<br>▲</button>
+          <button class="dk d" data-k="chd" aria-label="Channel down">CH<br>▼</button>
+        </div>
+        <div class="well">
+          <button class="cb cbc" data-k="call" aria-label="Call attendant" aria-pressed="false"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5.5" r="2.6"/><path d="M8 21v-8.5C8 10 9.8 9 12 9s4 1 4 3.5V21z"/><rect x="16.5" y="11" width="4" height="2.4" rx="1"/></svg></button>
+          <button class="cb" data-k="cancel" aria-label="Cancel call"><svg viewBox="0 0 24 24" fill="#fff"><circle cx="12" cy="5.5" r="2.6"/><path d="M8 21v-8.5C8 10 9.8 9 12 9s4 1 4 3.5V21z"/><path d="M4 4l16 16" stroke="#e53935" stroke-width="2.6"/></svg></button>
+          <button class="cb lt" data-k="light" aria-label="Reading light" aria-pressed="false"><svg viewBox="0 0 24 24" fill="#fff"><path d="M9 3h6l-1 3h-4z"/><path d="M7 6h10l3 9H4z"/><path d="M10 17h4v2a2 2 0 0 1-4 0z"/></svg></button>
+        </div>
+      </div>
+      <svg class="cord" viewBox="0 0 40 70" fill="none" stroke="#9c9b94" stroke-width="3" aria-hidden="true"><path d="M20 0v6c-9 2-9 8 0 10s9 8 0 10-9 8 0 10 9 8 0 10-9 8 0 10v14"/></svg>
     </div>
   </div>
 </section>
@@ -595,10 +614,10 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
             5:['duty','CH 5 · DUTY FREE','Projects at tax-free prices of £0.00. Press ▶ to browse the catalogue.']};
   let ch=3,vol=7,osdT;
   const showVol=()=>{vosd.textContent='VOL '+'▮'.repeat(vol)+'▯'.repeat(10-vol);vosd.classList.add('show');clearTimeout(osdT);osdT=setTimeout(()=>vosd.classList.remove('show'),1400)};
-  const setCh=n=>{ch=(n+5-1)%5+1;seg.firstChild.nodeValue=String(ch).padStart(2,'0');document.querySelector('.bezel .ch').textContent='CH '+ch;
+  const setCh=n=>{ch=(n+5-1)%5+1;seg.textContent=String(ch).padStart(2,'0');document.getElementById('lcdi').textContent=ch===4?'♪':ch===3?(v.paused?'▶':'❚❚'):'';document.querySelector('.bezel .ch').textContent='CH '+ch;
     if(ch===3){chan.className='chan';chan.innerHTML=''}else{v.pause();const c=CH[ch];chan.className='chan show '+c[0];chan.innerHTML=c[1]+'<small>'+c[2]+'</small>'}};
   const press=b=>{b.classList.add('down');setTimeout(()=>b.classList.remove('down'),120)};
-  document.querySelectorAll('.pcu [data-k]').forEach(b=>b.addEventListener('click',()=>{press(b);const k=b.dataset.k;
+  document.querySelectorAll('.rmt [data-k]').forEach(b=>b.addEventListener('click',()=>{press(b);const k=b.dataset.k;
     if(k==='chu')setCh(ch+1);
     else if(k==='chd')setCh(ch-1);
     else if(k==='volu'||k==='vold'){vol=Math.max(0,Math.min(10,vol+(k==='volu'?1:-1)));v.volume=vol/10;v.muted=vol===0;showVol()}
@@ -607,10 +626,13 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
       if(ch===4){chime();return}
       if(ch!==3)setCh(3);
       if(pb.isConnected||v.paused&&!v.ended)start();else if(v.ended){done.classList.remove('show');v.currentTime=0;v.play()}else v.pause()}
-    else if(k==='light'){const on=document.getElementById('rl1').classList.toggle('on');b.setAttribute('aria-pressed',on)}
-    else if(k==='call'){const on=document.getElementById('attLamp').classList.toggle('on');b.setAttribute('aria-pressed',on);if(on)chime()}
+    else if(k==='light'){const on=document.getElementById('rl1').classList.toggle('on');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)}
+    else if(k==='call'){document.getElementById('attLamp').classList.add('on');b.classList.add('on');b.setAttribute('aria-pressed',true);chime()}
+    else if(k==='cancel'){document.getElementById('attLamp').classList.remove('on');const c=document.querySelector('.cb.cbc');c.classList.remove('on');c.setAttribute('aria-pressed',false)}
   }));
   v.volume=vol/10;
+  const lcdi=document.getElementById('lcdi'),mode=document.querySelector('.dk.m');
+  v.addEventListener('play',()=>{if(ch===3)lcdi.textContent='❚❚';mode.classList.add('on')});v.addEventListener('pause',()=>{if(ch===3)lcdi.textContent='▶';mode.classList.remove('on')});
   // seatbelt sign
   const belt=document.getElementById('belt');
   belt.addEventListener('click',()=>{const on=belt.classList.toggle('on');belt.setAttribute('aria-pressed',on);document.getElementById('beltSign').classList.toggle('lit',on);chime()});
