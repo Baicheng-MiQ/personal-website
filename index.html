@@ -20,7 +20,7 @@
 <meta name="theme-color" content="#7fb2ff">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' fill='%237fb2ff'/%3E%3Cpath d='M2 9h12L9 6V2L7 2v4L2 9zm4 1v3l2-1 2 1v-3z' fill='%23fff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=VT323&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
 <style>
 /* VOICE: deadpan cabin announcement, read by a sleepy VHS tape.
    IDEA: a Windows 98 desktop floating in an endless sky; every window is an in-flight safety document.
@@ -606,10 +606,37 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
 .dlg .body{display:flex;gap:12px;align-items:flex-start;padding:14px}
 .dlg .body p{font-size:13px}
 .dlg .btns{display:flex;gap:8px;justify-content:flex-end;padding:0 14px 14px;flex-wrap:wrap}
-.masks{position:fixed;top:0;left:0;right:0;z-index:58;display:flex;justify-content:space-around;pointer-events:none;opacity:0;transition:opacity .2s}.masks.drop{opacity:1}
-.mask{width:2px;height:0;background:rgba(160,190,255,.8);position:relative;transition:height 1.2s cubic-bezier(.3,1.4,.5,1)}
-.mask::after{content:"";position:absolute;bottom:-22px;left:-14px;width:30px;height:24px;border-radius:40% 40% 50% 50%;background:#ffe36b;box-shadow:inset 0 -4px 0 #d9b200}
-.masks.drop .mask{height:var(--h)}
+.oxy{position:fixed;inset:0;z-index:58;pointer-events:none;display:none}
+.oxy.on{display:block}
+.oxy .tubes{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cup{position:absolute;width:40px;height:32px;margin:-6px 0 0 -20px;pointer-events:auto;cursor:grab;touch-action:none;transition:left .7s cubic-bezier(.3,1.6,.5,1),top .7s cubic-bezier(.3,1.6,.5,1),opacity .3s;filter:drop-shadow(3px 3px 0 rgba(0,0,0,.35))}
+.cup svg{display:block;width:100%;height:100%}
+.cup.drag{transition:none;cursor:grabbing;z-index:2}
+.cup.on-face{pointer-events:none;transition:left .15s,top .15s,opacity .3s .1s}
+.pxl{font-family:"Press Start 2P",var(--osd),monospace;letter-spacing:0}
+.oxy .hint{position:absolute;left:50%;top:250px;transform:translateX(-50%);display:none;font:11px/1.4 "Press Start 2P",monospace;color:#fff;background:#10264a;padding:9px 12px;border:3px solid #fff;box-shadow:0 0 0 3px #1a1a2e,6px 6px 0 3px rgba(0,0,0,.4);white-space:nowrap;animation:blink 1s steps(1) infinite}
+.oxy .hint.show{display:block}
+.pax{position:absolute;left:50%;bottom:-260px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:10px;transition:bottom .6s steps(5)}
+.pax.in{bottom:18px}
+.pax .spr svg{display:block;filter:drop-shadow(6px 6px 0 rgba(0,0,0,.35))}
+.pax.saved .spr{animation:hop .5s steps(2) 6}
+@keyframes hop{50%{transform:translateY(-12px)}}
+.pax .bubble{position:relative;max-width:240px;font:10px/1.5 "Press Start 2P",monospace;color:#1a1a2e;background:#fff;padding:8px 10px;border:3px solid #1a1a2e;box-shadow:4px 4px 0 rgba(0,0,0,.35);text-align:center}
+.pax .bubble::after{content:"";position:absolute;left:50%;bottom:-12px;width:12px;height:12px;margin-left:-6px;background:#fff;border:3px solid #1a1a2e;border-top:0;border-left:0;transform:rotate(45deg) scale(.8)}
+.winov{position:fixed;inset:0;z-index:90;display:none;place-items:center;cursor:pointer;background:rgba(6,10,30,.6)}
+.winov.show{display:grid}
+.winov canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+.winov .box{position:relative;text-align:center;color:#fff;padding:26px 30px 22px;background:#10264a;border:4px solid #fff;box-shadow:0 0 0 4px #1a1a2e,10px 10px 0 4px rgba(0,0,0,.5);font:11px/1.9 "Press Start 2P",monospace;max-width:calc(100vw - 32px);animation:popin .45s steps(5)}
+@keyframes popin{from{transform:scale(.2)}}
+.winov h3{font:400 clamp(18px,4vw,28px)/1.2 "Press Start 2P",monospace;color:#ffd84a;text-shadow:4px 4px 0 #c0122a;margin-bottom:14px;animation:flash .6s steps(1) infinite}
+@keyframes flash{50%{color:#fff}}
+.winov #winSpr{margin:0 auto 14px;width:max-content;animation:hop .5s steps(2) infinite}
+.winov .rw{display:flex;justify-content:space-between;gap:24px;text-align:left}
+.winov .rw b{font-weight:400;color:#9dff7a}
+.winov .rw.tot{margin-top:8px;padding-top:8px;border-top:3px dashed #fff}
+.winov .rw.tot b{color:#ffd84a}
+.winov .fine{font-size:8px;line-height:1.7;color:#9fb3e6;margin-top:10px}
+.winov .cont{margin-top:14px;color:#ffd84a;animation:blink 1s steps(1) infinite}
 </style>
 <div class="dlg win" id="dlg" role="dialog" aria-labelledby="dlgT">
   <div class="tb"><span id="dlgT">cookies.exe</span><button data-x aria-label="Close">×</button></div>
@@ -619,7 +646,24 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
   </div>
   <div class="btns"><button class="bev" data-assist>Assist others first</button><button class="bev" data-x><b>Accept all 0</b></button></div>
 </div>
-<div class="masks" id="masks" aria-hidden="true"></div>
+<div class="oxy" id="oxyLayer" aria-hidden="true">
+  <svg class="tubes" id="tubes"></svg>
+  <div class="hint" id="oxyHint">▼ DRAG A MASK ▼</div>
+  <div class="pax" id="pax"><div class="bubble" id="paxSay"></div><div class="spr" id="paxSpr"></div></div>
+</div>
+<div class="winov" id="winOv" role="dialog" aria-label="Stage clear">
+  <canvas id="fw"></canvas>
+  <div class="box">
+    <h3>STAGE CLEAR!</h3>
+    <div id="winSpr"></div>
+    <div class="rw"><span>PASSENGER SAVED</span><b>1000</b></div>
+    <div class="rw"><span>ASSISTED OTHERS</span><b>500</b></div>
+    <div class="rw"><span>OWN MASK FIRST?</span><b style="color:#ff5a4a">OOPS</b></div>
+    <div class="rw tot"><span>SCORE</span><b id="winScore">000000</b></div>
+    <div class="fine">Real flights: secure your own mask<br>before assisting others.</div>
+    <div class="cont">CLICK TO CONTINUE</div>
+  </div>
+</div>
 
 <script>
 {
@@ -760,10 +804,67 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
   document.getElementById('turb').addEventListener('click',()=>{const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
     if(!belt.classList.contains('on')){belt.classList.add('on');belt.setAttribute('aria-pressed',true);document.getElementById('beltSign').classList.add('lit');chime()}});
 
-  // oxygen masks
-  const masks=document.getElementById('masks');
-  for(let i=0;i<9;i++){const m=document.createElement('i');m.className='mask';m.style.setProperty('--h',(80+Math.random()*120)+'px');masks.appendChild(m)}
-  document.getElementById('oxy').addEventListener('click',e=>{const on=masks.classList.toggle('drop');e.currentTarget.textContent=on?'Stow oxygen masks':'Drop oxygen masks'});
+  // ===== oxygen mask mini-game (8-bit) =====
+  const PAL={K:'#1a1a2e',H:'#3b2416',S:'#f2c29b',s:'#d79a72',W:'#ffffff',E:'#1a1a2e',M:'#c0122a',B:'#3fa34d',b:'#2e7a39',P:'#2b2f55',T:'#1f4fa0',t:'#163a78',R:'#e9eef7',Y:'#ffd84a',y:'#d9a400',G:'#8a8f99',D:'#7fd0ff',O:'#ffffff'};
+  const pix=(rows,sc)=>{const w=rows[0].length,h=rows.length;let r='';rows.forEach((row,y)=>{let x=0;while(x<w){const c=row[x];if(c==='.'){x++;continue}let n=1;while(x+n<w&&row[x+n]===c)n++;r+=`<rect x="${x}" y="${y}" width="${n}" height="1" fill="${PAL[c]}"/>`;x+=n}});
+    return `<svg viewBox="0 0 ${w} ${h}" width="${w*sc}" height="${h*sc}" shape-rendering="crispEdges" xmlns="http://www.w3.org/2000/svg">${r}</svg>`};
+  const BASE=["...TTTTTTTTTTTT...","..TRRRRRRRRRRRRT..","..TRRRHHHHHHRRRT..","..TRRHHHHHHHHRRT..","..TTHHHHHHHHHHTT..","..TTHSSSSSSSSHTT..",
+    "..TTSSSSSSSSSSTT..","..TTSSSSSSSSSSTT..","..TTsSSSSSSSSsTT..","..TTSSSSSSSSSSTT..","..TTTSSSSSSSSTTT..","..TTTTsSSSSsTTTT..",
+    "..TTBBBBBBBBBBTT..","..TBBBBBBBBBBBBT..",".SBBBBBBBBBBBBBBS.",".SBBbBBBBBBBBbBBS.","..TBBbBBBBBBbBBT..","..TBBBBBBBBBBBBT..",
+    "..TPPPPPPPPPPPPT..",".tTPPPPPPPPPPPPTt.",".tTTTTTTTTTTTTTTt.",".tttttttttttttttt.","...tt........tt...","...tt........tt..."];
+  const patch=(rows,ps)=>{const r=rows.map(x=>x.split(''));ps.forEach(([y,x,str])=>{[...str].forEach((c,i)=>{r[y][x+i]=c})});return r.map(x=>x.join(''))};
+  const PANIC=patch(BASE,[[6,5,'WW'],[7,5,'WE'],[6,11,'WW'],[7,11,'EW'],[9,8,'MM'],[10,8,'MM'],[5,13,'D'],[6,13,'D'],[4,4,'H']]);
+  const HAPPY=patch(BASE,[[7,5,'EE'],[7,11,'EE'],[9,6,'M'],[9,11,'M'],[10,7,'MMMM']]);
+  const MASKED=patch(BASE,[[7,5,'EE'],[7,11,'EE'],[8,4,'GG'],[8,12,'GG'],[8,6,'YYYYYY'],[9,6,'YyyyyY'],[10,7,'yYYy']]);
+  const CUP=["...GGGG...","..YYYYYY..",".YYYYYYYY.","YYYYYYYYYY","YyYYYYYYyY","YyyYYYYyyY",".YyyyyyyY.","..YYYYYY.."];
+
+  const layer=document.getElementById('oxyLayer'),tubes=document.getElementById('tubes'),hint=document.getElementById('oxyHint'),pax=document.getElementById('pax'),spr=document.getElementById('paxSpr'),say=document.getElementById('paxSay');
+  const ov=document.getElementById('winOv'),fw=document.getElementById('fw'),score=document.getElementById('winScore');
+  const oxyBtn=document.getElementById('oxy');
+  let cups=[],tubeRaf=null,saved=false,paxIn=false;
+  const beep=(seq,type='square',g=.06)=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume&&ac.resume();let t=ac.currentTime+.02;
+    seq.forEach(([f,d])=>{if(f){const o=ac.createOscillator(),e=ac.createGain();o.type=type;o.frequency.value=f;e.gain.setValueAtTime(g,t);e.gain.setValueAtTime(g,t+d*.85);e.gain.linearRampToValueAtTime(0,t+d);o.connect(e).connect(ac.destination);o.start(t);o.stop(t+d)}t+=d})}catch(e){}};
+  const setPax=(rows,text)=>{spr.innerHTML=pix(rows,6);if(text!==undefined)say.textContent=text};
+  const drawTubes=()=>{tubes.innerHTML=cups.map(c=>{const r=c.el.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+2,ax=c.ax,mx=(ax+x)/2,my=Math.max(y*.6,(y)/2+40);
+      return `<path d="M${ax} -4Q${mx} ${my} ${x} ${y}" fill="none" stroke="#1a1a2e" stroke-width="5"/><path d="M${ax} -4Q${mx} ${my} ${x} ${y}" fill="none" stroke="#d8e6ff" stroke-width="2.5"/>`}).join('');
+    tubeRaf=requestAnimationFrame(drawTubes)};
+  const place=(c,x,y)=>{c.el.style.left=x+'px';c.el.style.top=y+'px'};
+  const layout=()=>{const n=cups.length,w=innerWidth;cups.forEach((c,i)=>{c.ax=(i+.5)/n*w;c.rx=c.ax;if(!c.onFace&&!c.drag)place(c,c.rx,c.ry)})};
+  const faceRect=()=>{const r=spr.getBoundingClientRect(),u=r.width/18;return {x:r.left+4*u,y:r.top+4*u,w:10*u,h:8*u,cx:r.left+9*u,cy:r.top+9.2*u}};
+  const spawnPax=()=>{if(paxIn)return;paxIn=true;setPax(PANIC,"HELP! I CAN'T REACH IT!");pax.classList.add('in');beep([[392,.08],[330,.08],[262,.16]])};
+  const win=()=>{saved=true;setPax(MASKED,'THANK YOU!');pax.classList.add('saved');
+    beep([[523,.09],[659,.09],[784,.09],[1047,.18],[0,.06],[784,.09],[1047,.36]],'square',.07);
+    setTimeout(celebrate,900)};
+  const makeCup=i=>{const el=document.createElement('div');el.className='cup';el.innerHTML=pix(CUP,4);el.setAttribute('aria-hidden','true');layer.appendChild(el);
+    const c={el,ax:0,rx:0,ry:110+Math.random()*90,drag:false,onFace:false};
+    el.addEventListener('pointerdown',e=>{if(c.onFace)return;e.preventDefault();el.setPointerCapture(e.pointerId);c.drag=true;el.classList.add('drag');hint.classList.remove('show');spawnPax();beep([[880,.04],[1320,.05]],'square',.04)});
+    el.addEventListener('pointermove',e=>{if(c.drag)place(c,e.clientX,e.clientY)});
+    const up=e=>{if(!c.drag)return;c.drag=false;el.classList.remove('drag');const f=faceRect();
+      if(e.clientX>f.x-24&&e.clientX<f.x+f.w+24&&e.clientY>f.y-24&&e.clientY<f.y+f.h+24){
+        if(saved){say.textContent='ALREADY WEARING ONE!';place(c,c.rx,c.ry);return}
+        c.onFace=true;el.classList.add('on-face');place(c,f.cx,f.cy);setTimeout(()=>{el.style.opacity=0},150);win()}
+      else{place(c,c.rx,c.ry);if(paxIn&&!saved)say.textContent=['OVER HERE!','A LITTLE LOWER...','MY FACE IS DOWN HERE!'][Math.random()*3|0];beep([[196,.08],[147,.12]],'square',.04)}};
+    el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);return c};
+  const dropMasks=()=>{layer.classList.add('on');cups=[0,1,2,3,4,5,6].map(makeCup);layout();cups.forEach(c=>place(c,c.rx,-40));
+    requestAnimationFrame(()=>requestAnimationFrame(()=>cups.forEach((c,i)=>setTimeout(()=>place(c,c.rx,c.ry),i*60))));
+    setTimeout(()=>hint.classList.add('show'),700);drawTubes();beep([[660,.12],[0,.05],[660,.12]],'square',.05)};
+  const stowMasks=()=>{cancelAnimationFrame(tubeRaf);cups.forEach(c=>c.el.remove());cups=[];tubes.innerHTML='';layer.classList.remove('on');hint.classList.remove('show');
+    pax.classList.remove('in','saved');paxIn=false;saved=false};
+  oxyBtn.addEventListener('click',()=>{if(layer.classList.contains('on')){stowMasks();oxyBtn.textContent='Drop oxygen masks'}else{dropMasks();oxyBtn.textContent='Stow oxygen masks'}});
+  addEventListener('resize',()=>{if(cups.length)layout()});
+  // celebration
+  let fwRaf=null;
+  const celebrate=()=>{ov.classList.add('show');const W=fw.width=Math.ceil(innerWidth/4),H=fw.height=Math.ceil(innerHeight/4),cx=fw.getContext('2d');
+    const cols=['#ffd84a','#ff5a4a','#7fd0ff','#9dff7a','#ffffff','#e0549b'],ps=[];let t0=performance.now(),last=0;
+    const burst=()=>{const x=10+Math.random()*(W-20),y=8+Math.random()*(H*.55),c=cols[Math.random()*cols.length|0];for(let i=0;i<36;i++){const a=i/36*6.283,s=.6+Math.random()*1.1;ps.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,l:60+Math.random()*30,c})}beep([[110+Math.random()*60,.06]],'square',.025)};
+    const step=now=>{if(now-last>420&&now-t0<4200){burst();last=now}cx.fillStyle='rgba(6,10,30,.35)';cx.fillRect(0,0,W,H);
+      for(let i=ps.length-1;i>=0;i--){const p=ps[i];p.x+=p.vx;p.y+=p.vy;p.vy+=.03;p.vx*=.985;p.l--;if(p.l<=0){ps.splice(i,1);continue}cx.fillStyle=p.c;cx.fillRect(p.x|0,p.y|0,1,1)}
+      fwRaf=requestAnimationFrame(step)};
+    cx.clearRect(0,0,W,H);fwRaf=requestAnimationFrame(step);
+    document.getElementById('winSpr').innerHTML=pix(MASKED,5);
+    let n=0;score.textContent='0';const iv=setInterval(()=>{n=Math.min(1500,n+50);score.textContent=String(n).padStart(6,'0');if(n>=1500)clearInterval(iv)},30)};
+  ov.addEventListener('click',()=>{ov.classList.remove('show');cancelAnimationFrame(fwRaf);say.textContent='SAFE AND SOUND.'});
+  addEventListener('keydown',e=>{if(ov.classList.contains('show')&&(e.key==='Enter'||e.key===' '||e.key==='Escape')){e.preventDefault();ov.click()}});
 
   // projects appear automatically
   const io=new IntersectionObserver(es=>es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*90);io.unobserve(e.target)}}),{threshold:.12});
