@@ -106,6 +106,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .bev.exit{background:var(--exit);color:#fff;font-weight:700}
 .belt{font:18px var(--osd);letter-spacing:.06em;background:#2a2a35;color:#555a70;padding:4px 10px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);cursor:pointer}
 .belt.on{color:#ffe27a;text-shadow:0 0 8px #ffb800}
+@media (max-width:1360px){.start .hide{display:none}}
 @media (max-width:820px){nav .hide{display:none}nav{flex-wrap:nowrap}.start{padding:5px 4px}}
 </style>
 <nav aria-label="Main">
@@ -114,6 +115,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
   <a class="bev hide" href="#passenger">Boarding pass</a>
   <a class="bev hide" href="#log">Flight log</a>
   <a class="bev hide" href="#dutyfree">Duty free</a>
+  <a class="bev hide" href="/linux" title="A real Linux kernel in your browser">Linux</a>
   <a class="bev hide" href="#press">Press</a>
   <a class="bev hide" href="#contact">Call attendant</a>
   <button class="belt" id="belt" title="Fasten seatbelt sign" aria-pressed="false">⚲<span class="hide"> FASTEN SEATBELT</span></button>
@@ -128,7 +130,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 @media (max-width:820px){.marquee{margin-top:46px}}
 </style>
 <div class="marquee" aria-label="Cabin announcements"><span>
-✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦
+✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦ A REAL LINUX KERNEL IS NOW AVAILABLE IN YOUR SEATBACK: YINBAICHENG.COM/LINUX ✦
 </span></div>
 
 <main>
@@ -254,6 +256,8 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .guide button{display:flex;gap:8px;width:100%;border:0;background:none;font:17px/1.2 var(--osd);letter-spacing:.03em;color:inherit;text-align:left;padding:2px 5px;cursor:pointer}
 .guide button b{font-weight:400;color:#c0122a;width:20px}
 .guide button:hover{background:#e8edf8}
+.guide .lx{display:flex;gap:8px;font:17px/1.2 var(--osd);letter-spacing:.03em;color:#0a246a;text-decoration:none;padding:2px 5px;margin-top:3px;border-top:1px dashed #c9c3b2}
+.guide .lx b{font-weight:400;color:#c0122a;width:20px}.guide .lx:hover{background:#e8edf8}
 .guide button.cur{background:#0a246a;color:#fff}.guide button.cur b{color:#ffd84a}
 .guide .gf{font:12px/1.4 var(--ui);color:#4b5170;margin-top:6px}
 .vosd{position:absolute;right:3cqi;top:9cqi;z-index:8;display:none;padding:1cqi 2cqi;background:rgba(0,0,0,.7);color:#7dff9a;font:3.6cqi/1 var(--osd);letter-spacing:.08em}
@@ -347,7 +351,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
       </div>
       <svg class="cord" viewBox="0 0 40 70" fill="none" stroke="#9c9b94" stroke-width="3" aria-hidden="true"><path d="M20 0v6c-9 2-9 8 0 10s9 8 0 10-9 8 0 10 9 8 0 10-9 8 0 10v14"/></svg>
     </div>
-    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
+    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li><li><a class="lx" href="/linux"><b>00</b>Linux terminal ↗</a></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
     </div>
   </div>
 </section>
@@ -460,6 +464,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
       <p class="lede">Duty-free selection. All items are tax-free because none of them are for sale.</p>
       <div class="grid">
         <article class="item"><span class="sticker">NOW SERVING</span><h3>Ash</h3><p>AI therapy at Slingshot AI. The flagship route.</p><div class="price">Not for sale. Ask your therapist.</div></article>
+        <article class="item"><span class="sticker">NEW</span><h3>Seatback Linux</h3><p>A real Linux kernel compiled to WebAssembly, booting Alpine in your browser tab in about a second. Ported from unkernel, with a few airline commands added.</p><div class="price">Free. No Wi-Fi on this flight.</div><a href="/linux">Board now →</a></article>
         <article class="item"><h3>SeeMenu</h3><p>iOS app that reads a menu and explains it with AI. Firebase, Cloud Run, Gemini. Shipped to the App Store.</p><div class="price">Recommended for “chicken or pasta” moments</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">View source ↗</a></article>
         <article class="item"><h3>MotionInput EyeGaze</h3><p>Control a computer by looking at the screen, using only a webcam. Built as part of UCL MotionInput and tested with pupils at Richard Cloudesley School. Featured by BBC News and UCL News.</p><div class="price">Hands-free. Like the autopilot.</div><a href="#press">See the coverage ↓</a></article>
         <article class="item"><span class="sticker lost">LOST &amp; FOUND</span><h3>Calmify.ai</h3><p>An early experiment in AI for mental health, built in 2023 right after ChatGPT came out. Thousands of people used it to work through what was on their minds. It is part of why Slingshot AI found me.</p><div class="price">Retired. If found, please return to the crew.</div></article>
@@ -469,7 +474,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
         <article class="item"><span class="sticker">WINNER ×2</span><h3>MemoryHub &amp; Crash Heatmap</h3><p>Two wins at Hacksara, Samsara's internal hackathon. Plus a podium at my first hackathon at Slingshot AI.</p><div class="price">Trophies stowed in the overhead bin</div></article>
       </div>
     </div>
-    <div class="status"><div>8 objects</div><div>Prices include VAT, which is £0</div></div>
+    <div class="status"><div>9 objects</div><div>Prices include VAT, which is £0</div></div>
   </div>
 </section>
 

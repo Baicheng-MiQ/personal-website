@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>In-flight Linux · Baicheng Yin</title>
+<meta name="description" content="A real Linux 7.3.8 kernel compiled to WebAssembly, booting Alpine Linux inside your browser tab. The seatback computer on Baicheng Yin's personal website.">
+<link rel="canonical" href="https://www.yinbaicheng.com/linux">
+<meta property="og:title" content="In-flight Linux · Baicheng Yin">
+<meta property="og:description" content="A real Linux kernel, compiled to WebAssembly, running in your seatback. No Wi-Fi on this flight.">
+<meta property="og:url" content="https://www.yinbaicheng.com/linux">
+<meta property="og:image" content="https://www.yinbaicheng.com/assets/poster.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#7fb2ff">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<link rel="modulepreload" href="/vm/xterm-6.0.0/xterm.mjs">
+<link rel="stylesheet" href="/vm/xterm-6.0.0/xterm.css">
+<style>
+/* Same airline as the homepage: Win98 windows floating in a dreamcore sky.
+   This page is the seatback computer. It is cross-origin isolated (COOP/COEP),
+   so every asset, fonts included, is served from this origin. */
+@font-face{font-family:"VT323";src:url(/vm/fonts/vt323.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Press Start 2P";src:url(/vm/fonts/press-start-2p.woff2) format("woff2");font-display:swap}
+:root{
+  --sky1:#5f9cff;--sky2:#a9c9ff;--lav:#e7d2ff;--pink:#ffd3ec;--haze:#fff6fb;
+  --tile-a:#eaf2ff;--tile-b:#9fc0ff;
+  --win:#eef1fb;--win2:#dfe4f4;--hi:#fff;--lo:#8a90a8;--dk:#3b3f55;
+  --title1:#0a246a;--title2:#a6caf0;
+  --ink:#1b1d33;--muted:#4b5170;--exit:#18a84a;--gold:#d9b44a;
+  --crt:#0b1030;
+  --osd:"VT323",ui-monospace,"Courier New",monospace;
+  --ui:Tahoma,Verdana,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+body{font:15px/1.5 var(--ui);color:var(--ink);background:var(--sky2);overflow-x:clip}
+a{color:#1b3fb8}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* sky */
+.world{position:fixed;inset:0;z-index:-2;overflow:hidden;
+  background:linear-gradient(180deg,var(--sky1) 0%,var(--sky2) 30%,var(--lav) 48%,var(--pink) 56%,var(--haze) 60%,var(--tile-a) 100%)}
+.rainbow{position:absolute;left:50%;top:58%;width:130vmax;height:130vmax;transform:translate(-50%,-50%);border-radius:50%;opacity:.28;filter:blur(10px);
+  background:radial-gradient(circle,transparent 44%,#ff9ad5 45%,#ffd48a 46.5%,#fff59a 48%,#a8f0b5 49.5%,#9ad0ff 51%,#c7a8ff 52.5%,transparent 54%)}
+.cloudbank{position:absolute;left:-10%;right:-10%;top:47%;height:16vh;filter:blur(7px);animation:drift 160s linear infinite}
+.cloudbank span{position:absolute;bottom:0;border-radius:50%;background:radial-gradient(circle at 50% 60%,#fff 52%,rgba(255,255,255,0) 72%)}
+@keyframes drift{to{transform:translateX(-10%)}}
+.floor{position:absolute;left:-60%;right:-60%;top:60%;height:120vh;transform-origin:top center;transform:perspective(360px) rotateX(64deg);
+  background:repeating-conic-gradient(var(--tile-a) 0 25%,var(--tile-b) 0 50%) 0 0/120px 120px;
+  -webkit-mask-image:linear-gradient(180deg,transparent,#000 25%);mask-image:linear-gradient(180deg,transparent,#000 25%)}
+.floor::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,240,250,.85),rgba(255,255,255,0) 45%)}
+.sparkle{position:absolute;color:#fff;font-size:18px;text-shadow:0 0 8px #fff,0 0 16px #ffc4ea;animation:tw 3s ease-in-out infinite}
+@keyframes tw{50%{opacity:.15;transform:scale(.6)}}
+.ghost{position:absolute;font:22px var(--osd);color:rgba(255,255,255,.55);letter-spacing:.06em;text-shadow:0 0 10px rgba(255,255,255,.8);white-space:nowrap}
+.vhs{position:fixed;inset:0;z-index:60;pointer-events:none;opacity:.05;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+
+/* nav */
+nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:center;gap:4px;padding:5px 8px;
+  background:var(--win);border-bottom:2px solid var(--lo);box-shadow:inset 0 -1px 0 var(--hi),0 2px 12px rgba(60,40,120,.2)}
+.start{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 8px;margin-right:auto;text-decoration:none;color:var(--muted)}
+.start b{font:22px/1 var(--osd);letter-spacing:.05em;color:var(--title1)}
+.bev{font:13px var(--ui);color:var(--ink);text-decoration:none;background:var(--win);padding:6px 11px;cursor:pointer;min-height:32px;display:inline-flex;align-items:center;gap:6px;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo)}
+.bev:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 1px 1px 0 var(--lo)}
+.bev:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.bev[disabled]{color:var(--lo);text-shadow:1px 1px 0 var(--hi);cursor:default}
+.bev.go{background:var(--exit);color:#fff;font-weight:700}
+.bev.go[disabled]{background:var(--win);color:var(--lo)}
+.sign{font:18px var(--osd);letter-spacing:.06em;background:#2a2a35;color:#555a70;padding:4px 10px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);white-space:nowrap}
+.sign.on{color:#ffe27a;text-shadow:0 0 8px #ffb800}
+.sign.att.on{color:#ff9ad5;text-shadow:0 0 8px #ff4fae}
+@media (max-width:700px){nav .hide{display:none}.start span{display:none}}
+
+/* window */
+.wrap{max-width:1240px;margin:64px auto 32px;padding:0 14px;display:grid;gap:22px}
+.win{background:var(--win);border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo),0 26px 40px -24px rgba(50,30,110,.55)}
+.tb{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 8px;background:linear-gradient(90deg,var(--title1),var(--title2));color:#fff;font-weight:700;font-size:13px}
+.tb img{width:16px;height:16px;image-rendering:pixelated}
+.tb .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb .ctl{display:flex;gap:2px}
+.tb .ctl a,.tb .ctl span{width:22px;height:20px;display:grid;place-items:center;background:var(--win);color:#000;font:700 12px/1 var(--ui);text-decoration:none;
+  border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.tools{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:6px 8px;border-bottom:1px solid var(--lo);box-shadow:0 1px 0 var(--hi)}
+.tools .sep{width:2px;align-self:stretch;margin:2px 4px;border-left:1px solid var(--lo);border-right:1px solid var(--hi)}
+.tools .hint{margin-left:auto;font:18px var(--osd);color:var(--muted)}
+.body{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:10px;padding:10px}
+@media (max-width:920px){.body{grid-template-columns:1fr}.tools .hint{display:none}}
+
+/* the seatback screen */
+.screen{position:relative;height:min(70vh,640px);min-height:380px;background:var(--crt);padding:8px 4px 8px 10px;
+  border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);box-shadow:inset 0 0 0 1px #000,inset 0 0 40px rgba(120,150,255,.12)}
+#term{position:absolute;inset:8px 4px 8px 10px}
+#term .xterm-viewport{background:transparent!important}
+/* VT323 ships an "fi" ligature; in a terminal grid it eats a cell */
+#term .xterm,#term .xterm *,.cmds code,.stage,.tools .hint{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
+.xterm .xterm-viewport::-webkit-scrollbar{width:10px}
+.xterm .xterm-viewport::-webkit-scrollbar-thumb{background:#2c3466}
+.preboot{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:16px;background:rgba(11,16,48,.55)}
+.preboot[hidden]{display:none}
+.dlg{width:min(430px,100%)}
+.dlg .in{padding:16px 16px 14px;display:grid;gap:12px}
+.dlg h1{font:36px/1 var(--osd);color:var(--title1);letter-spacing:.02em}
+.dlg p{font-size:13.5px;color:var(--muted)}
+.dlg .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.dlg .bev.go{font-size:15px;padding:9px 18px}
+.dlg .small{font-size:12px;color:var(--muted)}
+.prog{height:22px;padding:2px;background:#fff;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.prog i{display:block;height:100%;width:0;transition:width .15s linear;background:repeating-linear-gradient(90deg,var(--title1) 0 9px,transparent 9px 11px)}
+.stage{font:19px/1 var(--osd);color:var(--title1);min-height:19px}
+.err{font-size:13px;color:#8a1030;background:#fff0f4;border:1px solid #e7a3b5;padding:8px 10px;display:grid;gap:4px}
+.err[hidden]{display:none}
+
+/* seat-pocket card */
+.card{background:#fffbea;border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo);padding:12px 12px 10px;display:grid;gap:10px;align-content:start;
+  background-image:linear-gradient(transparent 0 0);font-size:13.5px}
+.card h2{font:10px/1.5 "Press Start 2P",var(--osd);color:var(--title1);letter-spacing:.02em}
+.card .lede{color:var(--muted);font-size:12.5px}
+.cmds{display:grid;gap:5px}
+.cmds button{display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:baseline;text-align:left;width:100%;cursor:pointer;
+  background:var(--win);color:var(--ink);padding:5px 8px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi);box-shadow:inset -1px -1px 0 var(--lo);font:13px var(--ui)}
+.cmds button:active{border-color:var(--dk) var(--hi) var(--hi) var(--dk)}
+.cmds code{font:19px/1 var(--osd);letter-spacing:.02em;color:var(--title1);white-space:nowrap}
+.cmds span{color:var(--muted);font-size:12px;text-align:right}
+.card .fine{font-size:11.5px;color:var(--muted);border-top:1px dashed var(--lo);padding-top:8px}
+@media (max-width:920px){.cmds{grid-template-columns:1fr 1fr}.cmds span{display:none}}
+
+/* status bar */
+.status{display:flex;flex-wrap:wrap;gap:3px;padding:3px 4px 4px}
+.status .c{font-size:12px;white-space:nowrap;padding:2px 8px;border:1px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.status .c b{font-weight:400;color:var(--title1)}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#9aa0b8;margin-right:6px;vertical-align:0}
+.dot.on{background:#26c94f;box-shadow:0 0 6px #26c94f}.dot.boot{background:#ffbf1f;box-shadow:0 0 6px #ffbf1f}
+
+/* how it works */
+.how .in{padding:16px 18px 18px;display:grid;gap:12px}
+.how h2{font:clamp(30px,4vw,42px)/1.02 var(--osd);color:var(--title1)}
+.how p{max-width:75ch}
+.fleet{width:100%;border-collapse:collapse;font-size:13.5px;background:#fff}
+.fleet th,.fleet td{text-align:left;padding:7px 9px;border:1px solid #c5cbe0;vertical-align:top}
+.fleet th{background:var(--win2);font-weight:700}
+.fleet tr.pick td{background:#eafff0}
+.fleet td:first-child{white-space:nowrap;font-weight:700}
+.tablewrap{overflow-x:auto}
+@media (max-width:700px){
+  .fleet thead{display:none}
+  .fleet,.fleet tbody,.fleet tr,.fleet td{display:block;width:100%}
+  .fleet tr{border:1px solid #c5cbe0;margin-bottom:8px}
+  .fleet td{border:0;padding:4px 10px}
+  .fleet td:first-child{background:var(--win2);padding:6px 10px}
+  .fleet td:last-child{color:var(--muted);padding-bottom:9px}
+}
+footer{max-width:1240px;margin:0 auto 40px;padding:0 14px;font-size:12px;color:var(--muted)}
+footer .win{padding:10px 14px}
+.shake{animation:shake .12s linear 8}
+@keyframes shake{25%{transform:translate(4px,-3px) rotate(.4deg)}75%{transform:translate(-4px,3px) rotate(-.4deg)}}
+</style>
+</head>
+<body>
+
+<div class="world" aria-hidden="true">
+  <div class="rainbow"></div>
+  <div class="cloudbank" style="top:14%;height:10vh;opacity:.55;animation-duration:240s"><span style="left:4%;width:22vw;height:7vh"></span><span style="left:38%;width:30vw;height:9vh"></span><span style="left:76%;width:20vw;height:6vh"></span></div>
+  <div class="cloudbank"><span style="left:0;width:30vw;height:14vh"></span><span style="left:22%;width:26vw;height:11vh"></span><span style="left:46%;width:34vw;height:15vh"></span><span style="left:74%;width:30vw;height:12vh"></span></div>
+  <div class="floor"></div>
+  <i class="sparkle" style="left:12%;top:20%">✦</i><i class="sparkle" style="left:84%;top:12%;animation-delay:-1s">✦</i><i class="sparkle" style="left:66%;top:36%;animation-delay:-2s">✧</i>
+  <span class="ghost" style="left:5%;top:74%">is the kernel dreaming?</span>
+</div>
+<div class="vhs" aria-hidden="true"></div>
+
+<nav aria-label="Main">
+  <a class="start" href="/"><b>BAICHENG YIN</b><span>Flight BY-2025 · Seat 12A</span></a>
+  <span class="sign hide" id="beltSign" title="Fasten seatbelt sign">FASTEN SEATBELT</span>
+  <span class="sign att" id="attLamp" title="Attendant call light">ATTENDANT</span>
+  <a class="bev" href="/">← Back to cabin</a>
+</nav>
+
+<main class="wrap">
+  <section class="win" id="vmwin" aria-label="In-flight Linux">
+    <div class="tb"><img src="/favicon.svg" alt=""><span class="t">C:\CABIN\LINUX.EXE · In-flight Linux</span><span class="ctl" aria-hidden="true"><span>_</span><span>□</span><a href="/" tabindex="-1">×</a></span></div>
+    <div class="tools">
+      <button class="bev go" id="bOn">⏻ Power on</button>
+      <button class="bev" id="bRe" disabled>↻ Restart</button>
+      <button class="bev" id="bOff" disabled>■ Power off</button>
+      <span class="sep"></span>
+      <button class="bev" id="bChime">♪ Chime</button>
+      <button class="bev" id="bCall">Call attendant</button>
+      <span class="hint">Ctrl-C is the emergency brake</span>
+    </div>
+    <div class="body">
+      <div class="screen" id="screen">
+        <div id="term"></div>
+        <div class="preboot" id="preboot">
+          <div class="win dlg" role="dialog" aria-labelledby="dlgT">
+            <div class="tb"><img src="/favicon.svg" alt=""><span class="t">Seatback computer</span></div>
+            <div class="in">
+              <h1 id="dlgT">Linux is ready for boarding.</h1>
+              <p id="dlgP">A real Linux 7.3.8 kernel, compiled to WebAssembly, running inside this tab. Alpine Linux userland. No server, and no Wi-Fi on this flight.</p>
+              <div class="prog" aria-hidden="true"><i id="bar"></i></div>
+              <div class="stage" id="stage" aria-live="polite">Seat 12A · powered off</div>
+              <div class="err" id="err" hidden></div>
+              <div class="row"><button class="bev go" id="bOn2">⏻ Power on</button><span class="small">About 5 MB download. Boots in about a second.</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <aside class="card" aria-label="Seat pocket card">
+        <h2>SEAT POCKET CARD</h2>
+        <p class="lede">Tap a command to type it in. On a laptop, click the screen and type your own.</p>
+        <div class="cmds">
+          <button data-cmd="crew"><code>crew</code><span>who is flying this</span></button>
+          <button data-cmd="meal"><code>meal</code><span>chicken or pasta</span></button>
+          <button data-cmd="takeoff"><code>takeoff</code><span>remain seated</span></button>
+          <button data-cmd="ls /cabin"><code>ls /cabin</code><span>onboard documents</span></button>
+          <button data-cmd="cat /cabin/safety-card.txt"><code>safety-card</code><span>please read</span></button>
+          <button data-cmd="turbulence"><code>turbulence</code><span>hold on</span></button>
+          <button data-cmd="seatbelt"><code>seatbelt</code><span>toggle the sign</span></button>
+          <button data-cmd="call-attendant"><code>call-attendant</code><span>good luck</span></button>
+          <button data-cmd="wifi"><code>wifi</code><span>no</span></button>
+          <button data-cmd="uname -a"><code>uname -a</code><span>prove it is real</span></button>
+          <button data-cmd="top -n 1"><code>top -n 1</code><span>who is awake</span></button>
+          <button data-cmd="cat /proc/cpuinfo | head -6"><code>cpuinfo</code><span>your CPU, sort of</span></button>
+        </div>
+        <p class="fine">Everything runs in your browser. Nothing you type leaves this tab, and your seat resets when you leave.</p>
+      </aside>
+    </div>
+    <div class="status" aria-live="polite">
+      <span class="c"><span class="dot" id="dot"></span><b id="sState">Powered off</b></span>
+      <span class="c">Linux 7.3.8 · wasm</span>
+      <span class="c">Alpine 3.24 · aarch64</span>
+      <span class="c">RAM <b id="sMem">–</b></span>
+      <span class="c">CPU <b id="sCpu">–</b></span>
+      <span class="c">Boot <b id="sBoot">–</b></span>
+      <span class="c">Up <b id="sUp">00:00:00</b></span>
+      <span class="c">✈ Airplane mode</span>
+    </div>
+  </section>
+
+  <section class="win how" aria-labelledby="howT">
+    <div class="tb"><img src="/favicon.svg" alt=""><span class="t">how_is_there_linux_on_this_plane.txt</span><span class="ctl" aria-hidden="true"><span>_</span><span>□</span><span>×</span></span></div>
+    <div class="in">
+      <h2 id="howT">How is there Linux on this plane?</h2>
+      <p>Most browser Linux demos emulate a whole PC: a CPU, a BIOS, a disk controller, and then an unmodified kernel on top. This one skips the pretend hardware. It uses <a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a>, which compiles the Linux kernel itself to WebAssembly, with a real MMU. Your browser compiles that to machine code, so syscalls, the scheduler and the file systems run as native code. Only the programs are emulated: Alpine's ARM64 binaries, run by a JIT that lives inside the kernel.</p>
+      <p>The kernel and its SDK are hosted on this site, and the Alpine disk image is read a few kilobytes at a time, only when a program needs it. When the page is cross-origin isolated, the kernel runs in a Web Worker with up to two CPUs.</p>
+      <div class="tablewrap"><table class="fleet">
+        <thead><tr><th>Aircraft</th><th>How it flies</th><th>Why it did not get the route</th></tr></thead>
+        <tbody>
+          <tr><td>v86</td><td>Emulates a 32-bit x86 PC and JIT-compiles x86 to wasm. BSD-2.</td><td>Mature and fun (it boots Windows 98), but 32-bit only and slower to boot.</td></tr>
+          <tr><td>WebVM / CheerpX</td><td>Fast x86 Debian through a syscall emulator.</td><td>The engine is proprietary. Hosting your own copy needs a commercial licence.</td></tr>
+          <tr><td>container2wasm</td><td>Packs a Docker image with a CPU emulator into wasm. Apache-2.0.</td><td>Great for one container, heavy for a homepage.</td></tr>
+          <tr><td>linux-wasm</td><td>The first port of the kernel itself to wasm (2025).</td><td>No MMU and still experimental.</td></tr>
+          <tr class="pick"><td>unkernel ✓</td><td>Linux 7.x as one wasm module with an MMU, ARM64 userland by JIT.</td><td>Got the route: open source, self-hostable, and boots in about a second.</td></tr>
+        </tbody>
+      </table></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="win">Powered by <a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261211-8c60aa6" target="_blank" rel="noopener">unkernel v0.3.0</a> by pithings: kernel and emulator <a href="/vm/unkernel-0.3.0/LICENSE">GPL-2.0</a> (source at that release), SDK <a href="/vm/unkernel-0.3.0/LICENSE-MIT">MIT</a>, <a href="/vm/unkernel-0.3.0/THIRD-PARTY.md">third-party notices</a>. Userland: Alpine Linux 3.24. Terminal: <a href="https://github.com/xtermjs/xterm.js" target="_blank" rel="noopener">xterm.js</a> (<a href="/vm/xterm-6.0.0/LICENSE">MIT</a>). Fonts: VT323 and Press Start 2P (<a href="/vm/fonts/OFL-VT323.txt">OFL</a>). <a href="/">Back to the cabin</a>.</div>
+</footer>
+
+<script type="module">
+import { Terminal } from "/vm/xterm-6.0.0/xterm.mjs";
+import { FitAddon } from "/vm/xterm-6.0.0/addon-fit.mjs";
+
+const UK = "/vm/unkernel-0.3.0/web.mjs";
+const DISTRO = "/vm/distros/alpine-3.24.4.erofs";
+const $ = (id) => document.getElementById(id);
+const dec = new TextDecoder();
+const narrow = matchMedia("(max-width: 700px)").matches;
+const touch = matchMedia("(pointer: coarse)").matches;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const C = (c, s) => `\x1b[${c}m${s}\x1b[0m`;
+
+let vm = null, state = "off", upT0 = 0, ac = null, belt = false, sawPrompt = false, tail = "", queue = [];
+
+/* ---------- terminal ---------- */
+try { await document.fonts.load('20px "VT323"'); } catch {}
+const term = new Terminal({
+  fontFamily: '"VT323", ui-monospace, Menlo, Consolas, monospace',
+  fontSize: narrow ? 17 : 20, lineHeight: 1.05, cursorBlink: true, scrollback: 5000,
+  theme: {
+    background: "#0b1030", foreground: "#dfe7ff", cursor: "#ffe27a", cursorAccent: "#0b1030",
+    selectionBackground: "#3a4a9a",
+    black: "#1b1d33", red: "#ff6b8b", green: "#7ee0a1", yellow: "#ffe27a", blue: "#8fb4ff", magenta: "#d7a8ff", cyan: "#8de6ff", white: "#dfe7ff",
+    brightBlack: "#7078a0", brightRed: "#ff9ab0", brightGreen: "#a8f0c0", brightYellow: "#fff0a8", brightBlue: "#b8d0ff", brightMagenta: "#e8c8ff", brightCyan: "#b8f2ff", brightWhite: "#ffffff",
+  },
+});
+const fit = new FitAddon();
+term.loadAddon(fit);
+term.open($("term"));
+fit.fit();
+term.onData((d) => { if (vm) vm.write(d); else if (state === "off" && d === "\r") powerOn(); });
+new ResizeObserver(() => { try { fit.fit(); vm && vm.resize(term.cols, term.rows); } catch {} }).observe($("screen"));
+
+function bios() {
+  term.reset();
+  term.write([
+    C("90", "BAICHENG AIR SEATBACK BIOS v2.0  (C) 2026"),
+    C("90", "Seat ............ 12A"),
+    C("90", "CPU ............. your browser"),
+    C("90", "Network ......... none (airplane mode)"),
+  ].join("\r\n"));
+}
+bios();
+
+/* ---------- cabin sounds and lights ---------- */
+function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch {} }
+function ding(single) {
+  audio(); if (!ac) return;
+  (single ? [[880, 0]] : [[880, 0], [660, .42]]).forEach(([f, t]) => {
+    const o = ac.createOscillator(), g = ac.createGain(); o.type = "sine"; o.frequency.value = f;
+    g.gain.setValueAtTime(0, ac.currentTime + t); g.gain.linearRampToValueAtTime(.18, ac.currentTime + t + .02);
+    g.gain.exponentialRampToValueAtTime(.0001, ac.currentTime + t + 1.4);
+    o.connect(g).connect(ac.destination); o.start(ac.currentTime + t); o.stop(ac.currentTime + t + 1.5);
+  });
+}
+let lampT;
+function lamp() { $("attLamp").classList.add("on"); clearTimeout(lampT); lampT = setTimeout(() => $("attLamp").classList.remove("on"), 7000); }
+function setBelt(on) { belt = on; $("beltSign").classList.toggle("on", on); }
+function shake() { const w = $("vmwin"); w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
+
+/* ---------- /cabin: onboard documents, mounted read-only ---------- */
+const CABIN = {
+  "welcome.txt": `WELCOME ABOARD FLIGHT BY-2025
+
+You are logged in to a real Linux 7.3.8 kernel, compiled to
+WebAssembly and running in your browser tab. No server is involved.
+The userland is Alpine Linux 3.24 for ARM64, run by a JIT that
+lives inside the kernel. This aircraft has no network.
+
+Try: crew, meal, takeoff, chime, call-attendant, seatbelt,
+turbulence, wifi. Or any Linux command you like.
+`,
+  "safety-card.txt": `SAFETY INFORMATION · LINUX 7.3.8 (WASM) · KEEP IN SEAT POCKET
+
+1. This seat is a sandbox. Everything runs in your browser tab.
+   Nothing you do here can reach your computer or the internet.
+2. In the event of a kernel panic, reload the page. Your seat will
+   be returned to its upright position.
+3. Ctrl-C is the emergency brake. It works on most programs.
+   It does not work on the meal service.
+4. There is no Wi-Fi on this flight. apk will look for a network
+   and find only clouds.
+5. Smoking is not permitted in the lavatory or in /tmp.
+6. Your lifejacket is under your seat. /dev/null is under
+   everyone's seat.
+7. Changes to the file system stay in memory and are lost on
+   landing. Please take all personal belongings with you.
+`,
+  "duty-free.txt": `DUTY FREE · THINGS BAICHENG HAS BUILT
+
+Ash                  AI therapy at Slingshot AI. Not for sale.
+MotionInput EyeGaze  Control a computer with your eyes and a webcam.
+                     Featured by BBC News and UCL News.
+Calmify.ai           AI for mental health, 2023. Retired.
+SeeMenu              Reads a menu and explains it with AI.
+                     https://github.com/Baicheng-MiQ/SeeMenu
+Jury Sim             Predicts jury behaviour. 3rd of 50 at
+                     Entrepreneur First. github.com/Baicheng-MiQ/jury-sim
+Swarmy               Several agents, one shared problem.
+TACO Pressure Index  https://taco.yinbaicheng.com
+MemoryHub            Two wins at Hacksara, Samsara's hackathon.
+In-flight Linux      You are using it.
+`,
+  "press.txt": `IN-FLIGHT MAGAZINE
+
+BBC News      https://www.bbc.co.uk/news/articles/cyxen4v97dro
+BBC Click     https://www.youtube.com/watch?v=LRuSoooK7qw
+UCL News      https://www.ucl.ac.uk/news/2024/apr/ai-enhanced-touchless-computing-helps-users-take-control-their-gaming-experience
+UCL Careers   https://www.ucl.ac.uk/study/case-studies/2026/dec/tech-good-how-ucl-careers-helped-computer-science-alum-launch-his-ai-career
+`,
+  "about-this-aircraft.txt": `ABOUT THIS AIRCRAFT
+
+Kernel    Linux 7.3.8 compiled to WebAssembly by unkernel (pithings).
+          Syscalls, scheduler, memory management and file systems
+          run as compiled code, with a real MMU.
+Userland  Alpine Linux 3.24 for aarch64. Programs are unmodified ARM64
+          binaries, run by kwemu, a JIT inside the kernel.
+Disk      /vm/distros/alpine-3.24.4.erofs on this website, read on
+          demand with HTTP range requests. Changes stay in memory.
+/cabin    These files. Served by the page over 9p, read-only.
+Commands  crew, meal, takeoff and friends are JavaScript functions
+          on the page that the guest runs as ordinary programs.
+Network   None. Airplane mode.
+Licences  Kernel and emulator GPL-2.0, SDK MIT. Source:
+          https://github.com/pithings/unkernel (v0.3.0-261211-8c60aa6)
+`,
+  crew: {
+    "baicheng.txt": `BAICHENG YIN · CABIN CREW
+
+Role     Product Engineer, Ash by Slingshot AI, London
+Before   Software Engineer, Samsara (intern 2024, full time 2025-2026)
+School   BSc Computer Science, UCL, 2025
+Known    MotionInput EyeGaze (BBC News, UCL News)
+Route    London -> 1,000,000,000 minds
+Web      https://www.yinbaicheng.com
+         https://www.linkedin.com/in/baicheng-yin/
+         https://github.com/Baicheng-MiQ
+`,
+  },
+};
+
+/* ---------- host commands: page functions the guest runs as programs ---------- */
+// Word-wrap text that may hold colour codes, to the guest terminal's width.
+const vis = (s) => s.replace(/\x1b\[[0-9;]*m/g, "").length;
+function wrap(text, width, first = "  ", rest = first) {
+  const out = []; let line = "";
+  for (const w of text.split(" ")) {
+    const pad = out.length ? rest : first;
+    if (line && vis(pad + line) + 1 + vis(w) > width) { out.push(pad + line); line = w; }
+    else line = line ? line + " " + w : w;
+  }
+  out.push((out.length ? rest : first) + line);
+  return out;
+}
+const width = (ctx) => Math.max(30, Math.min(64, (ctx.cols || 80) - 1));
+const row = (ctx, k, v) => wrap(v, width(ctx), `  ${C("90", k.padEnd(7))} `, " ".repeat(10));
+
+const CMDS = {
+  welcome: (ctx) => [
+    "",
+    C("1;33", "  WELCOME ABOARD FLIGHT BY-2025"),
+    "",
+    ...wrap(`You are logged in to a real ${C("1", "Linux 7.3.8")} kernel, compiled to WebAssembly and running in this tab. Userland: ${C("1", "Alpine 3.24")} for ARM64, run by a JIT. Network: ${C("33", "none")}, this is airplane mode.`, width(ctx)),
+    "",
+    `  ${C("36", "crew")}       who is flying this thing`,
+    `  ${C("36", "meal")}       chicken or pasta`,
+    `  ${C("36", "takeoff")}    please remain seated`,
+    `  ${C("36", "ls /cabin")}  onboard documents`,
+    ...wrap(`${C("36", "chime")}  ${C("36", "seatbelt")}  ${C("36", "turbulence")}  ${C("36", "wifi")}`, width(ctx)),
+    "",
+  ].join("\n") + "\n",
+
+  crew: (ctx) => [
+    "",
+    `  ${C("1;33", "BAICHENG YIN")} ${C("90", "· cabin crew")}`,
+    ...row(ctx, "role", "Product Engineer, Ash by Slingshot AI"),
+    ...row(ctx, "base", "London"),
+    ...row(ctx, "before", "Software Engineer, Samsara (2024-2026)"),
+    ...row(ctx, "school", "UCL Computer Science, 2025"),
+    ...row(ctx, "known", "MotionInput EyeGaze (BBC News, UCL News)"),
+    ...row(ctx, "route", "London -> 1,000,000,000 minds"),
+    ...row(ctx, "links", "linkedin.com/in/baicheng-yin"),
+    `${" ".repeat(10)}github.com/Baicheng-MiQ`,
+    "",
+  ].join("\n") + "\n",
+
+  chime: () => { ding(); return C("1;36", "  ding ... dong") + "\n"; },
+
+  "call-attendant": () => {
+    lamp(); ding(true);
+    const n = 37 + Math.floor(Math.random() * 40);
+    return `${C("1;35", "Call registered.")} You are number ${n} in the queue.\nEstimated wait: until the seatbelt sign goes off.\n`;
+  },
+
+  seatbelt: ({ args }) => {
+    const a = (args[0] || "").toLowerCase();
+    setBelt(a === "on" ? true : a === "off" ? false : !belt); ding(true);
+    return belt
+      ? `${C("1;33", "FASTEN SEATBELT")} sign is on. Please return to your seat.\n`
+      : "The seatbelt sign is off. You may now move about the file system.\n";
+  },
+
+  turbulence: async () => {
+    shake(); setBelt(true); await sleep(1000);
+    return "We are going through some light turbulence.\nPlease keep your hands inside the terminal.\n";
+  },
+
+  wifi: () => [
+    `${C("1;31", "Wi-Fi is not available on this flight.")}`,
+    "This machine has no network card (see: ip link).",
+    "Everything here runs inside your browser tab.",
+    "",
+  ].join("\n"),
+
+  meal: async (ctx) => {
+    const w = ctx.stdout.getWriter();
+    await w.write(`${C("1;36", "Chicken or pasta?")} `);
+    let ans = "";
+    if (ctx.isTTY.stdin) {
+      const r = ctx.stdin.getReader();
+      const { value } = await r.read();
+      r.releaseLock();
+      ans = value ? dec.decode(value).trim().toLowerCase() : "";
+    } else await w.write("\n");
+    let msg;
+    if (/chick/.test(ans)) msg = "Sorry, we just ran out of chicken. Pasta it is.";
+    else if (/past/.test(ans)) msg = "Sorry, the last pasta went to row 11. Chicken it is.";
+    else if (!ans) msg = "No answer. You are getting whatever is left. It is the pasta.";
+    else msg = `"${ans.slice(0, 30)}" is not on the menu. You are getting the pasta.`;
+    await w.write(msg + "\n");
+    w.releaseLock();
+  },
+
+  takeoff: async (ctx) => {
+    const w = ctx.stdout.getWriter();
+    if (!ctx.isTTY.stdout) { await w.write("Taxi. V1. Rotate. Positive rate. Gear up.\n"); w.releaseLock(); return; }
+    const P = [
+      " __",
+      " \\ \\______________",
+      "  \\  o o o o o o  `-.",
+      "  <____BY-2025______.-'",
+      "      `--/_/",
+    ];
+    const pw = Math.max(...P.map((l) => l.length));
+    const cols = Math.max(36, ctx.cols || 80);
+    const H = 10;
+    const frames = Math.max(8, cols - pw - 2);
+    const lift = Math.floor(frames * 0.45);
+    const say = (x) => x < lift * 0.5 ? "Taxiing to runway 27L" : x < lift ? "V1" : x < lift + 6 ? "Rotate" : "Positive rate. Gear up.";
+    await w.write("\x1b[?25l" + "\n".repeat(H));
+    try {
+      for (let x = 0; x <= frames && !ctx.signal.aborted; x++) {
+        const up = x < lift ? 0 : Math.min(H - P.length - 2, Math.floor((x - lift) / 4));
+        const top = H - 1 - P.length - up;
+        let s = `\x1b[${H}A`;
+        for (let r = 0; r < H; r++) {
+          let line = "";
+          if (r === 0) line = C("90", say(x));
+          else if (r === H - 1) line = C("90", "=".repeat(cols - 1));
+          else if (r >= top && r < top + P.length) line = (" ".repeat(x) + P[r - top]).slice(0, cols - 1);
+          s += "\r\x1b[2K" + line + "\n";
+        }
+        await w.write(s);
+        await sleep(45);
+      }
+    } finally { await w.write("\x1b[?25h").catch(() => {}); }
+    if (!ctx.signal.aborted) { ding(true); await w.write(`${C("1;36", "We have reached cruising altitude.")} Enjoy the flight.\n`); }
+    w.releaseLock();
+  },
+};
+
+/* ---------- boot ---------- */
+const STAGES = { worker: ["Boarding the worker thread", 4], compile: ["Compiling the kernel", 72], compiled: ["Kernel compiled", 86], memory: ["Allocating guest memory", 90], instantiate: ["Starting the engines", 95], start: ["Running /init", 100] };
+function progress(p) {
+  if (p.stage === "download" && p.total) {
+    $("bar").style.width = (4 + 66 * p.loaded / p.total).toFixed(1) + "%";
+    $("stage").textContent = `Loading kernel · ${(p.loaded / 1048576).toFixed(1)} / ${(p.total / 1048576).toFixed(1)} MiB`;
+  } else if (STAGES[p.stage]) {
+    $("stage").textContent = STAGES[p.stage][0] + "…";
+    $("bar").style.width = Math.max(parseFloat($("bar").style.width) || 0, STAGES[p.stage][1]) + "%";
+  }
+}
+
+function setState(s) {
+  state = s;
+  const on = s === "on", off = s === "off";
+  $("bOn").disabled = $("bOn2").disabled = !off;
+  $("bRe").disabled = $("bOff").disabled = !on;
+  $("preboot").hidden = !off && s !== "boot";
+  $("dot").className = "dot" + (on ? " on" : s === "boot" ? " boot" : "");
+  $("sState").textContent = on ? "Cruising" : s === "boot" ? "Boarding…" : "Powered off";
+}
+
+function showError(html) { const e = $("err"); e.innerHTML = html; e.hidden = false; }
+
+async function powerOn() {
+  if (state !== "off") return;
+  audio();
+  $("err").hidden = true;
+  $("bar").style.width = "0%";
+  setState("boot");
+  $("stage").textContent = "Loading the boarding software…";
+  let uk;
+  try { uk = await import(UK); }
+  catch (e) { setState("off"); return showError(`<b>Could not load the kernel.</b><span>${String(e && e.message || e)}</span>`); }
+  const sup = await uk.checkSupport().catch((e) => ({ ok: false, problems: [String(e)] }));
+  if (!sup.ok) {
+    setState("off");
+    $("stage").textContent = "This seat cannot fly yet";
+    return showError("<b>Your browser needs JavaScript Promise Integration (JSPI).</b><span>It works in Chrome or Edge 137+, Firefox 153+, Safari 27+ on macOS, and any browser on iOS or iPadOS 27.</span>" +
+      sup.problems.map((p) => `<span>· ${p.replace(/</g, "&lt;")}</span>`).join(""));
+  }
+  const iso = self.crossOriginIsolated === true;
+  const cpus = iso ? Math.max(1, Math.min(2, Math.floor((navigator.hardwareConcurrency || 2) / 2))) : 1;
+  term.reset(); sawPrompt = false; tail = "";
+  const t0 = performance.now();
+  try {
+    vm = await uk.createKernel({
+      distro: DISTRO,
+      worker: iso,
+      cpus,
+      consoleSize: { cols: term.cols, rows: term.rows },
+      onOutput: onOut,
+      onProgress: progress,
+      log: (m) => console.debug("[unkernel]", m),
+      mounts: { "/cabin": { fs: new uk.MemoryFs(CABIN), readOnly: true } },
+      commands: CMDS,
+    });
+  } catch (e) {
+    vm = null; setState("off"); bios();
+    $("stage").textContent = "Boot aborted";
+    return showError(`<b>The kernel did not start.</b><span>${String(e && e.message || e).replace(/</g, "&lt;")}</span><span>Reloading the page usually helps. On a phone, close other tabs to free memory.</span>`);
+  }
+  const ms = performance.now() - t0;
+  upT0 = performance.now();
+  $("sBoot").textContent = ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+  $("sMem").textContent = `${vm.memoryMiB} MiB`;
+  $("sCpu").textContent = String(cpus);
+  setState("on");
+  setTimeout(() => { if (vm && !sawPrompt) greet(); }, 4000);
+  const me = vm;
+  me.exited.then((r) => {
+    if (vm !== me) return;
+    vm = null; queue = [];
+    term.write(`\r\n${C("33", `[ landed: ${r.kind}${r.reason ? " · " + r.reason : ""} ]`)}\r\n`);
+    setState("off");
+    $("dlgT").textContent = "Welcome to the ground.";
+    $("dlgP").textContent = "The kernel has stopped. Press Power on to fly again. Your seat has been reset.";
+    $("stage").textContent = "Seat 12A · powered off";
+    $("bar").style.width = "0%";
+  });
+  if (!touch) term.focus();
+}
+
+function onOut(b) {
+  term.write(b);
+  if (sawPrompt) return;
+  tail = (tail + dec.decode(b, { stream: true })).slice(-300);
+  if (tail.includes("⇒") || /[$#] $/.test(tail)) greet();
+}
+
+function greet() {
+  if (sawPrompt) return;
+  sawPrompt = true;
+  setTimeout(async () => {
+    if (!vm) return;
+    vm.write("welcome\n");
+    for (const c of queue.splice(0)) { await sleep(700); vm && vm.write(c + "\n"); }
+  }, 200);
+}
+
+function run(cmd) {
+  if (vm && state === "on" && sawPrompt) { vm.write("\x15" + cmd + "\n"); if (!touch) term.focus(); }
+  else { queue.push(cmd); powerOn(); }
+}
+
+async function stopVm(reason) {
+  const me = vm; if (!me) return;
+  vm = null; queue = [];
+  await me.stop({ reason }).catch(() => {});
+  term.write(`\r\n${C("33", `[ ${reason} ]`)}\r\n`);
+}
+
+$("bOn").onclick = $("bOn2").onclick = powerOn;
+$("bOff").onclick = async () => {
+  await stopVm("powered off by passenger");
+  setState("off");
+  $("dlgT").textContent = "Powered off.";
+  $("dlgP").textContent = "The seatback computer is off. Press Power on to boot Linux again.";
+  $("stage").textContent = "Seat 12A · powered off"; $("bar").style.width = "0%";
+};
+$("bRe").onclick = async () => { await stopVm("restarting"); setState("off"); powerOn(); };
+$("bChime").onclick = () => { if (vm && sawPrompt) run("chime"); else ding(); };
+$("bCall").onclick = () => { if (vm && sawPrompt) run("call-attendant"); else { lamp(); ding(true); } };
+document.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", () => run(b.dataset.cmd)));
+
+setInterval(() => {
+  if (state !== "on") return;
+  const s = Math.floor((performance.now() - upT0) / 1000);
+  $("sUp").textContent = [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
+}, 1000);
+setState("off");
+</script>
+</body>
+</html>
