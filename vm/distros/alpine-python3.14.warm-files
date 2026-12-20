@@ -1,0 +1,75 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Copyright (C) 2026 Pooya Parsa <pooya@pi0.io>
+# What the first commands after the prompt read in the alpine image (the
+# warm set: KW_WARM_SCRIPT in its build.sh), past the boot set: these
+# files follow boot-files in alpine.erofs, and the SDK fetches them in the
+# background once the guest reads one (guest/lib/image.sh). Recorded by
+# KW_DISTRO_TRACE=1 guest/build.sh distro alpine; do not edit by hand.
+usr/bin/python3.14
+usr/lib/python3.14/__pycache__/bisect.cpython-314.pyc
+usr/lib/python3.14/__pycache__/contextlib.cpython-314.pyc
+usr/lib/python3.14/__pycache__/copyreg.cpython-314.pyc
+usr/lib/python3.14/__pycache__/datetime.cpython-314.pyc
+usr/lib/python3.14/__pycache__/enum.cpython-314.pyc
+usr/lib/python3.14/__pycache__/fnmatch.cpython-314.pyc
+usr/lib/python3.14/__pycache__/functools.cpython-314.pyc
+usr/lib/python3.14/__pycache__/glob.cpython-314.pyc
+usr/lib/python3.14/__pycache__/keyword.cpython-314.pyc
+usr/lib/python3.14/__pycache__/linecache.cpython-314.pyc
+usr/lib/python3.14/__pycache__/operator.cpython-314.pyc
+usr/lib/python3.14/__pycache__/random.cpython-314.pyc
+usr/lib/python3.14/__pycache__/reprlib.cpython-314.pyc
+usr/lib/python3.14/__pycache__/textwrap.cpython-314.pyc
+usr/lib/python3.14/__pycache__/types.cpython-314.pyc
+usr/lib/python3.14/bisect.py
+usr/lib/python3.14/collections/__init__.py
+usr/lib/python3.14/collections/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/contextlib.py
+usr/lib/python3.14/copyreg.py
+usr/lib/python3.14/datetime.py
+usr/lib/python3.14/encodings/__init__.py
+usr/lib/python3.14/encodings/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/encodings/__pycache__/aliases.cpython-314.pyc
+usr/lib/python3.14/encodings/__pycache__/utf_8.cpython-314.pyc
+usr/lib/python3.14/encodings/aliases.py
+usr/lib/python3.14/encodings/utf_8.py
+usr/lib/python3.14/enum.py
+usr/lib/python3.14/fnmatch.py
+usr/lib/python3.14/functools.py
+usr/lib/python3.14/glob.py
+usr/lib/python3.14/json/__init__.py
+usr/lib/python3.14/json/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/json/__pycache__/decoder.cpython-314.pyc
+usr/lib/python3.14/json/__pycache__/encoder.cpython-314.pyc
+usr/lib/python3.14/json/__pycache__/scanner.cpython-314.pyc
+usr/lib/python3.14/json/decoder.py
+usr/lib/python3.14/json/encoder.py
+usr/lib/python3.14/json/scanner.py
+usr/lib/python3.14/keyword.py
+usr/lib/python3.14/lib-dynload/_bisect.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/lib-dynload/_json.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/lib-dynload/_random.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/lib-dynload/fcntl.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/lib-dynload/grp.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/lib-dynload/math.cpython-314-aarch64-linux-musl.so
+usr/lib/python3.14/linecache.py
+usr/lib/python3.14/operator.py
+usr/lib/python3.14/pathlib/__init__.py
+usr/lib/python3.14/pathlib/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/pathlib/__pycache__/_os.cpython-314.pyc
+usr/lib/python3.14/pathlib/_os.py
+usr/lib/python3.14/random.py
+usr/lib/python3.14/re/__init__.py
+usr/lib/python3.14/re/__pycache__/__init__.cpython-314.pyc
+usr/lib/python3.14/re/__pycache__/_casefix.cpython-314.pyc
+usr/lib/python3.14/re/__pycache__/_compiler.cpython-314.pyc
+usr/lib/python3.14/re/__pycache__/_constants.cpython-314.pyc
+usr/lib/python3.14/re/__pycache__/_parser.cpython-314.pyc
+usr/lib/python3.14/re/_casefix.py
+usr/lib/python3.14/re/_compiler.py
+usr/lib/python3.14/re/_constants.py
+usr/lib/python3.14/re/_parser.py
+usr/lib/python3.14/reprlib.py
+usr/lib/python3.14/textwrap.py
+usr/lib/python3.14/types.py
+usr/lib/libpython3.14.so.1.0

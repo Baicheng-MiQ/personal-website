@@ -214,6 +214,8 @@ footer .win{padding:10px 14px}
           <button data-cmd="meal"><code>meal</code><span>chicken or pasta</span></button>
           <button data-cmd="takeoff"><code>takeoff</code><span>remain seated</span></button>
           <button data-cmd="ls /cabin"><code>ls /cabin</code><span>onboard documents</span></button>
+          <button data-cmd="python3 /cabin/autopilot.py"><code>autopilot.py</code><span>Python on board</span></button>
+          <button data-cmd="python3"><code>python3</code><span>exit() to land</span></button>
           <button data-cmd="cat /cabin/safety-card.txt"><code>safety-card</code><span>please read</span></button>
           <button data-cmd="turbulence"><code>turbulence</code><span>hold on</span></button>
           <button data-cmd="seatbelt"><code>seatbelt</code><span>toggle the sign</span></button>
@@ -243,7 +245,7 @@ footer .win{padding:10px 14px}
     <div class="in">
       <h2 id="howT">How is there Linux on this plane?</h2>
       <p>Most browser Linux demos emulate a whole PC: a CPU, a BIOS, a disk controller, and then an unmodified kernel on top. This one skips the pretend hardware. It uses <a href="https://github.com/pithings/unkernel" target="_blank" rel="noopener">unkernel</a>, which compiles the Linux kernel itself to WebAssembly, with a real MMU. Your browser compiles that to machine code, so syscalls, the scheduler and the file systems run as native code. Only the programs are emulated: Alpine's ARM64 binaries, run by a JIT that lives inside the kernel.</p>
-      <p>The kernel and its SDK are hosted on this site, and the Alpine disk image is read a few kilobytes at a time, only when a program needs it. When the page is cross-origin isolated, the kernel runs in a Web Worker with up to two CPUs.</p>
+      <p>The kernel and its SDK are hosted on this site. The disk image is Alpine Linux rebuilt with unkernel's own image scripts so that it carries Python 3.14: 18 MiB in all, of which a boot reads the first 2 MiB. The files Python needs to start come right after, and the rest is read a few kilobytes at a time, only when a program needs it. When the page is cross-origin isolated, the kernel runs in a Web Worker with up to two CPUs.</p>
       <div class="tablewrap"><table class="fleet">
         <thead><tr><th>Aircraft</th><th>How it flies</th><th>Why it did not get the route</th></tr></thead>
         <tbody>
@@ -259,7 +261,7 @@ footer .win{padding:10px 14px}
 </main>
 
 <footer>
-  <div class="win">Powered by <a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261211-8c60aa6" target="_blank" rel="noopener">unkernel v0.3.0</a> by pithings: kernel and emulator <a href="/vm/unkernel-0.3.0/LICENSE">GPL-2.0</a> (source at that release), SDK <a href="/vm/unkernel-0.3.0/LICENSE-MIT">MIT</a>, <a href="/vm/unkernel-0.3.0/THIRD-PARTY.md">third-party notices</a>. Userland: Alpine Linux 3.24. Terminal: <a href="https://github.com/xtermjs/xterm.js" target="_blank" rel="noopener">xterm.js</a> (<a href="/vm/xterm-6.0.0/LICENSE">MIT</a>). Fonts: VT323 and Press Start 2P (<a href="/vm/fonts/OFL-VT323.txt">OFL</a>). <a href="/">Back to the cabin</a>.</div>
+  <div class="win">Powered by <a href="https://github.com/pithings/unkernel/releases/tag/v0.3.0-261211-8c60aa6" target="_blank" rel="noopener">unkernel v0.3.0</a> by pithings: kernel and emulator <a href="/vm/unkernel-0.3.0/LICENSE">GPL-2.0</a> (source at that release), SDK <a href="/vm/unkernel-0.3.0/LICENSE-MIT">MIT</a>, <a href="/vm/unkernel-0.3.0/THIRD-PARTY.md">third-party notices</a>. Userland: <a href="https://alpinelinux.org" target="_blank" rel="noopener">Alpine Linux 3.24</a> with Python 3.14 (<a href="https://docs.python.org/3/license.html" target="_blank" rel="noopener">PSF License</a>), built with unkernel's image scripts from Alpine's signed packages. Terminal: <a href="https://github.com/xtermjs/xterm.js" target="_blank" rel="noopener">xterm.js</a> (<a href="/vm/xterm-6.0.0/LICENSE">MIT</a>). Fonts: VT323 and Press Start 2P (<a href="/vm/fonts/OFL-VT323.txt">OFL</a>). <a href="/">Back to the cabin</a>.</div>
 </footer>
 
 <script type="module">
@@ -267,7 +269,7 @@ import { Terminal } from "/vm/xterm-6.0.0/xterm.mjs";
 import { FitAddon } from "/vm/xterm-6.0.0/addon-fit.mjs";
 
 const UK = "/vm/unkernel-0.3.0/web.mjs";
-const DISTRO = "/vm/distros/alpine-3.24.4.erofs";
+const DISTRO = "/vm/distros/alpine-3.24.4-python3.14.erofs";
 const $ = (id) => document.getElementById(id);
 const dec = new TextDecoder();
 const narrow = matchMedia("(max-width: 700px)").matches;
@@ -332,6 +334,8 @@ WebAssembly and running in your browser tab. No server is involved.
 The userland is Alpine Linux 3.24 for ARM64, run by a JIT that
 lives inside the kernel. This aircraft has no network.
 
+Python 3.14 is on board: python3, or python3 /cabin/autopilot.py.
+
 Try: crew, meal, takeoff, chime, call-attendant, seatbelt,
 turbulence, wifi. Or any Linux command you like.
 `,
@@ -343,8 +347,8 @@ turbulence, wifi. Or any Linux command you like.
    be returned to its upright position.
 3. Ctrl-C is the emergency brake. It works on most programs.
    It does not work on the meal service.
-4. There is no Wi-Fi on this flight. apk will look for a network
-   and find only clouds.
+4. There is no Wi-Fi on this flight. apk and pip will look for a
+   network and find only clouds. Python 3.14 is already on board.
 5. Smoking is not permitted in the lavatory or in /tmp.
 6. Your lifejacket is under your seat. /dev/null is under
    everyone's seat.
@@ -380,14 +384,56 @@ Kernel    Linux 7.3.8 compiled to WebAssembly by unkernel (pithings).
           run as compiled code, with a real MMU.
 Userland  Alpine Linux 3.24 for aarch64. Programs are unmodified ARM64
           binaries, run by kwemu, a JIT inside the kernel.
-Disk      /vm/distros/alpine-3.24.4.erofs on this website, read on
-          demand with HTTP range requests. Changes stay in memory.
+Python    3.14 from Alpine's own packages, installed by apk when the
+          image was built, with precompiled .pyc files.
+Disk      /vm/distros/alpine-3.24.4-python3.14.erofs on this website,
+          18 MiB, read on demand with HTTP range requests. A boot
+          reads the first 2 MiB; Python's start-up files come next.
+          Changes stay in memory.
 /cabin    These files. Served by the page over 9p, read-only.
 Commands  crew, meal, takeoff and friends are JavaScript functions
           on the page that the guest runs as ordinary programs.
 Network   None. Airplane mode.
 Licences  Kernel and emulator GPL-2.0, SDK MIT. Source:
           https://github.com/pithings/unkernel (v0.3.0-261211-8c60aa6)
+`,
+  "autopilot.py": `"""Autopilot for flight BY-2025.
+
+Python, inside Linux, inside WebAssembly, inside your browser tab.
+"""
+import math
+import platform
+import time
+
+LHR = (51.4700, -0.4543)
+ROUTES = {
+    "JFK New York": (40.6413, -73.7781),
+    "PVG Shanghai": (31.1443, 121.8083),
+    "HND Tokyo": (35.5494, 139.7798),
+    "SFO San Francisco": (37.6213, -122.3790),
+    "SYD Sydney": (-33.9399, 151.1753),
+}
+
+
+def great_circle_km(a, b):
+    (la1, lo1), (la2, lo2) = [(math.radians(x), math.radians(y)) for x, y in (a, b)]
+    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
+    return 2 * 6371.0 * math.asin(math.sqrt(h))
+
+
+print(f"Autopilot engaged: Python {platform.python_version()} on {platform.machine()}, Linux {platform.release()}")
+print()
+print(f"{'London Heathrow to':<20}{'km':>8}{'hours':>8}")
+for name, pos in ROUTES.items():
+    km = great_circle_km(LHR, pos)
+    print(f"{name:<20}{km:>8,.0f}{km / 870:>8.1f}")
+
+t = time.perf_counter()
+total = sum(i * i for i in range(100_000))
+ms = (time.perf_counter() - t) * 1000
+print()
+print(f"Summed 100,000 squares in {ms:.0f} ms: {total:,}")
+print("Next destination: 1,000,000,000 minds. ETA: working on it.")
 `,
   crew: {
     "baicheng.txt": `BAICHENG YIN · CABIN CREW
@@ -431,6 +477,7 @@ const CMDS = {
     `  ${C("36", "meal")}       chicken or pasta`,
     `  ${C("36", "takeoff")}    please remain seated`,
     `  ${C("36", "ls /cabin")}  onboard documents`,
+    `  ${C("36", "python3")}    Python 3.14, already on board`,
     ...wrap(`${C("36", "chime")}  ${C("36", "seatbelt")}  ${C("36", "turbulence")}  ${C("36", "wifi")}`, width(ctx)),
     "",
   ].join("\n") + "\n",
