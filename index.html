@@ -22,8 +22,9 @@
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap">
+<link rel="preload" href="/vm/fonts/vt323.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/vm/fonts/press-start-2p.woff2" as="font" type="font/woff2" crossorigin>
+<style>@font-face{font-family:"VT323";src:url(/vm/fonts/vt323.woff2) format("woff2");font-display:swap}@font-face{font-family:"Press Start 2P";src:url(/vm/fonts/press-start-2p.woff2) format("woff2");font-display:swap}</style>
 <style>
 /* VOICE: deadpan cabin announcement, read by a sleepy VHS tape.
    IDEA: a Windows 98 desktop floating in an endless sky; every window is an in-flight safety document.
@@ -107,6 +108,35 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .belt{font:18px var(--osd);letter-spacing:.06em;background:#2a2a35;color:#555a70;padding:4px 10px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);cursor:pointer}
 .belt.on{color:#ffe27a;text-shadow:0 0 8px #ffb800}
 @media (max-width:1360px){.start .hide{display:none}}
+@media (max-width:1240px){.belt .hide{display:none}}
+.modesw{display:inline-flex;gap:2px;padding:1px;margin-left:4px;background:var(--win2);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
+.modesw button{font:13px var(--ui);color:var(--ink);background:var(--win);padding:2px 9px;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
+.modesw button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.modesw .ic{font:18px/1 var(--osd);letter-spacing:.02em}
+.modesw button.on{background:var(--title1);color:#fff;border-color:var(--dk) var(--hi) var(--hi) var(--dk);font-weight:700}
+.modesw button[data-mode=term].on{background:#0b1030;color:#7dff9a}
+#tmode{position:fixed;left:0;right:0;top:var(--navh,45px);height:calc(var(--vvh,100dvh) - var(--navh,45px));z-index:58;display:flex;flex-direction:column;background:#0b1030;box-shadow:inset 0 0 80px rgba(120,150,255,.12);transform-origin:50% 50%}
+#tmode[hidden]{display:none}
+#tterm{flex:1;min-height:0;margin:8px 4px 0 12px}
+#tterm .xterm-viewport{background:transparent!important}
+#tterm .xterm,#tterm .xterm *{font-variant-ligatures:none;font-feature-settings:"liga" 0,"clig" 0,"calt" 0}
+.tbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 16px;padding:6px 10px 8px;border-top:1px solid #222a5c;font:17px/1.1 var(--osd);color:#8b93c8;letter-spacing:.02em}
+.tbar .chips{display:flex;gap:6px;flex:1 1 320px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.tbar .chips::-webkit-scrollbar{display:none}
+.tbar button{flex:0 0 auto;font:17px/1 var(--osd);letter-spacing:.02em;color:#8de6ff;background:transparent;border:1px solid #2c3a80;padding:4px 9px;cursor:pointer;white-space:nowrap}
+.tbar button:hover,.tbar button:focus-visible{background:#16205a;outline:0}
+.tstat{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;white-space:nowrap}
+.tstat a{color:#b8d0ff}
+.tdot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#5b6290;margin-right:6px}
+.tdot.on{background:#26c94f;box-shadow:0 0 6px #26c94f}.tdot.boot{background:#ffbf1f;box-shadow:0 0 6px #ffbf1f}
+body.tmode{overflow:hidden}
+body.tmode .osd,body.tmode .dlg,body.tmode .oxy{display:none!important}
+body.tmode .vhs{opacity:.4}
+#tmode.crt-on{animation:crtOn .45s cubic-bezier(.2,.7,.2,1) both}
+#tmode.crt-off{animation:crtOff .36s ease-in both}
+@keyframes crtOn{0%{transform:scale(0,.004);filter:brightness(6)}35%{transform:scale(1,.004);filter:brightness(4)}100%{transform:none;filter:none}}
+@keyframes crtOff{0%{transform:none;filter:none}55%{transform:scale(1,.004);filter:brightness(4)}100%{transform:scale(0,.004);filter:brightness(8)}}
+@media (max-width:820px){.modesw .lbl{display:none}.tbar{font-size:16px}.tstat .hide{display:none}}
 @media (max-width:820px){nav .hide{display:none}nav{flex-wrap:nowrap}.start{padding:5px 4px}}
 </style>
 <nav aria-label="Main">
@@ -115,12 +145,21 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
   <a class="bev hide" href="#passenger">Boarding pass</a>
   <a class="bev hide" href="#log">Flight log</a>
   <a class="bev hide" href="#dutyfree">Duty free</a>
-  <a class="bev hide" href="/linux" title="A real Linux kernel in your browser">Linux</a>
   <a class="bev hide" href="#press">Press</a>
   <a class="bev hide" href="#contact">Call attendant</a>
   <button class="belt" id="belt" title="Fasten seatbelt sign" aria-pressed="false">⚲<span class="hide"> FASTEN SEATBELT</span></button>
   <a class="bev exit" href="#exits">🏃︎ Exit (EU)</a>
+  <div class="modesw" role="radiogroup" aria-label="Display mode"><button type="button" role="radio" data-mode="gui" aria-checked="true" class="on" title="GUI mode">GUI</button><button type="button" role="radio" data-mode="term" aria-checked="false" title="Terminal mode: a real Linux in your browser (Ctrl+`)"><span class="ic">&gt;_</span><span class="lbl">Terminal</span></button></div>
 </nav>
+
+<!-- ===== terminal mode: the whole website as a Linux terminal ===== -->
+<div id="tmode" hidden role="region" aria-label="Terminal mode: Linux">
+  <div id="tterm"></div>
+  <div class="tbar">
+    <div class="chips" aria-label="Commands"><button data-tcmd="crew">crew</button><button data-tcmd="python3 /cabin/autopilot.py">autopilot.py</button><button data-tcmd="python3">python3</button><button data-tcmd="meal">meal</button><button data-tcmd="takeoff">takeoff</button><button data-tcmd="ls /cabin">ls /cabin</button><button data-tcmd="top -n 1">top</button><button data-tcmd="startx">startx</button></div>
+    <div class="tstat"><span><i class="tdot" id="tDot"></i><span id="tState">Powered off</span></span><span class="hide">Linux 7.3.8 · Alpine 3.24 · Python 3.14</span><span>Up <span id="tUp">00:00:00</span></span><span class="hide">Ctrl+` GUI</span><a href="/linux">How it works ↗</a></div>
+  </div>
+</div>
 
 <!-- ===== marquee ===== -->
 <style>
@@ -130,7 +169,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 @media (max-width:820px){.marquee{margin-top:46px}}
 </style>
 <div class="marquee" aria-label="Cabin announcements"><span>
-✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦ A REAL LINUX KERNEL IS NOW AVAILABLE IN YOUR SEATBACK: YINBAICHENG.COM/LINUX ✦
+✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦ A REAL LINUX KERNEL IS NOW AVAILABLE IN YOUR SEATBACK: PRESS &gt;_ TERMINAL IN THE MENU BAR ✦
 </span></div>
 
 <main>
@@ -351,7 +390,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
       </div>
       <svg class="cord" viewBox="0 0 40 70" fill="none" stroke="#9c9b94" stroke-width="3" aria-hidden="true"><path d="M20 0v6c-9 2-9 8 0 10s9 8 0 10-9 8 0 10 9 8 0 10-9 8 0 10v14"/></svg>
     </div>
-    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li><li><a class="lx" href="/linux"><b>00</b>Linux terminal ↗</a></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
+    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li><li><a class="lx" href="#terminal"><b>00</b>Linux terminal</a></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
     </div>
   </div>
 </section>
@@ -464,7 +503,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
       <p class="lede">Duty-free selection. All items are tax-free because none of them are for sale.</p>
       <div class="grid">
         <article class="item"><span class="sticker">NOW SERVING</span><h3>Ash</h3><p>AI therapy at Slingshot AI. The flagship route.</p><div class="price">Not for sale. Ask your therapist.</div></article>
-        <article class="item"><span class="sticker">NEW</span><h3>Seatback Linux</h3><p>A real Linux kernel compiled to WebAssembly, booting Alpine in your browser tab in about a second. Ported from unkernel, with a few airline commands added.</p><div class="price">Free. No Wi-Fi on this flight.</div><a href="/linux">Board now →</a></article>
+        <article class="item"><span class="sticker">NEW</span><h3>Seatback Linux</h3><p>A real Linux kernel compiled to WebAssembly, booting Alpine with Python 3.14 in your browser tab in about a second. The whole website turns into its terminal. Ported from unkernel.</p><div class="price">Free. No Wi-Fi on this flight.</div><a href="#terminal">Board now: switch to &gt;_ Terminal</a></article>
         <article class="item"><h3>SeeMenu</h3><p>iOS app that reads a menu and explains it with AI. Firebase, Cloud Run, Gemini. Shipped to the App Store.</p><div class="price">Recommended for “chicken or pasta” moments</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">View source ↗</a></article>
         <article class="item"><h3>MotionInput EyeGaze</h3><p>Control a computer by looking at the screen, using only a webcam. Built as part of UCL MotionInput and tested with pupils at Richard Cloudesley School. Featured by BBC News and UCL News.</p><div class="price">Hands-free. Like the autopilot.</div><a href="#press">See the coverage ↓</a></article>
         <article class="item"><span class="sticker lost">LOST &amp; FOUND</span><h3>Calmify.ai</h3><p>An early experiment in AI for mental health, built in 2023 right after ChatGPT came out. Thousands of people used it to work through what was on their minds. It is part of why Slingshot AI found me.</p><div class="price">Retired. If found, please return to the crew.</div></article>
@@ -811,6 +850,10 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
   // turbulence
   document.getElementById('turb').addEventListener('click',()=>{const m=document.querySelector('main');m.classList.remove('shake');void m.offsetWidth;m.classList.add('shake');
     if(!belt.classList.contains('on')){belt.classList.add('on');belt.setAttribute('aria-pressed',true);document.getElementById('beltSign').classList.add('lit');chime()}});
+  // the cabin, as the terminal mode's Linux commands see it (js/seatback.mjs)
+  window.cabin={chime,belt:()=>belt.classList.contains('on'),
+    setBelt:on=>{belt.classList.toggle('on',on);belt.setAttribute('aria-pressed',on);document.getElementById('beltSign').classList.toggle('lit',on)},
+    call:()=>{const l=document.getElementById('attLamp');l.classList.add('on');setTimeout(()=>l.classList.remove('on'),7000)}};
 
   // ===== oxygen mask mini-game (8-bit) =====
   const PAL={K:'#1a1a2e',H:'#3b2416',S:'#f2c29b',s:'#d79a72',W:'#ffffff',E:'#1a1a2e',M:'#c0122a',B:'#3fa34d',b:'#2e7a39',P:'#2b2f55',T:'#1f4fa0',t:'#163a78',R:'#e9eef7',Y:'#ffd84a',y:'#d9a400',G:'#8a8f99',D:'#7fd0ff',O:'#ffffff'};
@@ -894,6 +937,94 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
   setInterval(()=>{vc.textContent=String(Math.floor((Date.now()-t0)/1000)).padStart(6,'0')},1000);
   document.getElementById('yr').textContent=new Date().getFullYear();
 }
+</script>
+<script type="module">
+// GUI mode is the website; terminal mode is the same website as a Linux
+// terminal (js/seatback.mjs). The kernel boots the first time the terminal
+// opens and keeps running while you are back in the GUI.
+const $ = (id) => document.getElementById(id);
+const tm = $("tmode"), nav = document.querySelector("nav"), root = document.documentElement;
+const sw = document.querySelectorAll(".modesw [data-mode]");
+const touch = matchMedia("(pointer: coarse)").matches;
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+let sb = null, loading = null, mode = "gui", savedY = 0, offT = 0;
+
+const navh = () => root.style.setProperty("--navh", nav.getBoundingClientRect().height + "px");
+new ResizeObserver(navh).observe(nav); navh();
+const vvh = () => root.style.setProperty("--vvh", (window.visualViewport ? visualViewport.height : innerHeight) + "px");
+(window.visualViewport || window).addEventListener("resize", vvh); vvh();
+
+function paint() {
+  sw.forEach((b) => { const on = b.dataset.mode === mode; b.classList.toggle("on", on); b.setAttribute("aria-checked", String(on)); });
+}
+function tstate(s) {
+  $("tDot").className = "tdot" + (s === "on" ? " on" : s === "boot" ? " boot" : "");
+  $("tState").textContent = s === "on" ? "Cruising" : s === "boot" ? "Boarding" : "Powered off";
+}
+function shakeT() { tm.classList.remove("shake"); void tm.offsetWidth; tm.classList.add("shake"); }
+
+function boot() {
+  return loading ||= (async () => {
+    const { createSeatback } = await import("/js/seatback.mjs");
+    const c = window.cabin || {};
+    sb = await createSeatback({
+      el: $("tterm"), fontSize: innerWidth < 700 ? 16 : 19, inlineProgress: true, focusOnBoot: !touch,
+      hooks: {
+        ding: () => c.chime && c.chime(), lamp: () => c.call && c.call(),
+        setBelt: (on) => c.setBelt && c.setBelt(on), getBelt: () => (c.belt ? c.belt() : false),
+        shake: shakeT, gui: () => setMode("gui"),
+      },
+      onState: tstate,
+    });
+    sb.bios();
+    sb.powerOn();
+    return sb;
+  })();
+}
+
+async function setMode(m, anchor) {
+  if (m === mode) return;
+  mode = m; paint(); clearTimeout(offT);
+  if (m === "term") {
+    savedY = scrollY;
+    const v = $("sv"); if (v && !v.paused) v.pause();
+    document.body.classList.add("tmode");
+    tm.hidden = false;
+    tm.classList.remove("crt-off"); void tm.offsetWidth; if (!reduce) tm.classList.add("crt-on");
+    if (location.hash !== "#terminal") history.replaceState(null, "", "#terminal");
+    const s = await boot();
+    if (mode !== "term") return;
+    s.refit(); if (!touch) s.focus();
+  } else {
+    if (location.hash === "#terminal") history.replaceState(null, "", location.pathname + location.search);
+    tm.classList.remove("crt-on"); void tm.offsetWidth; if (!reduce) tm.classList.add("crt-off");
+    offT = setTimeout(() => {
+      tm.hidden = true; tm.classList.remove("crt-off");
+      document.body.classList.remove("tmode");
+      const t = anchor && document.querySelector(anchor);
+      if (t) t.scrollIntoView(); else scrollTo(0, savedY);
+    }, reduce ? 0 : 340);
+  }
+}
+
+sw.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
+document.querySelectorAll("[data-tcmd]").forEach((b) => b.addEventListener("click", async () => (await boot()).run(b.dataset.tcmd)));
+document.addEventListener("keydown", (e) => {
+  if (e.ctrlKey && !e.altKey && !e.metaKey && (e.code === "Backquote" || e.key === "`")) {
+    e.preventDefault(); e.stopPropagation();
+    setMode(mode === "gui" ? "term" : "gui");
+  }
+}, true);
+addEventListener("hashchange", () => {
+  if (location.hash === "#terminal") setMode("term");
+  else if (mode === "term") setMode("gui", location.hash || null);
+});
+setInterval(() => {
+  if (!sb || sb.state !== "on" || mode !== "term") return;
+  const s = Math.floor((performance.now() - sb.upSince) / 1000);
+  $("tUp").textContent = [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
+}, 1000);
+if (location.hash === "#terminal") setMode("term");
 </script>
 </body>
 </html>

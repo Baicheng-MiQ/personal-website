@@ -265,51 +265,14 @@ footer .win{padding:10px 14px}
 </footer>
 
 <script type="module">
-import { Terminal } from "/vm/xterm-6.0.0/xterm.mjs";
-import { FitAddon } from "/vm/xterm-6.0.0/addon-fit.mjs";
+import { createSeatback, uptime, esc } from "/js/seatback.mjs";
 
-const UK = "/vm/unkernel-0.3.0/web.mjs";
-const DISTRO = "/vm/distros/alpine-3.24.4-python3.14.erofs";
 const $ = (id) => document.getElementById(id);
-const dec = new TextDecoder();
 const narrow = matchMedia("(max-width: 700px)").matches;
 const touch = matchMedia("(pointer: coarse)").matches;
-const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const C = (c, s) => `\x1b[${c}m${s}\x1b[0m`;
+let ac = null, belt = false;
 
-let vm = null, state = "off", upT0 = 0, ac = null, belt = false, sawPrompt = false, tail = "", queue = [];
-
-/* ---------- terminal ---------- */
-try { await document.fonts.load('20px "VT323"'); } catch {}
-const term = new Terminal({
-  fontFamily: '"VT323", ui-monospace, Menlo, Consolas, monospace',
-  fontSize: narrow ? 17 : 20, lineHeight: 1.05, cursorBlink: true, scrollback: 5000,
-  theme: {
-    background: "#0b1030", foreground: "#dfe7ff", cursor: "#ffe27a", cursorAccent: "#0b1030",
-    selectionBackground: "#3a4a9a",
-    black: "#1b1d33", red: "#ff6b8b", green: "#7ee0a1", yellow: "#ffe27a", blue: "#8fb4ff", magenta: "#d7a8ff", cyan: "#8de6ff", white: "#dfe7ff",
-    brightBlack: "#7078a0", brightRed: "#ff9ab0", brightGreen: "#a8f0c0", brightYellow: "#fff0a8", brightBlue: "#b8d0ff", brightMagenta: "#e8c8ff", brightCyan: "#b8f2ff", brightWhite: "#ffffff",
-  },
-});
-const fit = new FitAddon();
-term.loadAddon(fit);
-term.open($("term"));
-fit.fit();
-term.onData((d) => { if (vm) vm.write(d); else if (state === "off" && d === "\r") powerOn(); });
-new ResizeObserver(() => { try { fit.fit(); vm && vm.resize(term.cols, term.rows); } catch {} }).observe($("screen"));
-
-function bios() {
-  term.reset();
-  term.write([
-    C("90", "BAICHENG AIR SEATBACK BIOS v2.0  (C) 2026"),
-    C("90", "Seat ............ 12A"),
-    C("90", "CPU ............. your browser"),
-    C("90", "Network ......... none (airplane mode)"),
-  ].join("\r\n"));
-}
-bios();
-
-/* ---------- cabin sounds and lights ---------- */
+/* ---------- this page's cabin ---------- */
 function audio() { try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); ac.resume && ac.resume(); } catch {} }
 function ding(single) {
   audio(); if (!ac) return;
@@ -325,263 +288,7 @@ function lamp() { $("attLamp").classList.add("on"); clearTimeout(lampT); lampT =
 function setBelt(on) { belt = on; $("beltSign").classList.toggle("on", on); }
 function shake() { const w = $("vmwin"); w.classList.remove("shake"); void w.offsetWidth; w.classList.add("shake"); }
 
-/* ---------- /cabin: onboard documents, mounted read-only ---------- */
-const CABIN = {
-  "welcome.txt": `WELCOME ABOARD FLIGHT BY-2025
-
-You are logged in to a real Linux 7.3.8 kernel, compiled to
-WebAssembly and running in your browser tab. No server is involved.
-The userland is Alpine Linux 3.24 for ARM64, run by a JIT that
-lives inside the kernel. This aircraft has no network.
-
-Python 3.14 is on board: python3, or python3 /cabin/autopilot.py.
-
-Try: crew, meal, takeoff, chime, call-attendant, seatbelt,
-turbulence, wifi. Or any Linux command you like.
-`,
-  "safety-card.txt": `SAFETY INFORMATION · LINUX 7.3.8 (WASM) · KEEP IN SEAT POCKET
-
-1. This seat is a sandbox. Everything runs in your browser tab.
-   Nothing you do here can reach your computer or the internet.
-2. In the event of a kernel panic, reload the page. Your seat will
-   be returned to its upright position.
-3. Ctrl-C is the emergency brake. It works on most programs.
-   It does not work on the meal service.
-4. There is no Wi-Fi on this flight. apk and pip will look for a
-   network and find only clouds. Python 3.14 is already on board.
-5. Smoking is not permitted in the lavatory or in /tmp.
-6. Your lifejacket is under your seat. /dev/null is under
-   everyone's seat.
-7. Changes to the file system stay in memory and are lost on
-   landing. Please take all personal belongings with you.
-`,
-  "duty-free.txt": `DUTY FREE · THINGS BAICHENG HAS BUILT
-
-Ash                  AI therapy at Slingshot AI. Not for sale.
-MotionInput EyeGaze  Control a computer with your eyes and a webcam.
-                     Featured by BBC News and UCL News.
-Calmify.ai           AI for mental health, 2023. Retired.
-SeeMenu              Reads a menu and explains it with AI.
-                     https://github.com/Baicheng-MiQ/SeeMenu
-Jury Sim             Predicts jury behaviour. 3rd of 50 at
-                     Entrepreneur First. github.com/Baicheng-MiQ/jury-sim
-Swarmy               Several agents, one shared problem.
-TACO Pressure Index  https://taco.yinbaicheng.com
-MemoryHub            Two wins at Hacksara, Samsara's hackathon.
-In-flight Linux      You are using it.
-`,
-  "press.txt": `IN-FLIGHT MAGAZINE
-
-BBC News      https://www.bbc.co.uk/news/articles/cyxen4v97dro
-BBC Click     https://www.youtube.com/watch?v=LRuSoooK7qw
-UCL News      https://www.ucl.ac.uk/news/2024/apr/ai-enhanced-touchless-computing-helps-users-take-control-their-gaming-experience
-UCL Careers   https://www.ucl.ac.uk/study/case-studies/2026/dec/tech-good-how-ucl-careers-helped-computer-science-alum-launch-his-ai-career
-`,
-  "about-this-aircraft.txt": `ABOUT THIS AIRCRAFT
-
-Kernel    Linux 7.3.8 compiled to WebAssembly by unkernel (pithings).
-          Syscalls, scheduler, memory management and file systems
-          run as compiled code, with a real MMU.
-Userland  Alpine Linux 3.24 for aarch64. Programs are unmodified ARM64
-          binaries, run by kwemu, a JIT inside the kernel.
-Python    3.14 from Alpine's own packages, installed by apk when the
-          image was built, with precompiled .pyc files.
-Disk      /vm/distros/alpine-3.24.4-python3.14.erofs on this website,
-          18 MiB, read on demand with HTTP range requests. A boot
-          reads the first 2 MiB; Python's start-up files come next.
-          Changes stay in memory.
-/cabin    These files. Served by the page over 9p, read-only.
-Commands  crew, meal, takeoff and friends are JavaScript functions
-          on the page that the guest runs as ordinary programs.
-Network   None. Airplane mode.
-Licences  Kernel and emulator GPL-2.0, SDK MIT. Source:
-          https://github.com/pithings/unkernel (v0.3.0-261211-8c60aa6)
-`,
-  "autopilot.py": `"""Autopilot for flight BY-2025.
-
-Python, inside Linux, inside WebAssembly, inside your browser tab.
-"""
-import math
-import platform
-import time
-
-LHR = (51.4700, -0.4543)
-ROUTES = {
-    "JFK New York": (40.6413, -73.7781),
-    "PVG Shanghai": (31.1443, 121.8083),
-    "HND Tokyo": (35.5494, 139.7798),
-    "SFO San Francisco": (37.6213, -122.3790),
-    "SYD Sydney": (-33.9399, 151.1753),
-}
-
-
-def great_circle_km(a, b):
-    (la1, lo1), (la2, lo2) = [(math.radians(x), math.radians(y)) for x, y in (a, b)]
-    h = math.sin((la2 - la1) / 2) ** 2 + math.cos(la1) * math.cos(la2) * math.sin((lo2 - lo1) / 2) ** 2
-    return 2 * 6371.0 * math.asin(math.sqrt(h))
-
-
-print(f"Autopilot engaged: Python {platform.python_version()} on {platform.machine()}, Linux {platform.release()}")
-print()
-print(f"{'London Heathrow to':<20}{'km':>8}{'hours':>8}")
-for name, pos in ROUTES.items():
-    km = great_circle_km(LHR, pos)
-    print(f"{name:<20}{km:>8,.0f}{km / 870:>8.1f}")
-
-t = time.perf_counter()
-total = sum(i * i for i in range(100_000))
-ms = (time.perf_counter() - t) * 1000
-print()
-print(f"Summed 100,000 squares in {ms:.0f} ms: {total:,}")
-print("Next destination: 1,000,000,000 minds. ETA: working on it.")
-`,
-  crew: {
-    "baicheng.txt": `BAICHENG YIN · CABIN CREW
-
-Role     Product Engineer, Ash by Slingshot AI, London
-Before   Software Engineer, Samsara (intern 2024, full time 2025-2026)
-School   BSc Computer Science, UCL, 2025
-Known    MotionInput EyeGaze (BBC News, UCL News)
-Route    London -> 1,000,000,000 minds
-Web      https://www.yinbaicheng.com
-         https://www.linkedin.com/in/baicheng-yin/
-         https://github.com/Baicheng-MiQ
-`,
-  },
-};
-
-/* ---------- host commands: page functions the guest runs as programs ---------- */
-// Word-wrap text that may hold colour codes, to the guest terminal's width.
-const vis = (s) => s.replace(/\x1b\[[0-9;]*m/g, "").length;
-function wrap(text, width, first = "  ", rest = first) {
-  const out = []; let line = "";
-  for (const w of text.split(" ")) {
-    const pad = out.length ? rest : first;
-    if (line && vis(pad + line) + 1 + vis(w) > width) { out.push(pad + line); line = w; }
-    else line = line ? line + " " + w : w;
-  }
-  out.push((out.length ? rest : first) + line);
-  return out;
-}
-const width = (ctx) => Math.max(30, Math.min(64, (ctx.cols || 80) - 1));
-const row = (ctx, k, v) => wrap(v, width(ctx), `  ${C("90", k.padEnd(7))} `, " ".repeat(10));
-
-const CMDS = {
-  welcome: (ctx) => [
-    "",
-    C("1;33", "  WELCOME ABOARD FLIGHT BY-2025"),
-    "",
-    ...wrap(`You are logged in to a real ${C("1", "Linux 7.3.8")} kernel, compiled to WebAssembly and running in this tab. Userland: ${C("1", "Alpine 3.24")} for ARM64, run by a JIT. Network: ${C("33", "none")}, this is airplane mode.`, width(ctx)),
-    "",
-    `  ${C("36", "crew")}       who is flying this thing`,
-    `  ${C("36", "meal")}       chicken or pasta`,
-    `  ${C("36", "takeoff")}    please remain seated`,
-    `  ${C("36", "ls /cabin")}  onboard documents`,
-    `  ${C("36", "python3")}    Python 3.14, already on board`,
-    ...wrap(`${C("36", "chime")}  ${C("36", "seatbelt")}  ${C("36", "turbulence")}  ${C("36", "wifi")}`, width(ctx)),
-    "",
-  ].join("\n") + "\n",
-
-  crew: (ctx) => [
-    "",
-    `  ${C("1;33", "BAICHENG YIN")} ${C("90", "· cabin crew")}`,
-    ...row(ctx, "role", "Product Engineer, Ash by Slingshot AI"),
-    ...row(ctx, "base", "London"),
-    ...row(ctx, "before", "Software Engineer, Samsara (2024-2026)"),
-    ...row(ctx, "school", "UCL Computer Science, 2025"),
-    ...row(ctx, "known", "MotionInput EyeGaze (BBC News, UCL News)"),
-    ...row(ctx, "route", "London -> 1,000,000,000 minds"),
-    ...row(ctx, "links", "linkedin.com/in/baicheng-yin"),
-    `${" ".repeat(10)}github.com/Baicheng-MiQ`,
-    "",
-  ].join("\n") + "\n",
-
-  chime: () => { ding(); return C("1;36", "  ding ... dong") + "\n"; },
-
-  "call-attendant": () => {
-    lamp(); ding(true);
-    const n = 37 + Math.floor(Math.random() * 40);
-    return `${C("1;35", "Call registered.")} You are number ${n} in the queue.\nEstimated wait: until the seatbelt sign goes off.\n`;
-  },
-
-  seatbelt: ({ args }) => {
-    const a = (args[0] || "").toLowerCase();
-    setBelt(a === "on" ? true : a === "off" ? false : !belt); ding(true);
-    return belt
-      ? `${C("1;33", "FASTEN SEATBELT")} sign is on. Please return to your seat.\n`
-      : "The seatbelt sign is off. You may now move about the file system.\n";
-  },
-
-  turbulence: async () => {
-    shake(); setBelt(true); await sleep(1000);
-    return "We are going through some light turbulence.\nPlease keep your hands inside the terminal.\n";
-  },
-
-  wifi: () => [
-    `${C("1;31", "Wi-Fi is not available on this flight.")}`,
-    "This machine has no network card (see: ip link).",
-    "Everything here runs inside your browser tab.",
-    "",
-  ].join("\n"),
-
-  meal: async (ctx) => {
-    const w = ctx.stdout.getWriter();
-    await w.write(`${C("1;36", "Chicken or pasta?")} `);
-    let ans = "";
-    if (ctx.isTTY.stdin) {
-      const r = ctx.stdin.getReader();
-      const { value } = await r.read();
-      r.releaseLock();
-      ans = value ? dec.decode(value).trim().toLowerCase() : "";
-    } else await w.write("\n");
-    let msg;
-    if (/chick/.test(ans)) msg = "Sorry, we just ran out of chicken. Pasta it is.";
-    else if (/past/.test(ans)) msg = "Sorry, the last pasta went to row 11. Chicken it is.";
-    else if (!ans) msg = "No answer. You are getting whatever is left. It is the pasta.";
-    else msg = `"${ans.slice(0, 30)}" is not on the menu. You are getting the pasta.`;
-    await w.write(msg + "\n");
-    w.releaseLock();
-  },
-
-  takeoff: async (ctx) => {
-    const w = ctx.stdout.getWriter();
-    if (!ctx.isTTY.stdout) { await w.write("Taxi. V1. Rotate. Positive rate. Gear up.\n"); w.releaseLock(); return; }
-    const P = [
-      " __",
-      " \\ \\______________",
-      "  \\  o o o o o o  `-.",
-      "  <____BY-2025______.-'",
-      "      `--/_/",
-    ];
-    const pw = Math.max(...P.map((l) => l.length));
-    const cols = Math.max(36, ctx.cols || 80);
-    const H = 10;
-    const frames = Math.max(8, cols - pw - 2);
-    const lift = Math.floor(frames * 0.45);
-    const say = (x) => x < lift * 0.5 ? "Taxiing to runway 27L" : x < lift ? "V1" : x < lift + 6 ? "Rotate" : "Positive rate. Gear up.";
-    await w.write("\x1b[?25l" + "\n".repeat(H));
-    try {
-      for (let x = 0; x <= frames && !ctx.signal.aborted; x++) {
-        const up = x < lift ? 0 : Math.min(H - P.length - 2, Math.floor((x - lift) / 4));
-        const top = H - 1 - P.length - up;
-        let s = `\x1b[${H}A`;
-        for (let r = 0; r < H; r++) {
-          let line = "";
-          if (r === 0) line = C("90", say(x));
-          else if (r === H - 1) line = C("90", "=".repeat(cols - 1));
-          else if (r >= top && r < top + P.length) line = (" ".repeat(x) + P[r - top]).slice(0, cols - 1);
-          s += "\r\x1b[2K" + line + "\n";
-        }
-        await w.write(s);
-        await sleep(45);
-      }
-    } finally { await w.write("\x1b[?25h").catch(() => {}); }
-    if (!ctx.signal.aborted) { ding(true); await w.write(`${C("1;36", "We have reached cruising altitude.")} Enjoy the flight.\n`); }
-    w.releaseLock();
-  },
-};
-
-/* ---------- boot ---------- */
+/* ---------- boot dialog and status bar ---------- */
 const STAGES = { worker: ["Boarding the worker thread", 4], compile: ["Compiling the kernel", 72], compiled: ["Kernel compiled", 86], memory: ["Allocating guest memory", 90], instantiate: ["Starting the engines", 95], start: ["Running /init", 100] };
 function progress(p) {
   if (p.stage === "download" && p.total) {
@@ -592,126 +299,49 @@ function progress(p) {
     $("bar").style.width = Math.max(parseFloat($("bar").style.width) || 0, STAGES[p.stage][1]) + "%";
   }
 }
-
-function setState(s) {
-  state = s;
+function dialog(title, text) {
+  $("dlgT").textContent = title; $("dlgP").textContent = text;
+  $("stage").textContent = "Seat 12A · powered off"; $("bar").style.width = "0%";
+}
+function onState(s, info) {
   const on = s === "on", off = s === "off";
   $("bOn").disabled = $("bOn2").disabled = !off;
   $("bRe").disabled = $("bOff").disabled = !on;
-  $("preboot").hidden = !off && s !== "boot";
+  $("preboot").hidden = on;
   $("dot").className = "dot" + (on ? " on" : s === "boot" ? " boot" : "");
   $("sState").textContent = on ? "Cruising" : s === "boot" ? "Boarding…" : "Powered off";
-}
-
-function showError(html) { const e = $("err"); e.innerHTML = html; e.hidden = false; }
-
-async function powerOn() {
-  if (state !== "off") return;
-  audio();
-  $("err").hidden = true;
-  $("bar").style.width = "0%";
-  setState("boot");
-  $("stage").textContent = "Loading the boarding software…";
-  let uk;
-  try { uk = await import(UK); }
-  catch (e) { setState("off"); return showError(`<b>Could not load the kernel.</b><span>${String(e && e.message || e)}</span>`); }
-  const sup = await uk.checkSupport().catch((e) => ({ ok: false, problems: [String(e)] }));
-  if (!sup.ok) {
-    setState("off");
-    $("stage").textContent = "This seat cannot fly yet";
-    return showError("<b>Your browser needs JavaScript Promise Integration (JSPI).</b><span>It works in Chrome or Edge 137+, Firefox 153+, Safari 27+ on macOS, and any browser on iOS or iPadOS 27.</span>" +
-      sup.problems.map((p) => `<span>· ${p.replace(/</g, "&lt;")}</span>`).join(""));
+  if (s === "boot") { $("err").hidden = true; $("bar").style.width = "0%"; $("stage").textContent = "Loading the boarding software…"; }
+  if (on) {
+    const ms = info.bootMs;
+    $("sBoot").textContent = ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
+    $("sMem").textContent = `${info.memoryMiB} MiB`;
+    $("sCpu").textContent = String(info.cpus);
   }
-  const iso = self.crossOriginIsolated === true;
-  const cpus = iso ? Math.max(1, Math.min(2, Math.floor((navigator.hardwareConcurrency || 2) / 2))) : 1;
-  term.reset(); sawPrompt = false; tail = "";
-  const t0 = performance.now();
-  try {
-    vm = await uk.createKernel({
-      distro: DISTRO,
-      worker: iso,
-      cpus,
-      consoleSize: { cols: term.cols, rows: term.rows },
-      onOutput: onOut,
-      onProgress: progress,
-      log: (m) => console.debug("[unkernel]", m),
-      mounts: { "/cabin": { fs: new uk.MemoryFs(CABIN), readOnly: true } },
-      commands: CMDS,
-    });
-  } catch (e) {
-    vm = null; setState("off"); bios();
-    $("stage").textContent = "Boot aborted";
-    return showError(`<b>The kernel did not start.</b><span>${String(e && e.message || e).replace(/</g, "&lt;")}</span><span>Reloading the page usually helps. On a phone, close other tabs to free memory.</span>`);
-  }
-  const ms = performance.now() - t0;
-  upT0 = performance.now();
-  $("sBoot").textContent = ms < 1000 ? `${Math.round(ms)} ms` : `${(ms / 1000).toFixed(1)} s`;
-  $("sMem").textContent = `${vm.memoryMiB} MiB`;
-  $("sCpu").textContent = String(cpus);
-  setState("on");
-  setTimeout(() => { if (vm && !sawPrompt) greet(); }, 4000);
-  const me = vm;
-  me.exited.then((r) => {
-    if (vm !== me) return;
-    vm = null; queue = [];
-    term.write(`\r\n${C("33", `[ landed: ${r.kind}${r.reason ? " · " + r.reason : ""} ]`)}\r\n`);
-    setState("off");
-    $("dlgT").textContent = "Welcome to the ground.";
-    $("dlgP").textContent = "The kernel has stopped. Press Power on to fly again. Your seat has been reset.";
-    $("stage").textContent = "Seat 12A · powered off";
-    $("bar").style.width = "0%";
-  });
-  if (!touch) term.focus();
+}
+function onError(e) {
+  $("stage").textContent = e.unsupported ? "This seat cannot fly yet" : "Boot aborted";
+  const box = $("err");
+  box.innerHTML = `<b>${esc(e.title)}</b>` + (e.detail ? `<span>${esc(e.detail)}</span>` : "") + (e.problems || []).map((p) => `<span>· ${esc(p)}</span>`).join("");
+  box.hidden = false;
+  sb.bios();
 }
 
-function onOut(b) {
-  term.write(b);
-  if (sawPrompt) return;
-  tail = (tail + dec.decode(b, { stream: true })).slice(-300);
-  if (tail.includes("⇒") || /[$#] $/.test(tail)) greet();
-}
+const sb = await createSeatback({
+  el: $("term"), fontSize: narrow ? 17 : 20, focusOnBoot: !touch,
+  hooks: { audio, ding, lamp, setBelt, getBelt: () => belt, shake, gui: () => location.assign("/") },
+  onProgress: progress, onState, onError,
+  onExit: () => dialog("Welcome to the ground.", "The kernel has stopped. Press Power on to fly again. Your seat has been reset."),
+});
+sb.bios();
+onState("off", {});
 
-function greet() {
-  if (sawPrompt) return;
-  sawPrompt = true;
-  setTimeout(async () => {
-    if (!vm) return;
-    vm.write("welcome\n");
-    for (const c of queue.splice(0)) { await sleep(700); vm && vm.write(c + "\n"); }
-  }, 200);
-}
-
-function run(cmd) {
-  if (vm && state === "on" && sawPrompt) { vm.write("\x15" + cmd + "\n"); if (!touch) term.focus(); }
-  else { queue.push(cmd); powerOn(); }
-}
-
-async function stopVm(reason) {
-  const me = vm; if (!me) return;
-  vm = null; queue = [];
-  await me.stop({ reason }).catch(() => {});
-  term.write(`\r\n${C("33", `[ ${reason} ]`)}\r\n`);
-}
-
-$("bOn").onclick = $("bOn2").onclick = powerOn;
-$("bOff").onclick = async () => {
-  await stopVm("powered off by passenger");
-  setState("off");
-  $("dlgT").textContent = "Powered off.";
-  $("dlgP").textContent = "The seatback computer is off. Press Power on to boot Linux again.";
-  $("stage").textContent = "Seat 12A · powered off"; $("bar").style.width = "0%";
-};
-$("bRe").onclick = async () => { await stopVm("restarting"); setState("off"); powerOn(); };
-$("bChime").onclick = () => { if (vm && sawPrompt) run("chime"); else ding(); };
-$("bCall").onclick = () => { if (vm && sawPrompt) run("call-attendant"); else { lamp(); ding(true); } };
-document.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", () => run(b.dataset.cmd)));
-
-setInterval(() => {
-  if (state !== "on") return;
-  const s = Math.floor((performance.now() - upT0) / 1000);
-  $("sUp").textContent = [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
-}, 1000);
-setState("off");
+$("bOn").onclick = $("bOn2").onclick = () => sb.powerOn();
+$("bOff").onclick = async () => { await sb.stop("powered off by passenger"); dialog("Powered off.", "The seatback computer is off. Press Power on to boot Linux again."); };
+$("bRe").onclick = () => sb.restart();
+$("bChime").onclick = () => { if (sb.state === "on") sb.run("chime"); else ding(); };
+$("bCall").onclick = () => { if (sb.state === "on") sb.run("call-attendant"); else { lamp(); ding(true); } };
+document.querySelectorAll("[data-cmd]").forEach((b) => b.addEventListener("click", () => sb.run(b.dataset.cmd)));
+setInterval(() => { if (sb.state === "on") $("sUp").textContent = uptime(sb.upSince); }, 1000);
 </script>
 </body>
 </html>
