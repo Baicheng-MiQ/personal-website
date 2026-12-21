@@ -282,10 +282,9 @@ def place(f, v, h):
     return f
 
 
-def dinfo(top, left, bottom, right, loc=None, view=0):
+def dinfo(top, left, bottom, right, loc=(0, 0), view=0):
     """Folder Finder info (DInfo): window rect, flags, icon location, view."""
-    flags, (lv, lh) = (HAS_BEEN_INITED, loc) if loc else (0, (0, 0))
-    return struct.pack(">hhhhHhhh", top, left, bottom, right, flags, lv, lh, view)
+    return struct.pack(">hhhhHhhh", top, left, bottom, right, HAS_BEEN_INITED, loc[0], loc[1], view)
 
 
 def stamp(node, when=DEPARTED):
@@ -296,15 +295,17 @@ def build():
     v = Volume()
     v.name = "Baicheng HD"
     stamp(v)
-    v.usrinfo = dinfo(64, 36, 64 + 268, 36 + 500)
+    v.usrinfo = dinfo(60, 20, 60 + 220, 20 + 440)
 
+    # Two rows of four; each name starts with a different letter, so the site
+    # can select an item by typing one key (type-select) and open it.
     items = [
-        ("Read Me First", document(READ_ME, read_only=True), 20, 40),
-        ("About Baicheng", document(ABOUT), 20, 140),
-        ("Flight Log", document(FLIGHT_LOG), 20, 240),
-        ("Boarding Pass", pict_file(boarding_pass()), 20, 340),
-        ("Crew Photo", pict_file(crew_photo()), 110, 40),
-        ("In-flight Magazine", document(MAGAZINE, read_only=True), 110, 140),
+        ("Read Me First", document(READ_ME, read_only=True), 15, 15),
+        ("About Baicheng", document(ABOUT), 15, 110),
+        ("Flight Log", document(FLIGHT_LOG), 15, 205),
+        ("Boarding Pass", pict_file(boarding_pass()), 15, 300),
+        ("Crew Photo", pict_file(crew_photo()), 95, 15),
+        ("In-flight Magazine", document(MAGAZINE, read_only=True), 95, 110),
     ]
     for name, f, vpos, hpos in items:
         stamp(f)
@@ -312,7 +313,7 @@ def build():
 
     duty = Folder()
     stamp(duty)
-    duty.usrinfo = dinfo(110, 90, 110 + 200, 90 + 440, loc=(110, 240))
+    duty.usrinfo = dinfo(110, 90, 110 + 200, 90 + 440, loc=(95, 205))
     for i, (name, text) in enumerate(DUTY_FREE.items()):
         f = document(text)
         stamp(f)
