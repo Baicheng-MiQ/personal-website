@@ -75,7 +75,7 @@ def rsrc_fork(resources):
     return header + bytes(240) + data + rmap
 
 
-def document(text, read_only=False):
+def document(text, read_only=True):
     """SimpleText document. Lines starting with '# ' become Chicago headings."""
     lines = text.strip("\n").split("\n")
     body, runs, pos = [], [], 0
@@ -182,9 +182,11 @@ Baicheng HD is the cabin crew's hard disk. Double-click anything:
   In-flight Magazine press coverage
   Duty Free          things Baicheng has built
 
+The buttons under the monitor open these for you.
+
 # Safety notes
-The disk is yours to scribble on. Changes are lost when you land (close the tab).
-There is no Wi-Fi on this flight, and no Internet in 1998 either.
+The documents are read-only, but the disk is yours to scribble on: new folders, new files, a tidy-up. Changes are lost when you land (close the tab).
+There is no Wi-Fi on this flight, and this Mac has no modem.
 To return to the website, press GUI in the menu bar at the top of the page.
 
 # Credits
@@ -300,12 +302,12 @@ def build():
     # Two rows of four; each name starts with a different letter, so the site
     # can select an item by typing one key (type-select) and open it.
     items = [
-        ("Read Me First", document(READ_ME, read_only=True), 15, 15),
-        ("About Baicheng", document(ABOUT), 15, 110),
-        ("Flight Log", document(FLIGHT_LOG), 15, 205),
-        ("Boarding Pass", pict_file(boarding_pass()), 15, 300),
-        ("Crew Photo", pict_file(crew_photo()), 95, 15),
-        ("In-flight Magazine", document(MAGAZINE, read_only=True), 95, 110),
+        ("Read Me First", document(READ_ME), 15, 30),
+        ("About Baicheng", document(ABOUT), 15, 125),
+        ("Flight Log", document(FLIGHT_LOG), 15, 220),
+        ("Boarding Pass", pict_file(boarding_pass()), 15, 315),
+        ("Crew Photo", pict_file(crew_photo()), 95, 30),
+        ("In-flight Magazine", document(MAGAZINE), 95, 125),
     ]
     for name, f, vpos, hpos in items:
         stamp(f)
@@ -313,7 +315,7 @@ def build():
 
     duty = Folder()
     stamp(duty)
-    duty.usrinfo = dinfo(110, 90, 110 + 200, 90 + 440, loc=(95, 205))
+    duty.usrinfo = dinfo(110, 90, 110 + 200, 90 + 440, loc=(95, 220))
     for i, (name, text) in enumerate(DUTY_FREE.items()):
         f = document(text)
         stamp(f)
