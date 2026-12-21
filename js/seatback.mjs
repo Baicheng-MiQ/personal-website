@@ -174,6 +174,7 @@ const CMDS = {
     `  ${C("36", "ls /cabin")}  onboard documents`,
     `  ${C("36", "python3")}    Python 3.14, already on board`,
     ...(H.gui ? [`  ${C("36", "startx")}     back to the GUI`] : []),
+    ...(H.mac ? [`  ${C("36", "mac")}        Mac OS 8.1, one seat over`] : []),
     ...wrap(`${C("36", "chime")}  ${C("36", "seatbelt")}  ${C("36", "turbulence")}  ${C("36", "wifi")}`, width(ctx)),
     "",
   ].join("\n") + "\n",
@@ -219,6 +220,16 @@ const CMDS = {
     "Everything here runs inside your browser tab.",
     "",
   ].join("\n"),
+
+  mac: async () => {
+    if (!H.mac) return "mac: no Mac on this aircraft.\n";
+    setTimeout(() => H.mac(), 700);
+    return [
+      `${C("90", "mac: Quadra 650, Mac OS 8.1, emulated by Infinite Mac (infinitemac.org)")}`,
+      `${C("1;36", "Changing seats.")} This shell keeps running; ${C("36", ">_ Terminal")} brings you back.`,
+      "",
+    ].join("\n");
+  },
 
   startx: async () => {
     if (!H.gui) return "startx: no display. You are already looking at one.\n";

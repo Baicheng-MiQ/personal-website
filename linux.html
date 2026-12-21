@@ -328,7 +328,7 @@ function onError(e) {
 
 const sb = await createSeatback({
   el: $("term"), fontSize: narrow ? 17 : 20, focusOnBoot: !touch,
-  hooks: { audio, ding, lamp, setBelt, getBelt: () => belt, shake, gui: () => location.assign("/") },
+  hooks: { audio, ding, lamp, setBelt, getBelt: () => belt, shake, gui: () => location.assign("/"), mac: () => location.assign("/#mac") },
   onProgress: progress, onState, onError,
   onExit: () => dialog("Welcome to the ground.", "The kernel has stopped. Press Power on to fly again. Your seat has been reset."),
 });

@@ -108,7 +108,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:50;display:flex;align-items:cent
 .belt{font:18px var(--osd);letter-spacing:.06em;background:#2a2a35;color:#555a70;padding:4px 10px;border:2px solid;border-color:var(--dk) var(--hi) var(--hi) var(--dk);cursor:pointer}
 .belt.on{color:#ffe27a;text-shadow:0 0 8px #ffb800}
 @media (max-width:1360px){.start .hide{display:none}}
-@media (max-width:1240px){.belt .hide{display:none}}
+@media (max-width:1600px){.belt .hide{display:none}}
 .modesw{display:inline-flex;gap:2px;padding:1px;margin-left:4px;background:var(--win2);border:2px solid;border-color:var(--lo) var(--hi) var(--hi) var(--lo)}
 .modesw button{font:13px var(--ui);color:var(--ink);background:var(--win);padding:2px 9px;min-height:24px;cursor:pointer;display:inline-flex;align-items:center;gap:5px;border:2px solid;border-color:var(--hi) var(--dk) var(--dk) var(--hi)}
 .modesw button:focus-visible{outline:1px dotted #000;outline-offset:-5px}
@@ -136,7 +136,31 @@ body.tmode .vhs{opacity:.4}
 #tmode.crt-off{animation:crtOff .36s ease-in both}
 @keyframes crtOn{0%{transform:scale(0,.004);filter:brightness(6)}35%{transform:scale(1,.004);filter:brightness(4)}100%{transform:none;filter:none}}
 @keyframes crtOff{0%{transform:none;filter:none}55%{transform:scale(1,.004);filter:brightness(4)}100%{transform:scale(0,.004);filter:brightness(8)}}
-@media (max-width:820px){.modesw .lbl{display:none}.tbar{font-size:16px}.tstat .hide{display:none}}
+.modesw .mic{font:16px/1 system-ui,sans-serif}
+.modesw button[data-mode=mac].on{background:#dcdcdc;color:#111;font-weight:700}
+#mmode{position:fixed;left:0;right:0;top:var(--navh,45px);height:calc(var(--vvh,100dvh) - var(--navh,45px));z-index:58;display:flex;flex-direction:column;transform-origin:50% 50%;
+  background:radial-gradient(120% 90% at 50% 30%,#d9ddff 0%,#9aa3ea 42%,#4a4f9c 78%,#2a2d66 100%)}
+#mmode[hidden]{display:none}
+#mmode.crt-on{animation:crtOn .45s cubic-bezier(.2,.7,.2,1) both}
+#mmode.crt-off{animation:crtOff .36s ease-in both}
+.mstage{position:relative;flex:1 1 auto;min-height:0;overflow:hidden}
+.mmon{position:absolute;left:50%;top:50%;padding:22px 26px 0;border-radius:18px 18px 12px 12px;transform:translate(-50%,-50%) scale(var(--k,1));
+  background:linear-gradient(#efebe0,#d5cfbf);box-shadow:0 28px 60px rgba(16,18,70,.5),inset 0 2px #fff,inset 0 -4px rgba(0,0,0,.14)}
+.mglass{padding:8px;background:#151515;border-radius:9px;box-shadow:0 0 0 3px #c2bcab,inset 0 0 0 2px #050505}
+.mglass iframe,.mglass .mwait{display:block;border:0;background:#000}
+.mwait{display:grid!important;place-items:center;color:#9a9a9a;font:20px var(--osd);letter-spacing:.04em;text-align:center}
+.mchin{height:40px;display:flex;align-items:center;justify-content:space-between;padding:0 4px;font:11px/1 var(--ui);letter-spacing:.2em;text-transform:uppercase;color:#7a7462}
+.mchin b{font-weight:700;color:#5f5948}
+.mled{display:inline-block;width:7px;height:7px;border-radius:50%;background:#8d8775;margin-left:8px;vertical-align:1px}
+.mled.on{background:#3bd16f;box-shadow:0 0 6px #3bd16f}.mled.boot{background:#ffbf1f;box-shadow:0 0 6px #ffbf1f}.mled.err{background:#ff4b3a}
+.mbar{background:#dddddd;border-top:1px solid #fff;box-shadow:0 -1px #8a8a8a;color:#222;font:13px/1.2 var(--ui);letter-spacing:0}
+.mbar button{font:12px/1.2 var(--ui);color:#111;letter-spacing:0;padding:4px 11px;border:1px solid #3c3c3c;border-radius:4px;background:linear-gradient(#fdfdfd,#d2d2d2);box-shadow:inset 1px 1px #fff,inset -1px -1px #a8a8a8}
+.mbar button:hover,.mbar button:focus-visible{background:linear-gradient(#e9e9ff,#c3c6ee);outline:0}
+.mbar button:active{background:#9a9a9a;color:#fff;box-shadow:inset 1px 1px #666}
+.mbar button.sep{margin-left:8px}
+.mbar .tstat a{color:#1d36c8}
+.mbar .tdot:not(.on):not(.boot){background:#9a9a9a}
+@media (max-width:820px){.modesw .lbl{display:none}.modesw{margin-left:0}.modesw button{padding:2px 4px}.tbar{font-size:16px}.tstat .hide{display:none}}
 @media (max-width:820px){nav .hide{display:none}nav{flex-wrap:nowrap}.start{padding:5px 4px}}
 </style>
 <nav aria-label="Main">
@@ -149,7 +173,7 @@ body.tmode .vhs{opacity:.4}
   <a class="bev hide" href="#contact">Call attendant</a>
   <button class="belt" id="belt" title="Fasten seatbelt sign" aria-pressed="false">⚲<span class="hide"> FASTEN SEATBELT</span></button>
   <a class="bev exit" href="#exits">🏃︎ Exit (EU)</a>
-  <div class="modesw" role="radiogroup" aria-label="Display mode"><button type="button" role="radio" data-mode="gui" aria-checked="true" class="on" title="GUI mode">GUI</button><button type="button" role="radio" data-mode="term" aria-checked="false" title="Terminal mode: a real Linux in your browser (Ctrl+`)"><span class="ic">&gt;_</span><span class="lbl">Terminal</span></button></div>
+  <div class="modesw" role="radiogroup" aria-label="Display mode"><button type="button" role="radio" data-mode="gui" aria-checked="true" class="on" title="GUI mode">GUI</button><button type="button" role="radio" data-mode="term" aria-checked="false" title="Terminal mode: a real Linux in your browser (Ctrl+`)"><span class="ic">&gt;_</span><span class="lbl">Terminal</span></button><button type="button" role="radio" data-mode="mac" aria-checked="false" title="Mac mode: Mac OS 8.1 in your browser"><span class="ic mic">&#8984;</span><span class="lbl">Mac</span></button></div>
 </nav>
 
 <!-- ===== terminal mode: the whole website as a Linux terminal ===== -->
@@ -161,6 +185,19 @@ body.tmode .vhs{opacity:.4}
   </div>
 </div>
 
+<div id="mmode" hidden role="region" aria-label="Mac mode: Mac OS 8.1">
+  <div class="mstage" id="mstage">
+    <div class="mmon" id="mmon">
+      <div class="mglass" id="mglass"></div>
+      <div class="mchin"><span><b>Baicheng Air</b> &middot; Seat 12A</span><span>Power<i class="mled" id="mLed"></i></span></div>
+    </div>
+  </div>
+  <div class="tbar mbar">
+    <div class="chips" aria-label="Open on the Mac"><button data-mopen="read">Read Me First</button><button data-mopen="about">About Baicheng</button><button data-mopen="boarding">Boarding Pass</button><button data-mopen="crew">Crew Photo</button><button data-mopen="flight">Flight Log</button><button data-mopen="in">In-flight Magazine</button><button data-mopen="duty">Duty Free</button><button class="sep" id="mPause" data-mact="pause">Pause</button><button data-mact="restart">Restart</button></div>
+    <div class="tstat"><span><i class="tdot" id="mDot"></i><span id="mState">Powered off</span></span><span class="hide" id="mSpec">Mac OS 8.1 · Quadra 650</span><a href="https://infinitemac.org" target="_blank" rel="noopener" title="Infinite Mac by Mihai Parparita">Emulator: Infinite Mac ↗</a></div>
+  </div>
+</div>
+
 <!-- ===== marquee ===== -->
 <style>
 .marquee{position:relative;margin-top:44px;overflow:hidden;background:var(--title1);color:#fff;font:21px/1.6 var(--osd);letter-spacing:.06em;white-space:nowrap;border-bottom:2px solid var(--gold)}
@@ -169,7 +206,7 @@ body.tmode .vhs{opacity:.4}
 @media (max-width:820px){.marquee{margin-top:46px}}
 </style>
 <div class="marquee" aria-label="Cabin announcements"><span>
-✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦ A REAL LINUX KERNEL IS NOW AVAILABLE IN YOUR SEATBACK: PRESS &gt;_ TERMINAL IN THE MENU BAR ✦
+✦ PLEASE KEEP YOUR CURSOR FASTENED WHILE THE SEATBELT SIGN IS ILLUMINATED ✦ THIS IS A NON-SMOKING WEBSITE ✦ LIFE VESTS ARE LOCATED UNDER YOUR SCROLLBAR ✦ DO NOT INFLATE INSIDE THE WEBSITE ✦ CABIN CREW, PREPARE FOR DOOMSCROLLING ✦ THE CAPTAIN HAS TURNED OFF THE DARK MODE ✦ WE ARE CURRENTLY CRUISING AT 60 FRAMES PER SECOND ✦ THIS WEBSITE WILL NOT BE OFFERING A MEAL SERVICE TODAY ✦ A REAL LINUX KERNEL IS NOW AVAILABLE IN YOUR SEATBACK: PRESS &gt;_ TERMINAL IN THE MENU BAR ✦ PASSENGERS IN SEAT 12A MAY USE THE MAC OS 8.1 PROVIDED: PRESS &#8984; MAC ✦
 </span></div>
 
 <main>
@@ -390,7 +427,7 @@ body.tmode .vhs{opacity:.4}
       </div>
       <svg class="cord" viewBox="0 0 40 70" fill="none" stroke="#9c9b94" stroke-width="3" aria-hidden="true"><path d="M20 0v6c-9 2-9 8 0 10s9 8 0 10-9 8 0 10 9 8 0 10-9 8 0 10v14"/></svg>
     </div>
-    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li><li><a class="lx" href="#terminal"><b>00</b>Linux terminal</a></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
+    <div class="guide" aria-label="Programme guide"><div class="gh">PROGRAMME GUIDE</div><ol><li><button data-ch="1"><b>01</b>Airshow map</button></li><li><button data-ch="2"><b>02</b>No signal</button></li><li><button data-ch="3" class="cur"><b>03</b>Safety video</button></li><li><button data-ch="4"><b>04</b>Boarding music</button></li><li><button data-ch="5"><b>05</b>Duty free</button></li><li><button data-ch="6"><b>06</b>In-flight news</button></li><li><button data-ch="7"><b>07</b>Meet the captain</button></li><li><button data-ch="8"><b>08</b>Snake</button></li><li><button data-ch="9"><b>09</b>Calm</button></li><li><a class="lx" href="#terminal"><b>00</b>Linux terminal</a></li><li><a class="lx" href="#mac"><b>98</b>Mac OS 8.1</a></li></ol><div class="gf">Use CH ▲▼ on the remote, or press 1–9. MODE plays.</div></div>
     </div>
   </div>
 </section>
@@ -504,6 +541,7 @@ body.tmode .vhs{opacity:.4}
       <div class="grid">
         <article class="item"><span class="sticker">NOW SERVING</span><h3>Ash</h3><p>AI therapy at Slingshot AI. The flagship route.</p><div class="price">Not for sale. Ask your therapist.</div></article>
         <article class="item"><span class="sticker">NEW</span><h3>Seatback Linux</h3><p>A real Linux kernel compiled to WebAssembly, booting Alpine with Python 3.14 in your browser tab in about a second. The whole website turns into its terminal. Ported from unkernel.</p><div class="price">Free. No Wi-Fi on this flight.</div><a href="#terminal">Board now: switch to &gt;_ Terminal</a></article>
+        <article class="item"><span class="sticker">NEW</span><h3>Seat 12A Mac</h3><p>Mac OS 8.1 on an emulated Quadra 650, one click away in the menu bar. It boots with my own hard disk mounted: a read-me, a boarding pass, a crew photo and this duty-free catalogue as SimpleText files. Emulator by Infinite Mac.</p><div class="price">Dated 1998. Still no Wi-Fi.</div><a href="#mac">Change seats: switch to &#8984; Mac</a></article>
         <article class="item"><h3>SeeMenu</h3><p>iOS app that reads a menu and explains it with AI. Firebase, Cloud Run, Gemini. Shipped to the App Store.</p><div class="price">Recommended for “chicken or pasta” moments</div><a href="https://github.com/Baicheng-MiQ/SeeMenu" target="_blank" rel="noopener">View source ↗</a></article>
         <article class="item"><h3>MotionInput EyeGaze</h3><p>Control a computer by looking at the screen, using only a webcam. Built as part of UCL MotionInput and tested with pupils at Richard Cloudesley School. Featured by BBC News and UCL News.</p><div class="price">Hands-free. Like the autopilot.</div><a href="#press">See the coverage ↓</a></article>
         <article class="item"><span class="sticker lost">LOST &amp; FOUND</span><h3>Calmify.ai</h3><p>An early experiment in AI for mental health, built in 2023 right after ChatGPT came out. Thousands of people used it to work through what was on their minds. It is part of why Slingshot AI found me.</p><div class="price">Retired. If found, please return to the crew.</div></article>
@@ -513,7 +551,7 @@ body.tmode .vhs{opacity:.4}
         <article class="item"><span class="sticker">WINNER ×2</span><h3>MemoryHub &amp; Crash Heatmap</h3><p>Two wins at Hacksara, Samsara's internal hackathon. Plus a podium at my first hackathon at Slingshot AI.</p><div class="price">Trophies stowed in the overhead bin</div></article>
       </div>
     </div>
-    <div class="status"><div>9 objects</div><div>Prices include VAT, which is £0</div></div>
+    <div class="status"><div>10 objects</div><div>Prices include VAT, which is £0</div></div>
   </div>
 </section>
 
@@ -939,14 +977,19 @@ footer .bye{font:clamp(30px,4vw,44px)/1.05 var(--osd);color:#fff;text-shadow:-2p
 }
 </script>
 <script type="module">
-// GUI mode is the website; terminal mode is the same website as a Linux
-// terminal (js/seatback.mjs). The kernel boots the first time the terminal
-// opens and keeps running while you are back in the GUI.
+// GUI mode is the website. Terminal mode is the same website as a Linux
+// terminal (js/seatback.mjs); Mac mode is Mac OS 8.1 from Infinite Mac with
+// Baicheng HD mounted. Each boots the first time it opens and keeps its state
+// while you are elsewhere (the Mac pauses).
 const $ = (id) => document.getElementById(id);
-const tm = $("tmode"), nav = document.querySelector("nav"), root = document.documentElement;
+const nav = document.querySelector("nav"), root = document.documentElement;
+const panes = { term: $("tmode"), mac: $("mmode") };
+const hashes = { term: "#terminal", mac: "#mac" };
+const tm = panes.term;
 const sw = document.querySelectorAll(".modesw [data-mode]");
 const touch = matchMedia("(pointer: coarse)").matches;
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 let sb = null, loading = null, mode = "gui", savedY = 0, offT = 0;
 
 const navh = () => root.style.setProperty("--navh", nav.getBoundingClientRect().height + "px");
@@ -972,7 +1015,7 @@ function boot() {
       hooks: {
         ding: () => c.chime && c.chime(), lamp: () => c.call && c.call(),
         setBelt: (on) => c.setBelt && c.setBelt(on), getBelt: () => (c.belt ? c.belt() : false),
-        shake: shakeT, gui: () => setMode("gui"),
+        shake: shakeT, gui: () => setMode("gui"), mac: () => setMode("mac"),
       },
       onState: tstate,
     });
@@ -982,29 +1025,130 @@ function boot() {
   })();
 }
 
+// ---------- Mac mode ----------
+// The emulator and Mac OS come from infinitemac.org (an iframe); this site only
+// serves Baicheng HD, a 2 MB HFS disk mounted read-write via disk_url.
+const MAC = "https://infinitemac.org";
+const DISK = (location.protocol === "https:" ? location.origin : "https://www.yinbaicheng.com") + "/mac/baicheng-hd-v3.dsk";
+const BX = 68, BY = 78;                       // monitor bezel around the screen, px
+const mmon = $("mmon"), mstage = $("mstage"), mglass = $("mglass");
+let mf = null, mres = null, mstate = "off", mReadyAt = 0, mPaused = false, mq = Promise.resolve();
+
+function macSrc() {
+  const d = new Date(), mm = d.getMonth() + 1, dd = mm === 2 && d.getDate() === 29 ? 28 : d.getDate();
+  const q = new URLSearchParams({
+    disk: "Mac OS 8.1", machine: "Quadra 650", infinite_hd: "true", auto_pause: "true",
+    date: `1998-${String(mm).padStart(2, "0")}-${String(dd).padStart(2, "0")}`, disk_url: DISK,
+  });
+  return `${MAC}/embed?${q}`;
+}
+function macState(s) {
+  mstate = s;
+  $("mDot").className = "tdot" + (s === "on" ? " on" : s === "boot" || s === "load" ? " boot" : "");
+  $("mLed").className = "mled" + (s === "on" ? " on" : s === "boot" || s === "load" ? " boot" : s === "err" ? " err" : "");
+  $("mState").textContent = { off: "Powered off", load: "Loading", boot: "Booting", on: mPaused ? "Paused" : "Running", err: "Error" }[s];
+}
+function macFit() {
+  if (!mres) return;
+  const k = Math.min((mstage.clientWidth - 20) / (mres[0] + BX), (mstage.clientHeight - 20) / (mres[1] + BY), 1);
+  mmon.style.setProperty("--k", Math.max(k, 0.1).toFixed(4));
+}
+function macStart() {
+  if (!mres) {
+    const aw = mstage.clientWidth - 20, ah = mstage.clientHeight - 20;
+    mres = [[1024, 768], [800, 600], [640, 480]].find(([w, h]) => w + BX <= aw && h + BY <= ah) || [640, 480];
+    $("mSpec").textContent = `Mac OS 8.1 · Quadra 650 · ${mres[0]}×${mres[1]}`;
+    new ResizeObserver(macFit).observe(mstage);
+  }
+  mf = document.createElement("iframe");
+  mf.title = "Mac OS 8.1, emulated by Infinite Mac";
+  mf.allow = "cross-origin-isolated; autoplay; fullscreen";
+  mf.width = mres[0]; mf.height = mres[1];
+  mf.src = macSrc();
+  mglass.replaceChildren(mf);
+  mReadyAt = 0; mPaused = false; $("mPause").textContent = "Pause";
+  macState("load");
+  macFit();
+}
+function macPost(type, extra) { if (mf) mf.contentWindow.postMessage({ type, ...extra }, MAC); }
+addEventListener("message", (e) => {
+  if (!mf || e.source !== mf.contentWindow || e.origin !== MAC || !e.data) return;
+  const t = e.data.type;
+  if (t === "emulator_loaded") {
+    mReadyAt = performance.now() + 12000;     // the Finder desktop is up about 10 s later
+    macState("boot");
+    setTimeout(() => { if (mstate === "boot") macState("on"); }, 12000);
+    if (mode === "mac" && !touch) mf.focus();
+  } else if (t === "emulator_exited") macState("off");
+  else if (t === "emulator_error") { macState("err"); $("mState").textContent = "Error: " + String(e.data.error || "").slice(0, 80); }
+});
+
+// Keyboard automation over Infinite Mac's postMessage API. Every document on
+// Baicheng HD is read-only, so quitting SimpleText never asks to save.
+async function key(code, hold = 40) { macPost("emulator_key_down", { code }); await sleep(hold); macPost("emulator_key_up", { code }); await sleep(30); }
+async function chord(mods, code) {
+  for (const m of mods) { macPost("emulator_key_down", { code: m }); await sleep(40); }
+  await key(code);
+  for (const m of [...mods].reverse()) { macPost("emulator_key_up", { code: m }); await sleep(40); }
+  await sleep(80);
+}
+const keyOf = (ch) => ch === " " ? "Space" : ch === "-" ? "Minus" : /[0-9]/.test(ch) ? "Digit" + ch : "Key" + ch.toUpperCase();
+async function type(text) { for (const ch of text) await key(keyOf(ch)); }
+function macOpen(prefix) {
+  return (mq = mq.then(async () => {
+    if (!mf || mstate === "err" || mstate === "off") return;
+    if (mPaused) macPause(false);
+    while (!mReadyAt || performance.now() < mReadyAt) { await sleep(300); if (!mf) return; }
+    await chord(["MetaLeft"], "KeyQ"); await sleep(1100);              // quit SimpleText (the Finder ignores it)
+    await chord(["MetaLeft", "ShiftLeft"], "ArrowUp"); await sleep(250); // make the desktop active
+    await type("baicheng"); await sleep(250);
+    await chord(["MetaLeft"], "KeyO"); await sleep(1300);               // open Baicheng HD
+    await type(prefix); await sleep(250);
+    await chord(["MetaLeft"], "KeyO");                                    // open the item
+    if (!touch) mf.focus();
+  }).catch(() => {}));
+}
+function macPause(p) {
+  mPaused = p; macPost(p ? "emulator_pause" : "emulator_unpause");
+  $("mPause").textContent = p ? "Resume" : "Pause";
+  if (mstate === "on") macState("on");
+}
+document.querySelectorAll("[data-mopen]").forEach((b) => b.addEventListener("click", () => macOpen(b.dataset.mopen)));
+document.querySelector('[data-mact="pause"]').addEventListener("click", () => mf && mstate !== "off" && macPause(!mPaused));
+document.querySelector('[data-mact="restart"]').addEventListener("click", () => { mq = Promise.resolve(); macStart(); });
+
+// ---------- switching ----------
 async function setMode(m, anchor) {
   if (m === mode) return;
+  const prev = mode;
   mode = m; paint(); clearTimeout(offT);
-  if (m === "term") {
-    savedY = scrollY;
-    const v = $("sv"); if (v && !v.paused) v.pause();
-    document.body.classList.add("tmode");
-    tm.hidden = false;
-    tm.classList.remove("crt-off"); void tm.offsetWidth; if (!reduce) tm.classList.add("crt-on");
-    if (location.hash !== "#terminal") history.replaceState(null, "", "#terminal");
-    const s = await boot();
-    if (mode !== "term") return;
-    s.refit(); if (!touch) s.focus();
-  } else {
-    if (location.hash === "#terminal") history.replaceState(null, "", location.pathname + location.search);
-    tm.classList.remove("crt-on"); void tm.offsetWidth; if (!reduce) tm.classList.add("crt-off");
+  if (prev === "gui") { savedY = scrollY; const v = $("sv"); if (v && !v.paused) v.pause(); }
+  if (prev === "mac" && mf) macPost("emulator_pause");
+  if (m === "gui") {
+    if (location.hash === hashes[prev]) history.replaceState(null, "", location.pathname + location.search);
+    const p = panes[prev];
+    p.classList.remove("crt-on"); void p.offsetWidth; if (!reduce) p.classList.add("crt-off");
     offT = setTimeout(() => {
-      tm.hidden = true; tm.classList.remove("crt-off");
+      for (const x of Object.values(panes)) { x.hidden = true; x.classList.remove("crt-on", "crt-off"); }
       document.body.classList.remove("tmode");
       const t = anchor && document.querySelector(anchor);
       if (t) t.scrollIntoView(); else scrollTo(0, savedY);
     }, reduce ? 0 : 340);
+    return;
   }
+  document.body.classList.add("tmode");
+  for (const [k, x] of Object.entries(panes)) if (k !== m) { x.hidden = true; x.classList.remove("crt-on", "crt-off"); }
+  const p = panes[m];
+  p.hidden = false; p.classList.remove("crt-off"); void p.offsetWidth; if (!reduce) p.classList.add("crt-on");
+  if (location.hash !== hashes[m]) history.replaceState(null, "", hashes[m]);
+  if (m === "mac") {
+    if (!mf) macStart();
+    else { macFit(); if (!mPaused) macPost("emulator_unpause"); if (!touch) mf.focus(); }
+    return;
+  }
+  const s = await boot();
+  if (mode !== "term") return;
+  s.refit(); if (!touch) s.focus();
 }
 
 sw.forEach((b) => b.addEventListener("click", () => setMode(b.dataset.mode)));
@@ -1015,16 +1159,18 @@ document.addEventListener("keydown", (e) => {
     setMode(mode === "gui" ? "term" : "gui");
   }
 }, true);
+const fromHash = () => Object.keys(hashes).find((k) => hashes[k] === location.hash);
 addEventListener("hashchange", () => {
-  if (location.hash === "#terminal") setMode("term");
-  else if (mode === "term") setMode("gui", location.hash || null);
+  const m = fromHash();
+  if (m) setMode(m);
+  else if (mode !== "gui") setMode("gui", location.hash || null);
 });
 setInterval(() => {
   if (!sb || sb.state !== "on" || mode !== "term") return;
   const s = Math.floor((performance.now() - sb.upSince) / 1000);
   $("tUp").textContent = [s / 3600, (s / 60) % 60, s % 60].map((v) => String(Math.floor(v)).padStart(2, "0")).join(":");
 }, 1000);
-if (location.hash === "#terminal") setMode("term");
+if (fromHash()) setMode(fromHash());
 </script>
 </body>
 </html>
