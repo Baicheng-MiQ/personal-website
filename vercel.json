@@ -81,6 +81,15 @@
           "value": "application/x-apple-diskimage"
         }
       ]
+    },
+    {
+      "source": "/vm/(.*)(LICENSE|LICENSE-MIT|THIRD-PARTY.md)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex"
+        }
+      ]
     }
   ]
 }
