@@ -5,145 +5,111 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baicheng Yin (preview)</title>
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#e9e5db">
+<meta name="theme-color" content="#5f9cc9">
 <link rel="icon" href="/favicon.ico">
-<link rel="preload" href="/q/b612.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="/q/world.jpg" as="image">
+<link rel="preload" href="/q/sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-@font-face{font-family:B612;src:url(/q/b612.woff2) format("woff2");font-display:block}
-@font-face{font-family:VT323;src:url(/vm/fonts/vt323.woff2) format("woff2");font-display:swap}
-:root{--cream:#e9e5db;--cream2:#cfcabd;--ink:#14213d;--soft:#5d6478;--night:#080d1c;--amber:#ffb74d;--paper:#f6f4ee;
-  --s:15px;--m:18px;--l:clamp(25px,3.3vw,46px);--xl:clamp(40px,5.6vw,80px)}
+@font-face{font-family:Sans;src:url(/q/sans.woff2) format("woff2");font-weight:400 700;font-display:block}
+:root{--ink:#0b1c3a;--soft:#4a5b77;--paper:#f1f4f6;--s:15px;--m:18px;--l:clamp(25px,2.9vw,42px);--xl:clamp(46px,6.2vw,92px);--pad:clamp(20px,4vw,60px)}
 *{box-sizing:border-box;margin:0}
-html{background:var(--cream);-webkit-text-size-adjust:100%}
-body{font:var(--m)/1.55 B612,Verdana,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
+html{background:#6fa3c9;-webkit-text-size-adjust:100%}
+body{font:400 var(--m)/1.55 Sans,"Helvetica Neue",Arial,sans-serif;color:var(--ink);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration-thickness:1px;text-underline-offset:.22em}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
-:focus-visible{outline:2px solid var(--amber);outline-offset:4px}
-header{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;padding:22px clamp(20px,3vw,44px);font-size:var(--s);color:var(--ink);transition:color .5s,opacity .3s;pointer-events:none}
-header.off{opacity:0;visibility:hidden}
+:focus-visible{outline:2px solid #ffb74d;outline-offset:4px}
+header{position:fixed;z-index:20;inset:0 0 auto;display:flex;justify-content:space-between;padding:20px var(--pad);font-size:var(--s);font-weight:500;transition:color .5s,opacity .3s;pointer-events:none}
 header a{text-decoration:none;pointer-events:auto;padding:6px 0}
 header a:hover{text-decoration:underline}
-header nav{display:flex;gap:26px}
+header nav{display:flex;gap:28px}
 header.lt{color:#fff}
-/* one long pinned scene */
-#flight{height:960vh;position:relative}
-#stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:linear-gradient(#f3f0e8,var(--cream) 40%,#d9d4c8)}
-.fill{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#world{opacity:0;will-change:opacity}
-#dark{opacity:0;background:linear-gradient(#0c1740 0,#26397c 42%,#3a4f96 56%,#141f4c);mix-blend-mode:multiply}
-#dark2{opacity:0;background:#070b1a}
-/* the screen */
-.tv{position:absolute;left:50%;top:0;width:var(--w);margin-left:calc(var(--w)/-2);will-change:transform}
-.tv .psu{height:72px;margin:0 calc(var(--w)/2 - 100vw);background:linear-gradient(#fbf9f3,#e4dfd3 78%,#bdb7a9);box-shadow:0 14px 34px -16px rgba(40,34,20,.45)}
-.tv .arm{height:calc(var(--w)*.03);display:flex;justify-content:space-between;padding:0 16%}
-.tv .arm b{width:2.6%;background:linear-gradient(90deg,#8d897e,#dedace,#8d897e)}
-.tv .case{background:linear-gradient(#35353a,#17171a);padding:calc(var(--w)*.026) calc(var(--w)*.026) calc(var(--w)*.05);border-radius:calc(var(--w)*.022);box-shadow:0 40px 70px -30px rgba(30,30,40,.5),inset 0 1px 0 #66666e;position:relative}
-.tv .case::after{content:"";position:absolute;right:4%;bottom:calc(var(--w)*.021);width:calc(var(--w)*.009);aspect-ratio:1;border-radius:50%;background:#58d68d}
-.scr{position:relative;display:block;width:100%;aspect-ratio:4/3;overflow:hidden;background:#05070d;container-type:inline-size}
+header.off{opacity:0;visibility:hidden}
+#flight{height:930vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.set{position:absolute;will-change:transform}
+.set>img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scr{position:absolute;overflow:hidden;background:#05070d;container-type:inline-size;border-radius:.4%}
 .scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-#tv1 .play{display:grid;place-items:end start;padding:4%;color:#fff;font:max(17px,4.4cqw)/1 VT323,monospace;text-align:left;transition:opacity .4s}
-#tv1 .play span{background:rgba(8,13,28,.78);padding:.35em .6em}
-#tv1 .play:hover span{background:var(--ink)}
-#tv1.on .play{opacity:0}
-video::cue{font-family:VT323,monospace;background:rgba(8,13,28,.78)}
-/* captions round the first screen */
-#hello{position:absolute;left:clamp(20px,3vw,44px);right:clamp(20px,3vw,44px);bottom:clamp(26px,5vh,54px);display:flex;justify-content:space-between;align-items:flex-end;gap:30px}
-h1{font-weight:400;font-size:var(--xl);line-height:1;letter-spacing:-.035em}
-#hello p{max-width:19em;color:var(--soft);font-size:var(--m)}
-/* words */
-#story{pointer-events:none;position:absolute;left:0;right:0;top:0;bottom:0;display:grid;place-items:center;padding:80px clamp(22px,8vw,120px);opacity:0}
-#story p{max-width:22em;font-size:var(--l);line-height:1.5;letter-spacing:-.02em;color:#0d1a36}
-#story .w{opacity:.13;transition:opacity .35s}
+#night{opacity:0}
+#world{pointer-events:none;position:absolute;object-fit:cover;opacity:0;max-width:none}
+.play{display:flex;align-items:flex-end;padding:4%;color:#fff;font-weight:500;font-size:16px;line-height:1}
+.play span{display:flex;align-items:center;gap:10px;background:rgba(6,14,32,.72);padding:11px 16px 11px 13px;border-radius:99px;transition:background .2s}
+.play svg{width:12px;height:12px;fill:currentColor}
+.play:hover span{background:#0b1c3a}
+.on .play{opacity:0}
+video::cue{font-family:Sans,Arial,sans-serif;background:rgba(6,14,32,.72)}
+#hello{position:absolute;left:var(--pad);top:max(96px,13vh);width:44vw}
+h1{font-weight:600;font-size:var(--xl);line-height:.98;letter-spacing:-.045em;margin-left:-.05em}
+#hello p{max-width:21em;margin-top:22px;font-size:clamp(17px,1.45vw,21px);line-height:1.45}
+#story{position:absolute;pointer-events:none;inset:0;display:grid;place-items:center;padding:80px var(--pad);opacity:0}
+#story p{max-width:21em;font-weight:500;font-size:var(--l);line-height:1.42;letter-spacing:-.025em}
+#story .w{opacity:.14;transition:opacity .35s}
 #story .w.y{opacity:1}
-.chip{display:inline-block;width:1.25em;height:1.25em;vertical-align:-.28em;border-radius:50%;object-fit:cover}
-.eyes{display:inline-flex;gap:.08em;vertical-align:-.16em}
-.eyes i{width:.62em;height:.86em;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .05em #0d1a36}
-.eyes i::after{content:"";position:absolute;width:52%;aspect-ratio:1;left:24%;top:30%;border-radius:50%;background:#0d1a36;transform:translate(calc(var(--ex,0)*38%),calc(var(--ey,0)*48%))}
-/* night channels */
-#tv2{visibility:hidden}
-#glow{opacity:0;position:absolute;left:0;top:0;width:100%;height:100%;background:radial-gradient(46vw 46vh at var(--gx,66%) 72%,var(--gc,#7fb4ff),transparent 70%);mix-blend-mode:screen}
-#notes{position:absolute;left:clamp(20px,6vw,96px);top:0;bottom:0;width:min(25em,29vw);color:#e8ebf5}
-#notes article{position:absolute;top:50%;left:0;right:0;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
+.eyes{display:inline-flex;gap:.08em;margin:0 .14em;vertical-align:-.16em}
+.eyes i{width:.62em;height:.86em;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .04em #0b1c3a}
+.eyes i::after{content:"";position:absolute;width:50%;aspect-ratio:1;left:25%;top:32%;border-radius:50%;background:#0b1c3a;transform:translate(calc(var(--ex,0)*34%),calc(var(--ey,0)*50%))}
+#notes{position:absolute;left:var(--pad);top:0;bottom:0;width:min(23em,34vw);color:#eef2fa}
+#notes article{position:absolute;top:47%;left:0;right:0;transform:translateY(-50%);opacity:0;visibility:hidden;transition:opacity .45s,visibility .45s}
 #notes article.y{opacity:1;visibility:visible}
-#notes .c{font-size:var(--s);color:var(--amber)}
-#notes h2{font-weight:400;font-size:clamp(28px,3vw,42px);line-height:1.15;letter-spacing:-.025em;margin:.3em 0 .5em}
-#notes p{color:#b9c0d6;margin-bottom:1em}
-.ch{opacity:0;transition:opacity .28s}.ch.y{opacity:1}
-.snow{background:repeating-radial-gradient(circle at 17% 32%,#777 0 .7px,#111 .9px 1.7px);opacity:0;pointer-events:none}
-.snow.y{opacity:.5}
-.ash{display:grid;place-items:center;background:#f1e6d8;color:#3a2b22;font-size:5.4cqw;text-align:center;letter-spacing:-.02em}
-.ash i{display:block;width:15cqw;aspect-ratio:1;border-radius:50%;margin:0 auto 6cqw;background:radial-gradient(circle at 40% 35%,#ffd9ae,#e5865a);animation:breathe 7s ease-in-out infinite}
-@keyframes breathe{50%{transform:scale(1.28)}}
-.gaze{display:grid;place-items:center;background:#7db6d9}
+#notes h2{font-weight:600;font-size:clamp(30px,3.6vw,54px);line-height:1.05;letter-spacing:-.04em;margin-bottom:.45em}
+#notes p{color:#c3cde2;margin-bottom:1.1em}
+.ch{opacity:0;transition:opacity .4s}.ch.y{opacity:1}
+.ash{display:grid;place-items:center;background:#efe3d3;color:#33251d;font-weight:500;font-size:17cqw;letter-spacing:-.05em}
+.gaze{display:grid;place-items:center;background:#86b9da}
 .gaze .eyes{font-size:39cqw;vertical-align:0}
-/* logbook */
-#log{position:relative;z-index:2;background:var(--cream);padding:clamp(90px,16vh,170px) clamp(20px,6vw,96px)}
-.win{max-width:920px;margin:auto;background:#eceae4;border:1px solid;border-color:#fff #55524a #55524a #fff;box-shadow:inset -1px -1px #a8a497,0 40px 80px -50px rgba(30,30,40,.6)}
-.tb{display:flex;justify-content:space-between;margin:3px;padding:6px 10px;background:var(--ink);color:#fff;font-size:var(--s)}
-.win .in{padding:clamp(22px,5vw,60px)}
-.win h2{font-weight:400;font-size:var(--l);line-height:1.2;letter-spacing:-.03em;margin-bottom:.7em}
-.win h2:not(:first-child){margin-top:1.7em}
-dl{display:grid;grid-template-columns:8em 1fr}
-dt,dd{padding:14px 0;margin:0;border-top:1px solid #cdc8bb}
+#log{position:relative;z-index:2;background:var(--paper);padding:clamp(100px,17vh,180px) var(--pad)}
+#log .in{max-width:900px;margin:auto}
+#log h2{font-weight:600;font-size:var(--l);line-height:1.15;letter-spacing:-.035em;margin-bottom:.7em}
+#log h2:not(:first-child){margin-top:2.2em}
+dl{display:grid;grid-template-columns:9em 1fr}
+dt,dd{padding:15px 0;margin:0;border-top:1px solid #cfd7df}
 dt{color:var(--soft);font-size:var(--s);line-height:28px}
-dd span{color:var(--soft);display:block;font-size:var(--s)}
-/* arrival */
-#end{position:relative;z-index:2;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:#4f8fdd;color:#fff}
-#end img{object-position:50% 60%}
-#end p{position:absolute;left:clamp(20px,6vw,96px);top:50%;transform:translateY(-60%);max-width:9.5em;font-size:var(--l);line-height:1.4;letter-spacing:-.02em;color:#0d1a36}
-#end small{position:absolute;left:clamp(20px,6vw,96px);bottom:26px;font-size:var(--s);color:#0d1a36}
-@media (max-width:820px){
+dd{font-weight:500}dd span{color:var(--soft);display:block;font-size:var(--s);font-weight:400}
+#end{z-index:2}
+#end p{position:absolute;left:var(--pad);top:max(96px,13vh);width:44vw;max-width:12em;font-weight:600;font-size:clamp(32px,4.2vw,62px);line-height:1.1;letter-spacing:-.04em}
+#end small{position:absolute;left:var(--pad);bottom:26px;font-size:var(--s)}
+@media (max-aspect-ratio:1/1){
   :root{--m:17px}
-  .tv .arm{height:9vh}#tv2 .arm{height:3vh}
-  #glow{background:radial-gradient(95vw 24vh at 50% 58%,var(--gc,#7fb4ff),transparent 72%)}
-  #hello{display:block}#hello p{margin-top:14px}
   header nav{gap:18px}
-  #notes{left:22px;right:22px;width:auto;top:auto;bottom:0;height:46%}
+  #hello,#end p{top:var(--under);width:auto;right:var(--pad)}
+  #hello p{margin-top:12px}
+  #end p{max-width:none;font-size:31px}
+  .haze{position:absolute;left:0;right:0;top:51.2%;bottom:0;background:linear-gradient(transparent,rgba(205,221,234,.8) 14%,rgba(205,221,234,.8) 34%,rgba(196,214,229,.35) 80%,transparent)}
+  .dusk{background:linear-gradient(transparent,rgba(5,12,32,.55) 16%,rgba(5,12,32,.2))}
+  #notes{right:var(--pad);width:auto;top:var(--under)}
   #notes article{top:0;transform:none}
   dl{grid-template-columns:1fr}dt{padding-bottom:0}dd{border:0;padding-top:0}
-  #end p{top:12%;transform:none;right:22px;max-width:none}
-  #end{background:#4a8fdc}#end img{top:20%;height:80%;object-position:50% 100%;-webkit-mask-image:linear-gradient(transparent,#000 22%);mask-image:linear-gradient(transparent,#000 22%)}
 }
-@media (prefers-reduced-motion:reduce){.ash i{animation:none}}
 </style>
 </head>
 <body>
 <header id="hd"><a href="#flight">Baicheng Yin</a><nav><a href="#log">Logbook</a><a href="/#terminal">Terminal</a><a href="/#mac">Mac</a></nav></header>
 <main>
 <section id="flight" aria-label="Introduction and work">
-  <div id="stage">
-    <img class="fill" id="world" src="/q/world.jpg" alt="">
-    <div class="fill" id="dark"></div><div class="fill" id="dark2"></div><div class="fill" id="glow"></div>
-    <div id="hello"><h1>Baicheng Yin</h1><p>Product engineer in London, building an AI made for therapy.</p></div>
-    <div class="tv" id="tv1">
-      <div class="psu"></div><div class="arm"><b></b><b></b></div>
-      <div class="case"><div class="scr" id="scr1">
-        <video id="loop" src="/q/loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
+  <div class="stage" id="stage">
+    <div class="set" id="set">
+      <img data-r="day" alt="A single screen hanging in an open sky above a tiled floor">
+      <div class="haze" id="haze"></div>
+      <img data-r="night" id="night" alt=""><div class="haze dusk" id="dusk" style="opacity:0"></div>
+      <div class="scr" id="scr">
+        <img src="/q/host.jpg" id="host" alt="Baicheng in cabin crew uniform">
         <video id="full" preload="none" playsinline hidden src="/assets/safety-video.mp4"><track kind="captions" src="/assets/captions.vtt" srclang="en" label="English" default></video>
         <img id="inner" src="/q/world.jpg" alt="" style="opacity:0">
-        <button class="play" id="play" aria-label="Play the safety video with sound, 39 seconds"><span>&#9654; Safety video, 0:39</span></button>
-      </div></div>
+        <div id="chs" style="visibility:hidden"><div class="fillc ch ash" style="position:absolute;inset:0">Ash</div><div class="ch gaze" style="position:absolute;inset:0"><span class="eyes"><i></i><i></i></span></div><img class="ch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="/q/linux.jpg" alt=""><img class="ch" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" src="/q/mac.jpg" alt=""></div>
+        <button class="play" id="play" aria-label="Play the safety video with sound, 39 seconds"><span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 0l10 6L2 12z"/></svg>Safety video</span></button>
+      </div>
     </div>
-    <div id="story"><p>I'm <img class="chip" src="/q/face.jpg" alt=""> Baicheng. I work on Ash, an AI made for therapy, at Slingshot AI. Before that I wrote software for truck fleets at Samsara, and studied computer science at UCL, where we taught a webcam to follow your eyes <span class="eyes" aria-hidden="true"><i></i><i></i></span> so that pupils could play Minecraft just by looking. I would like to help a billion people.</p></div>
+    <img id="world" src="/q/world.jpg" alt="">
+    <div id="hello"><h1>Baicheng<br>Yin</h1><p>Product engineer in London, working on Ash at Slingshot AI.</p></div>
+    <div id="story"><p>I build Ash, an AI designed for therapy, at Slingshot AI. Before that I wrote software for truck fleets at Samsara, and studied computer science at UCL, where we taught a webcam to follow your eyes <span class="eyes" aria-hidden="true"><i></i><i></i></span> so that pupils could play Minecraft just by looking. I would like to help a billion people.</p></div>
     <div id="notes">
-      <article><div class="c">1</div><h2>Ash</h2><p>An AI made for therapy. This is my day job, and the reason for everything else here.</p><a href="https://www.talktoash.com" target="_blank" rel="noopener">Visit Ash</a></article>
-      <article><div class="c">2</div><h2>MotionInput EyeGaze</h2><p>Control a computer by looking at it, with an ordinary webcam. Pupils at Richard Cloudesley School used it to play Minecraft.</p><a href="https://www.bbc.co.uk/news/articles/cyxen4v97dro" target="_blank" rel="noopener">See it on BBC News</a></article>
-      <article><div class="c">3</div><h2>Seatback Linux</h2><p>A real Linux kernel, compiled to WebAssembly, that boots in this tab in about a second. Python is on board.</p><a href="/#terminal">Open the terminal</a></article>
-      <article><div class="c">4</div><h2>Seat 12A</h2><p>Mac OS 8.1 with my own hard disk in it. There is a boarding pass on the desktop.</p><a href="/#mac">Start the Mac</a></article>
-    </div>
-    <div class="tv" id="tv2">
-      <div class="psu"></div><div class="arm"><b></b><b></b></div>
-      <div class="case"><div class="scr" aria-hidden="true">
-        <div class="ch ash"><div><i></i>What's on your mind?</div></div>
-        <div class="ch gaze"><span class="eyes"><i></i><i></i></span></div>
-        <img class="ch" src="/q/linux.jpg" alt=""><img class="ch" src="/q/mac.jpg" alt="">
-        <div class="snow" id="snow"></div>
-      </div></div>
+      <article><h2>Ash</h2><p>An AI designed for therapy, and my day job. I turn ideas from a chat into something real within days.</p><a href="https://www.talktoash.com" target="_blank" rel="noopener">talktoash.com</a></article>
+      <article><h2>EyeGaze</h2><p>Control a computer by looking at it, with an ordinary webcam. Part of UCL MotionInput, and used by pupils at Richard Cloudesley School to play Minecraft.</p><a href="https://www.bbc.co.uk/news/articles/cyxen4v97dro" target="_blank" rel="noopener">See it on BBC News</a></article>
+      <article><h2>Linux</h2><p>A real Linux kernel, compiled to WebAssembly, that boots in this tab in about a second. Python is on board.</p><a href="/#terminal">Open the terminal</a></article>
+      <article><h2>Mac OS 8</h2><p>A 1998 Mac, running in the browser with my own hard disk in it. There is a boarding pass on the desktop.</p><a href="/#mac">Start the Mac</a></article>
     </div>
   </div>
 </section>
-<section id="log"><div class="win"><div class="tb"><span>logbook.txt</span><span aria-hidden="true">&times;</span></div><div class="in">
+<section id="log"><div class="in">
   <h2>Logbook</h2>
   <dl>
     <dt>2026, now</dt><dd>Slingshot AI<span>Product engineer on Ash</span></dd>
@@ -166,53 +132,55 @@ dd span{color:var(--soft);display:block;font-size:var(--s)}
     <dt>Hackathon</dt><dd><a href="https://github.com/Baicheng-MiQ/jury-sim" target="_blank" rel="noopener">Jury Sim</a><span>Predicts how a jury will behave. Third of fifty</span></dd>
     <dt>Web</dt><dd><a href="https://taco.yinbaicheng.com" target="_blank" rel="noopener">The TACO Index</a><span>Serious data, unserious subject</span></dd>
   </dl>
-</div></div></section>
-<section id="end"><img class="fill" src="/q/waiting.jpg" alt="Baicheng in cabin crew uniform, standing alone on a tiled floor above the clouds" loading="lazy">
-  <p>I'll be here. Or find me on <a href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">GitHub</a>.</p><small>The sky is AI-generated. I am mostly real.</small></section>
+</div></section>
+<section id="end" class="stage" style="position:relative"><div class="set" id="set2"><img data-r="day" alt=""><div class="haze"></div><div class="scr" id="scr2"><img src="/q/bye.jpg" alt="Baicheng in cabin crew uniform, hands folded, waiting"></div></div>
+  <p>I'll be here. Or on <a href="https://www.linkedin.com/in/baicheng-yin/" target="_blank" rel="noopener">LinkedIn</a> and <a href="https://github.com/Baicheng-MiQ" target="_blank" rel="noopener">GitHub</a>.</p><small>The safety video was made with AI.</small></section>
 </main>
 <script>
-const $=i=>document.getElementById(i),stage=$('stage'),flight=$('flight'),tv1=$('tv1'),tv2=$('tv2'),hd=$('hd');
+const $=i=>document.getElementById(i),stage=$('stage'),flight=$('flight'),hd=$('hd'),set=$('set');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const c01=x=>Math.min(1,Math.max(0,x)),seg=(p,a,b)=>c01((p-a)/(b-a)),ease=t=>t*t*(3-2*t);
-// split the paragraph into words, keeping the small objects with their neighbours
 const para=document.querySelector('#story p'),words=[];
 [...para.childNodes].forEach(n=>{
   if(n.nodeType===3){const f=document.createDocumentFragment();n.textContent.split(/(\s+)/).forEach(t=>{if(/\S/.test(t)){const s=document.createElement('span');s.className='w';s.textContent=t;words.push(s);f.append(s)}else f.append(t)});n.replaceWith(f)}
   else{n.classList.add('w');words.push(n)}});
-const notes=[...document.querySelectorAll('#notes article')],chs=[...document.querySelectorAll('#tv2 .ch')],glows=['#e0a078','#7db6d9','#2b4a86','#8d8fd0'];
-let W,H,small,g={},cur=-1,snowT;
-function size(){W=stage.clientWidth;H=stage.clientHeight;small=W<=820;
-  const w1=small?Math.min(W*.84,H*.46*1.2):Math.min(W*.5,H*.58*1.22),w2=small?Math.min(W*.84,H*.42*1.2):Math.min(W*.5,H*.66*1.22);
-  tv1.style.setProperty('--w',w1+'px');tv2.style.setProperty('--w',w2+'px');
-  tv1.style.transform='none';const s=$('scr1').getBoundingClientRect(),t=stage.getBoundingClientRect();
-  g={x:s.left-t.left+s.width/2,y:s.top-t.top+s.height/2,w:s.width,h:s.height,ty:s.top-t.top+s.height/2-tv1.offsetTop,x2:small?0:W*.17,h2:tv2.offsetHeight,top2:small?H*.06:0};
-  tv1.style.transformOrigin='50% '+g.ty+'px';glow.style.setProperty('--gx',small?'50%':'67%');draw()}
-const glow=$('glow');
-function tune(i){if(i===cur)return;cur=i;notes.forEach((n,k)=>n.classList.toggle('y',k===i));chs.forEach((n,k)=>n.classList.toggle('y',k===i));
-  if(i<0)return;glow.style.setProperty('--gc',glows[i]);if(!calm){$('snow').classList.add('y');clearTimeout(snowT);snowT=setTimeout(()=>$('snow').classList.remove('y'),130)}}
-function draw(){const p=c01(-flight.getBoundingClientRect().top/(H*8.6))*8.6;
-  // into the screen: scale until its 4:3 picture covers the viewport, exactly as the world plate does
-  const z=ease(seg(p,.05,1.25)),k=Math.max(W/g.w,H/g.h),sc=calm?1:Math.exp(Math.log(k)*z);
-  tv1.style.transform=calm?'none':`translate(${(W/2-g.x)*z}px,${(H/2-g.y)*z}px) scale(${sc})`;
-  $('inner').style.opacity=ease(seg(p,.55,1.1));$('play').style.visibility=p>.12?'hidden':'visible';
-  const inW=seg(p,1.18,1.26);$('world').style.opacity=inW;tv1.style.visibility=inW===1?'hidden':'visible';
-  $('hello').style.opacity=1-seg(p,.05,.35);$('hello').style.visibility=p>.4?'hidden':'visible';
+const notes=[...document.querySelectorAll('#notes article')],chs=[...document.querySelectorAll('.ch')];
+// where the screen glass sits inside each render (left, top, right, bottom)
+const PIC={l:{a:1.6,r:[.48698,.24524,.86024,.69315]},p:{a:1200/2100,r:[.14869,.18573,.85131,.48685]}};
+let W,H,g,cur=-2,kind;
+function size(){W=stage.clientWidth;H=stage.clientHeight;const k=W<=H?'p':'l',P=PIC[k],[x0,y0,x1,y1]=P.r;
+  if(k!==kind){kind=k;document.querySelectorAll('[data-r]').forEach(i=>i.src='/q/'+(k==='p'?'p':'')+i.dataset.r+'.jpg')}
+  let w=Math.max(W,H*P.a),h=w/P.a;
+  // cover the window, but never let the crop cut into the screen
+  let x=k==='l'?Math.min(0,Math.max(W-w,W-w*x1-W*.035)):(W-w)/2,y=k==='l'?Math.min(0,Math.max(H-h,(H-h)*.35)):0;
+  for(const s of[set,$('set2')])Object.assign(s.style,{width:w+'px',height:h+'px',left:x+'px',top:y+'px'});
+  for(const s of[$('scr'),$('scr2')])Object.assign(s.style,{left:x0*100+'%',top:y0*100+'%',width:(x1-x0)*100+'%',height:(y1-y0)*100+'%'});
+  document.documentElement.style.setProperty('--under',Math.round(y+(y1+.052)*h)+'px');
+  const sw=(x1-x0)*w,sh=(y1-y0)*h,cx=x+x0*w+sw/2,cy=y+y0*h+sh/2,z=Math.max(W/sw,H/sh)*1.002;
+  g={cx,cy,z};set.style.transformOrigin=(cx-x)+'px '+(cy-y)+'px';
+  Object.assign($('world').style,{width:sw*z+'px',height:sh*z+'px',left:(W-sw*z)/2+'px',top:(H-sh*z)/2+'px'});draw()}
+function tune(i){if(i===cur)return;cur=i;notes.forEach((n,k)=>n.classList.toggle('y',k===i));chs.forEach((n,k)=>n.classList.toggle('y',k===Math.max(0,i)))}
+function draw(){const p=c01(-flight.getBoundingClientRect().top/(H*8.3))*8.3,after=p>2.5;
+  const z=after||calm?0:ease(seg(p,.05,1.25));
+  set.style.transform=z?`translate(${(W/2-g.cx)*z}px,${(H/2-g.cy)*z}px) scale(${Math.exp(Math.log(g.z)*z)})`:'none';
+  $('inner').style.opacity=after?0:ease(seg(p,.5,1.05));$('play').style.visibility=p>.12?'hidden':'visible';
+  $('chs').style.visibility=after?'visible':'hidden';$('night').style.opacity=$('dusk').style.opacity=after?1:0;
+  $('hello').style.opacity=1-seg(p,.04,.3);$('hello').style.visibility=p>.3?'hidden':'visible';
   if(p>.2)stopFull();
-  const out=seg(p,3.5,3.85);$('story').style.opacity=seg(p,1.2,1.4)*(1-out);
-  const n=Math.round(seg(p,1.4,3.05)*words.length);words.forEach((w,i)=>w.classList.toggle('y',i<n));
-  const nt=ease(seg(p,3.6,4.3));$('dark').style.opacity=nt;$('dark2').style.opacity=nt*.22;
-  const d=ease(seg(p,4,4.6));tv2.style.visibility=d>0?'visible':'hidden';tv2.style.transform=`translate(${g.x2}px,${(1-d)*-(g.h2+60)+0}px)`;
-  const i=p<4.6?-1:Math.min(3,Math.floor((p-4.6)/.95));tune(i);glow.style.opacity=i<0?0:.34;
-  const lt=$('log').getBoundingClientRect().top,et=$('end').getBoundingClientRect().top;hd.classList.toggle('lt',p>3.85&&d<.9&&lt>40);hd.classList.toggle('off',p>.2&&p<1.2||lt<20&&et>30)}
+  const dusk=ease(seg(p,3.55,4.25));$('world').style.opacity=seg(p,1.2,1.27)*(1-dusk);
+  $('story').style.opacity=seg(p,1.2,1.4)*(1-seg(p,3.4,3.75));
+  const n=Math.round(seg(p,1.4,3)*words.length);words.forEach((w,i)=>w.classList.toggle('y',i<n));
+  tune(p<4.2?-1:Math.min(3,Math.floor((p-4.2)/1.02)));
+  const lt=$('log').getBoundingClientRect().top,et=$('end').getBoundingClientRect().top;
+  hd.classList.toggle('lt',p>3.9&&lt>40);hd.classList.toggle('off',p>.2&&p<1.25||lt<20&&et>30)}
 let rq;addEventListener('scroll',()=>{rq||=requestAnimationFrame(()=>{rq=0;draw()})},{passive:true});
-addEventListener('resize',()=>{const w=W;if(stage.clientWidth!==w||Math.abs(stage.clientHeight-H)>120)size()});
+addEventListener('resize',()=>{if(stage.clientWidth!==W||Math.abs(stage.clientHeight-H)>120)size()});
 addEventListener('pointermove',e=>{for(const el of document.querySelectorAll('.eyes')){const r=el.getBoundingClientRect(),x=e.clientX-r.left-r.width/2,y=e.clientY-r.top-r.height/2,m=Math.max(1,Math.hypot(x,y)),f=Math.min(1,m/160);el.style.setProperty('--ex',(x/m*f).toFixed(2));el.style.setProperty('--ey',(y/m*f).toFixed(2))}},{passive:true});
-// the safety video, with sound, only when asked
-const full=$('full'),loop=$('loop');
-function stopFull(){if(full.hidden)return;full.pause();full.hidden=true;tv1.classList.remove('on');loop.play().catch(()=>{})}
-$('play').onclick=()=>{if(!full.hidden){stopFull();return}full.hidden=false;full.currentTime=0;tv1.classList.add('on');loop.pause();full.play().catch(stopFull)};
+const full=$('full');
+function stopFull(){if(full.hidden)return;full.pause();full.hidden=true;$('scr').classList.remove('on')}
+$('play').onclick=()=>{if(!full.hidden){stopFull();return}full.hidden=false;full.currentTime=0;$('scr').classList.add('on');full.play().catch(stopFull)};
 full.onended=stopFull;
-size();document.fonts.ready.then(size);
+size();
 </script>
 </body>
 </html>
