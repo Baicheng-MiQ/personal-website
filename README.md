@@ -12,7 +12,7 @@ Personal website of Baicheng Yin: an airline run from a Windows 98 style desktop
 ## Assets
 
 - `assets/scene/` (cached for 7 days, so raise the `?v=` number in the HTML when an image changes): renders from `tools/scene/scene.py` (Blender's `bpy`), day and night, wide and tall. If the camera or monitor moves, copy the printed `RECT` into `RENDER` in `js/home.js`.
-- `assets/press/`: screenshots of the BBC News and UCL pages, taken 26 December 2026. The pages, photos and logos belong to the BBC and UCL.
+- `assets/press/`: screenshots of the BBC News and UCL pages, taken 26 December 2026. The BBC photo is cropped to the UCL students, leaving the pupils out. The pages, photos and logos belong to the BBC and UCL.
 - `assets/safety-video.mp4`: the safety video, made with AI, with captions.
 - `mac/*.dsk`: the disk mounted on the Mac, from `tools/mac-disk/build_disk.py`. It is cached forever, so a new version needs a new file name.
 - `vm/`: third-party runtime for `/linux`.

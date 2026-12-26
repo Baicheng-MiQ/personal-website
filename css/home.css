@@ -42,10 +42,12 @@ h1{font-weight:700;font-size:calc(var(--u)*33);line-height:1;letter-spacing:-.01
 /* press: a browser window per story, and the magazine that lists them */
 #press{position:absolute;z-index:3;inset:0 0 var(--bar);display:flex;align-items:center;justify-content:center;gap:calc(var(--u)*16);padding:0 var(--pad);opacity:0;visibility:hidden;pointer-events:none}
 #press .win{pointer-events:auto}
-#press .shots{position:relative;flex:none;width:min(54vw,calc((100svh - var(--bar) - var(--u)*100)*1.262));z-index:4}
+#press .shots{position:relative;flex:none;width:min(54vw,calc((100svh - var(--bar) - var(--u)*100)*1.03));z-index:4}
 #press .shot{display:block;padding:calc(var(--u)*2);overflow:hidden}
 #press .shot img{display:block;width:100%;height:auto}
-#ucl{position:absolute;left:calc(var(--u)*22);top:calc(var(--u)*46);width:calc(100% - var(--u)*22);z-index:4}
+/* the BBC window is split like a 1998 document: the top of the page, and its photo further down */
+#press .shot .head{border-bottom:calc(var(--u)*3) solid var(--g);box-shadow:0 var(--u) 0 #808080}
+#ucl{position:absolute;left:calc(var(--u)*22);top:calc(var(--u)*46);width:calc(100% - var(--u)*8);z-index:4}
 .addr{display:flex;align-items:center;gap:calc(var(--u)*6);padding:calc(var(--u)*3) calc(var(--u)*4);white-space:nowrap}
 .addr .well{flex:1;min-width:0;overflow:hidden;padding:calc(var(--u)*3) calc(var(--u)*6)}
 #magazine{flex:0 1 calc(var(--u)*250);min-width:0;z-index:4}
@@ -112,11 +114,13 @@ h1{font-weight:700;font-size:calc(var(--u)*33);line-height:1;letter-spacing:-.01
   #pass .code{display:none}
   #pass dl{grid-template-columns:auto auto auto;justify-content:space-between}
   #press{flex-direction:column;gap:8px;padding:8px 12px}
-  #press .shots{width:100%}
-  #press .shot img{height:min(calc((100vw - 40px)/1.262),calc(100svh - var(--bar) - var(--u)*330));object-fit:cover;object-position:50% 0}
+  #press .shots{width:100%;flex:0 1 auto;min-height:0;display:flex}
+  #press .addr{display:none}
+  #bbc,#bbc .shot{display:flex;flex-direction:column;flex:0 1 auto;min-height:0;width:100%}
+  #bbc>:not(.shot),#bbc .head{flex:none}
+  #bbc .face{flex:0 1 auto;min-height:0;object-fit:cover;object-position:50% 45%}
   #bbc.back{visibility:hidden}
   #ucl{left:0;top:auto;bottom:0;width:100%}
-  #press #ucl img{height:auto}
   #magazine{flex:none;width:100%}
   #magazine .item{padding:calc(var(--u)*5) calc(var(--u)*7)}
   #magazine .item b{font-size:var(--f)}
@@ -129,6 +133,6 @@ h1{font-weight:700;font-size:calc(var(--u)*33);line-height:1;letter-spacing:-.01
 @media (max-width:385px){h1{font-size:calc(var(--u)*27.5)}}
 @media (max-aspect-ratio:1/1) and (max-height:740px){
   #magazine .item{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  #press .addr{display:none}
-  #press .shot img{height:min(calc((100vw - 40px)/1.262),calc(100svh - var(--bar) - var(--u)*282))}
+  #magazine .item b{display:inline;margin-right:calc(var(--u)*6)}
+  #press #bbc .head{height:auto;aspect-ratio:1568/216;object-fit:cover;object-position:0 0}
 }
