@@ -182,15 +182,15 @@ Baicheng HD is the cabin crew's hard disk. Double-click anything:
   In-flight Magazine press coverage
   Duty Free          things Baicheng has built
 
-The buttons under the monitor open these for you.
+The buttons above the screen open these for you.
 
 # Safety notes
 The documents are read-only, but the disk is yours to scribble on: new folders, new files, a tidy-up. Changes are lost when you land (close the tab).
 There is no Wi-Fi on this flight, and this Mac has no modem.
-To return to the website, press GUI in the menu bar at the top of the page.
+To return to the website, press Baicheng Yin in the bar at the bottom of the page.
 
 # Credits
-The Mac is Infinite Mac by Mihai Parparita (infinitemac.org), Apache-2.0. Mac OS 8.1 is Apple's.
+Baicheng did not build this Mac, only the files on this disk. The Mac is Infinite Mac by Mihai Parparita (infinitemac.org), Apache-2.0. Mac OS 8.1 is Apple's.
 """
 
 ABOUT = """
@@ -262,10 +262,10 @@ AI therapy at Slingshot AI. The flagship route. Not for sale.
 # MotionInput EyeGaze
 Control a computer by looking at the screen, using only a webcam. Built as part of UCL MotionInput and tested with pupils at Richard Cloudesley School.
 """,
-    "Seatback Linux": """
-# Seatback Linux
-A real Linux kernel compiled to WebAssembly, booting Alpine with Python 3.14. On the website, press >_ Terminal in the menu bar.
-Yes, there is a Linux in the same browser tab as this Mac.
+    "Swarmy": """
+# Swarmy
+Ask a swarm of AI agents the same question, then see whether they agree. An experiment in AI democracy.
+github.com/Baicheng-MiQ/swarmy
 """,
     "SeeMenu": """
 # SeeMenu

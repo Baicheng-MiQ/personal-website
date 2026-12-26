@@ -11,7 +11,7 @@
       ]
     },
     {
-      "source": "/",
+      "source": "/linux",
       "headers": [
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -24,7 +24,7 @@
       ]
     },
     {
-      "source": "/linux",
+      "source": "/macos",
       "headers": [
         {
           "key": "Cross-Origin-Opener-Policy",
@@ -90,6 +90,13 @@
           "value": "noindex"
         }
       ]
+    }
+  ],
+  "redirects": [
+    {
+      "source": "/v2",
+      "destination": "/",
+      "permanent": false
     }
   ]
 }

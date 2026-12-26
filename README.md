@@ -1,10 +1,25 @@
-# baicheng-miq.github.io
+# yinbaicheng.com
 
-Personal website of Baicheng Yin. Retro dreamcore in-flight safety theme: Windows 98 windows, VHS overlay, checkerboard sky.
+Personal website of Baicheng Yin: a Windows 98 style desktop around one beige PC, standing on a tiled floor above the clouds. Plain HTML, CSS and JavaScript. No build step, cookies or trackers. Vercel deploys `main` to https://www.yinbaicheng.com.
 
-- `index.html`: single self-contained page (no build step, no cookies, no trackers)
-- `assets/safety-video.mp4`: 39s safety video (two clips joined, duplicate EU line removed, 30fps web encode)
-- `assets/captions.vtt`: English captions
-- `assets/poster.jpg`: video poster / social preview
+| Page | Files |
+|---|---|
+| `/` | `index.html`, `css/home.css`, `js/home.js` |
+| `/linux` | `linux.html`, `css/program.css`, `js/linux.js`, `js/seatback.mjs` |
+| `/macos` | `macos.html`, `css/program.css`, `js/macos.js` |
+| all | `css/desktop.css` (windows, taskbar), `js/desktop.js` (Start menu, clock, dragging) |
 
-Deployed on Vercel at https://www.yinbaicheng.com (static, no build step).
+## Assets
+
+- `assets/scene/`: renders from `tools/scene/scene.py` (Blender's `bpy`), day and night, wide and tall. If the camera or monitor moves, copy the printed `RECT` into `RENDER` in `js/home.js`.
+- `assets/safety-video.mp4`: the safety video, made with AI, with captions.
+- `mac/*.dsk`: the disk mounted on the Mac, from `tools/mac-disk/build_disk.py`. It is cached forever, so a new version needs a new file name.
+- `vm/`: third-party runtime for `/linux`.
+
+## Not mine
+
+- Linux: [unkernel](https://github.com/pithings/unkernel) by pithings (kernel GPL-2.0, SDK MIT), Alpine Linux and Python. I host a copy and added Python and the `/cabin` files.
+- Mac OS 8: [Infinite Mac](https://infinitemac.org) by Mihai Parparita, embedded from its own site. Only the disk of documents is mine.
+- Window font: [98.css](https://github.com/jdan/98.css) (MIT).
+
+The previous design is kept at the tag `v1-dreamcore`.

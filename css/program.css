@@ -1,0 +1,30 @@
+/* Linux and Mac OS: one large window on the wallpaper. */
+/* VT323 has an "ff" ligature, which upsets xterm's letter widths */
+body.program{font-variant-ligatures:none;background:#6fa3c9 url(/assets/scene/world.jpg) 50% 50%/cover fixed}
+.program main{padding:calc(var(--u)*8) calc(var(--u)*8) calc(var(--bar) + var(--u)*8)}
+.app{display:flex;flex-direction:column;height:calc(100vh - var(--bar) - var(--u)*16);height:calc(100svh - var(--bar) - var(--u)*16);min-height:320px}
+.program .tb h1,.program .tb h2{flex:1;font:inherit;overflow:hidden;text-overflow:ellipsis}
+.close{width:calc(var(--u)*16);height:calc(var(--u)*14);background:var(--g);box-shadow:var(--btn);position:relative;flex:none}
+.close::before,.close::after{content:"";position:absolute;left:50%;top:50%;width:calc(var(--u)*9);height:calc(var(--u)*1.6);background:#000;transform:translate(-50%,-50%) rotate(45deg)}
+.close::after{transform:translate(-50%,-50%) rotate(-45deg)}
+.tools{display:flex;gap:calc(var(--u)*3);padding:calc(var(--u)*4) calc(var(--u)*1);overflow-x:auto;scrollbar-width:none}
+.tools::-webkit-scrollbar{display:none}
+.tools button{flex:none;padding:calc(var(--u)*4) calc(var(--u)*8)}
+.tools button:disabled{color:#808080;text-shadow:var(--u) var(--u) #fff;cursor:default}
+.tools i{flex:none;width:calc(var(--u)*2);margin:0 calc(var(--u)*2);box-shadow:inset var(--u) 0 #808080,inset calc(var(--u)*-1) 0 #fff}
+.screen{flex:1;min-height:0;position:relative;overflow:hidden;background:#000;padding:calc(var(--u)*4)}
+#term{width:100%;height:100%}
+#glass{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) scale(var(--k,1))}
+#glass iframe{display:block;border:0;background:#000}
+.bars{display:flex;gap:calc(var(--u)*2)}
+.bars .sb{flex:1;white-space:nowrap;overflow:hidden}
+.bars .sb:last-child{flex:none}
+.shake{animation:shake .5s linear 3}
+@keyframes shake{20%{translate:-4px 2px}40%{translate:5px -3px}60%{translate:-5px -2px}80%{translate:4px 3px}}
+.page{max-width:calc(var(--u)*490);margin:calc(var(--u)*24) auto 0}
+.text{padding:calc(var(--u)*14)}
+.text h3{font-size:calc(var(--u)*16.5);line-height:1.2;margin:calc(var(--u)*18) 0 calc(var(--u)*8)}
+.text h3:first-child{margin-top:0}
+.text p+p{margin-top:calc(var(--u)*9)}
+@media (max-width:820px){.bars .opt{display:none}}
+@media (prefers-reduced-motion:reduce){.shake{animation:none}}

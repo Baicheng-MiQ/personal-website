@@ -1,0 +1,62 @@
+/* Homepage: one pinned scene (scroll into the monitor, notepad, work at night), then the desktop, then shut down. */
+/* the pinned scene */
+#flight{height:930vh;position:relative}
+.stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.set{position:absolute;will-change:transform}
+.set>picture img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.scr{position:absolute;overflow:hidden;background:#05070d;container-type:inline-size;border-radius:1.6%/2.1%}
+.scr>*{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.scr .glass{pointer-events:none;box-shadow:inset 0 0 3cqw rgba(0,0,10,.55);background:linear-gradient(118deg,rgba(255,255,255,.13),transparent 32%)}
+#night{opacity:0}
+#world{position:absolute;pointer-events:none;object-fit:cover;opacity:0;max-width:none}
+
+#screens{visibility:hidden}
+.ch{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;visibility:hidden}.ch.y{opacity:1;visibility:visible}
+.desk{background:#008080;display:grid;place-items:center;--u:max(.36cqw,1px);font-size:calc(var(--u)*11);line-height:1.3}
+.desk .win{width:76%}
+.desk .well{display:grid;place-items:center;height:41cqw;padding:0}
+.ashw{font-size:calc(var(--u)*66);font-weight:700;line-height:1;letter-spacing:-.02em}
+.pop{position:absolute;z-index:3}
+#hello{left:var(--pad);top:13svh;width:min(38vw,calc(var(--u)*300))}
+#hello .well{padding:calc(var(--u)*14)}
+h1{font-weight:700;font-size:calc(var(--u)*44);line-height:1;letter-spacing:-.01em}
+#hello p{margin:calc(var(--u)*9) 0 calc(var(--u)*13)}
+.row{display:flex;flex-wrap:wrap;gap:calc(var(--u)*5)}
+#story{left:50%;top:calc(50% - var(--bar)/2);width:min(calc(100vw - 24px),calc(var(--u)*430));transform:translate(-50%,-50%);opacity:0;visibility:hidden}
+#story .well{font-size:calc(var(--u)*16.5);line-height:1.42;min-height:calc(var(--u)*200)}
+#story .w{visibility:hidden}#story .w.y{visibility:visible}
+#story .w.cur{box-shadow:calc(var(--u)*2) 0 #000}
+.eyes{display:inline-flex;gap:.08em;margin:0 .14em;vertical-align:-.16em}
+.eyes i{width:.62em;height:.86em;border-radius:50%;background:#fff;position:relative;overflow:hidden;box-shadow:inset 0 0 0 .06em #000}
+.eyes i::after{content:"";position:absolute;width:50%;aspect-ratio:1;left:25%;top:32%;border-radius:50%;background:#000;transform:translate(calc(var(--ex,0)*34%),calc(var(--ey,0)*50%))}
+.gaze{font-size:33cqw}
+#notes{left:var(--pad);top:20svh;width:min(41vw,calc(var(--u)*270))}
+#notes article{position:absolute;left:0;right:0;visibility:hidden}
+#notes article.y{visibility:visible}
+#notes .well{padding:calc(var(--u)*12)}
+#notes h2{font-size:calc(var(--u)*22);line-height:1.1;margin-bottom:calc(var(--u)*7)}
+#notes p{margin-bottom:calc(var(--u)*12)}
+/* the desktop with the logbook */
+#logbook{overflow:clip;position:relative;z-index:2;background:#008080;padding:calc(var(--u)*36) var(--pad) calc(var(--u)*70)}
+#logbook .in{max-width:calc(var(--u)*490);margin:auto;display:grid;gap:calc(var(--u)*20)}
+#logbook h2{font-size:inherit;font-weight:inherit;flex:1}
+#logbook .win:nth-child(2){margin-left:calc(var(--u)*34);margin-right:calc(var(--u)*-34)}
+#logbook .win:nth-child(3){margin-left:calc(var(--u)*-20);margin-right:calc(var(--u)*20)}
+#logbook .well{padding:calc(var(--u)*2)}
+#shutdown{z-index:2}
+#bye{left:var(--pad);top:15svh;width:min(43vw,calc(var(--u)*300))}
+#bye .b{padding:calc(var(--u)*14) calc(var(--u)*12) calc(var(--u)*12)}
+#bye .row{margin:calc(var(--u)*13) 0 0}
+#bye small{display:block;font-size:inherit;color:#555;margin-top:calc(var(--u)*13)}
+@media (max-width:1280px){h1{font-size:calc(var(--u)*33)}}
+@media (max-aspect-ratio:1/1){
+  #hello,#bye{top:auto;bottom:calc(var(--bar) + 12px);left:12px;right:12px;width:auto}
+  #hello .menu,#hello .opt{display:none}
+  h1{font-size:calc(var(--u)*33)}
+  #hello .well{padding:calc(var(--u)*10)}
+  #notes{left:12px;right:12px;width:auto;top:auto;bottom:calc(var(--bar) + 12px)}
+  #notes article{bottom:0}
+  #notes .well{padding:calc(var(--u)*9)}
+  #story .well{font-size:calc(var(--u)*13.75)}
+  #logbook .in>.win{margin-left:0!important;margin-right:0!important}
+}

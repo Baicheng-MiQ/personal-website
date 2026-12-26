@@ -1,7 +1,6 @@
-// Seatback Linux: one xterm.js terminal and one unkernel VM (Linux 7.3.8 in
-// WebAssembly, Alpine 3.24 with Python 3.14), shared by the homepage's
-// terminal mode and /linux. The page passes hooks for its own cabin (chime,
-// seatbelt sign, attendant light, turbulence, back to the GUI).
+// One xterm.js terminal and one unkernel VM (Linux 7.3.8 in WebAssembly,
+// Alpine 3.24 with Python 3.14), used by /linux. The page passes hooks for the
+// commands that reach outside the shell: chime, seatbelt, turbulence, startx, mac.
 import { Terminal } from "/vm/xterm-6.0.0/xterm.mjs";
 import { FitAddon } from "/vm/xterm-6.0.0/addon-fit.mjs";
 
@@ -60,10 +59,10 @@ SeeMenu              Reads a menu and explains it with AI.
                      https://github.com/Baicheng-MiQ/SeeMenu
 Jury Sim             Predicts jury behaviour. 3rd of 50 at
                      Entrepreneur First. github.com/Baicheng-MiQ/jury-sim
-Swarmy               Several agents, one shared problem.
+Swarmy               Do AI agents agree with each other?
+                     https://github.com/Baicheng-MiQ/swarmy
 TACO Pressure Index  https://taco.yinbaicheng.com
 MemoryHub            Two wins at Hacksara, Samsara's hackathon.
-In-flight Linux      You are using it.
 `,
   "press.txt": `IN-FLIGHT MAGAZINE
 
@@ -73,6 +72,9 @@ UCL News      https://www.ucl.ac.uk/news/2024/apr/ai-enhanced-touchless-computin
 UCL Careers   https://www.ucl.ac.uk/study/case-studies/2026/dec/tech-good-how-ucl-careers-helped-computer-science-alum-launch-his-ai-career
 `,
   "about-this-aircraft.txt": `ABOUT THIS AIRCRAFT
+
+Not built by Baicheng. This is unkernel, by pithings, hosted here
+with Python and these files added.
 
 Kernel    Linux 7.3.8 compiled to WebAssembly by unkernel (pithings).
           Syscalls, scheduler, memory management and file systems
@@ -173,7 +175,7 @@ const CMDS = {
     `  ${C("36", "takeoff")}    please remain seated`,
     `  ${C("36", "ls /cabin")}  onboard documents`,
     `  ${C("36", "python3")}    Python 3.14, already on board`,
-    ...(H.gui ? [`  ${C("36", "startx")}     back to the GUI`] : []),
+    ...(H.gui ? [`  ${C("36", "startx")}     back to the homepage`] : []),
     ...(H.mac ? [`  ${C("36", "mac")}        Mac OS 8.1, one seat over`] : []),
     ...wrap(`${C("36", "chime")}  ${C("36", "seatbelt")}  ${C("36", "turbulence")}  ${C("36", "wifi")}`, width(ctx)),
     "",
@@ -226,7 +228,7 @@ const CMDS = {
     setTimeout(() => H.mac(), 700);
     return [
       `${C("90", "mac: Quadra 650, Mac OS 8.1, emulated by Infinite Mac (infinitemac.org)")}`,
-      `${C("1;36", "Changing seats.")} This shell keeps running; ${C("36", ">_ Terminal")} brings you back.`,
+      `${C("1;36", "Changing seats.")} This shell ends here.`,
       "",
     ].join("\n");
   },
@@ -235,9 +237,9 @@ const CMDS = {
     if (!H.gui) return "startx: no display. You are already looking at one.\n";
     setTimeout(() => H.gui(), 700);
     return [
-      `${C("90", "xinit: starting the cabin GUI")}`,
+      `${C("90", "xinit: starting Baicheng 98")}`,
       `${C("90", "xinit: theme Windows 98, dreamcore edition")}`,
-      `${C("1;36", "Switching to GUI.")} This shell keeps running; ${C("36", ">_ Terminal")} brings you back.`,
+      `${C("1;36", "Switching to GUI.")} This shell ends here.`,
       "",
     ].join("\n");
   },
@@ -331,7 +333,7 @@ export async function createSeatback(opts) {
     fontFamily: '"VT323", ui-monospace, Menlo, Consolas, monospace',
     fontSize, lineHeight: 1.05, cursorBlink: true, scrollback: 5000,
     theme: {
-      background: "#0b1030", foreground: "#dfe7ff", cursor: "#ffe27a", cursorAccent: "#0b1030",
+      background: "#000000", foreground: "#dfe7ff", cursor: "#ffe27a", cursorAccent: "#000000",
       selectionBackground: "#3a4a9a",
       black: "#1b1d33", red: "#ff6b8b", green: "#7ee0a1", yellow: "#ffe27a", blue: "#8fb4ff", magenta: "#d7a8ff", cyan: "#8de6ff", white: "#dfe7ff",
       brightBlack: "#7078a0", brightRed: "#ff9ab0", brightGreen: "#a8f0c0", brightYellow: "#fff0a8", brightBlue: "#b8d0ff", brightMagenta: "#e8c8ff", brightCyan: "#b8f2ff", brightWhite: "#ffffff",
@@ -366,7 +368,7 @@ export async function createSeatback(opts) {
   function bios() {
     term.reset();
     term.write([
-      C("90", "BAICHENG AIR SEATBACK BIOS v2.0  (C) 2026"),
+      C("90", "BAICHENG 98 BIOS"),
       C("90", "Seat ............ 12A"),
       C("90", "CPU ............. your browser"),
       C("90", "Network ......... none (airplane mode)"),

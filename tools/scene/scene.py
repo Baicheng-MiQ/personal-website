@@ -1,4 +1,7 @@
-import bpy,sys,math,time
+# Renders the homepage scene with Blender as a module (pip install bpy):
+#   python scene.py t=day|night p=0|1 tv=0|1 pct=80 spp=28 ev=.55 out=/abs/day.png
+# p=1 is the tall version for phones, tv=0 leaves out the computer. Prints RECT, the glass position.
+import bpy,os,sys,math,time
 from mathutils import Vector
 a=dict(x.split('=') for x in sys.argv[1:])
 night=a.get('t')=='night'; tv=a.get('tv','1')=='1'; port=a.get('p','0')=='1'; pct=int(a.get('pct','30')); spp=int(a.get('spp','32')); out=a['out']
@@ -134,7 +137,7 @@ if tv:
     for q in ms.data.polygons:q.use_smooth=True
     box('mb',(cx+.98,ky-.115,.086),(.004,.10,.05),dk,0)
     def sc(t,o):
-        im=N(t,'ShaderNodeTexImage'); im.image=D.images.load('/home/claude/render/host.png') if not night else None
+        im=N(t,'ShaderNodeTexImage'); im.image=D.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../assets/scene/host.jpg')) if not night else None
         col=im.outputs[0] if not night else N(t,'ShaderNodeRGB').outputs[0]
         if night: col.node.outputs[0].default_value=(.62,.70,.9,1)
         t.links.new(N(t,'ShaderNodeEmission',{0:col,1:3.0 if night else 1.0}).outputs[0],o.inputs[0])
