@@ -22,4 +22,4 @@ Personal website of Baicheng Yin: a Windows 98 style desktop around one beige PC
 - Mac OS 8: [Infinite Mac](https://infinitemac.org) by Mihai Parparita, embedded from its own site. Only the disk of documents is mine.
 - Window font: [98.css](https://github.com/jdan/98.css) (MIT).
 
-The previous design is kept at the tag `v1-dreamcore`.
+The previous design is at commit [`823a04e`](https://github.com/Baicheng-MiQ/personal-website/tree/823a04e).
