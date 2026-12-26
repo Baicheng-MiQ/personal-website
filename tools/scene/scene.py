@@ -37,11 +37,11 @@ def box(n,c,s,m,bev=.02,seg=6):
 # camera: dead level and square-on, so the screen stays a true rectangle
 cam=D.cameras.new('c'); co=D.objects.new('c',cam); S.collection.objects.link(co); S.camera=co
 cam.sensor_fit='VERTICAL' if port else 'HORIZONTAL'; cam.lens=34 if port else 32; cam.sensor_width=36; cam.sensor_height=36; cam.clip_end=5000
-co.location=(0,0,1.75); co.rotation_euler=(math.pi/2,0,0); cam.shift_y=.02 if port else .035
+co.location=(0,0,.95); co.rotation_euler=(math.pi/2,0,0); cam.shift_y=-.06 if port else .035
 # floor
 def fl(t,o):
-    g=N(t,'ShaderNodeNewGeometry'); sep=N(t,'ShaderNodeSeparateXYZ',{0:g.outputs['Position']}); T=1.5
-    x=M(t,'DIVIDE',M(t,'ADD',sep.outputs[0],.75),T); y=M(t,'DIVIDE',sep.outputs[1],T)
+    g=N(t,'ShaderNodeNewGeometry'); sep=N(t,'ShaderNodeSeparateXYZ',{0:g.outputs['Position']}); T=.9
+    x=M(t,'DIVIDE',M(t,'ADD',sep.outputs[0],.45),T); y=M(t,'DIVIDE',sep.outputs[1],T)
     ch=M(t,'MODULO',M(t,'ADD',M(t,'FLOOR',x),M(t,'FLOOR',y)),2.0); ch=M(t,'ABSOLUTE',ch)
     e=lambda v:M(t,'ABSOLUTE',M(t,'SUBTRACT',M(t,'FRACT',v),.5))
     gr=M(t,'GREATER_THAN',M(t,'MAXIMUM',e(x),e(y)),.4955)
@@ -75,15 +75,64 @@ for q,k in stops[1:-1]:
 bg=N(t,'ShaderNodeBackground',{0:r.outputs[0],1:.5 if night else 1.0}); wo=t.nodes.new('ShaderNodeOutputWorld'); t.links.new(bg.outputs[0],wo.inputs[0])
 sun=D.lights.new('s','SUN'); so=D.objects.new('s',sun); S.collection.objects.link(so); sun.angle=.02
 sun.energy=.55 if night else 6.0; sun.color=(.6,.7,1) if night else (1,.93,.82); so.rotation_euler=(math.radians(58),0,math.radians(-52))
-# the screen
+# the computer: a beige 1998 desktop PC, square on to the camera
 if tv:
-    w=1.72; h=w*.75; cx=0 if port else .80; cz=2.537 if port else 2.0; y=4.05 if port else 4.1
-    cream=plastic((.82,.78,.70),.42); dark=plastic((.018,.019,.022),.38); metal=mat('m',lambda t,o:t.links.new(N(t,'ShaderNodeBsdfPrincipled',{'Base Color':(.62,.61,.58,1),'Metallic':1,'Roughness':.28}).outputs[0],o.inputs[0]))
-    bz=.045; ch=.10; box('case',(cx,y+.05,cz-(ch-bz)/2),(w+2*bz,.1,h+bz+ch),dark,.022,8)
-    top=cz+h/2+bz; ceil=top+.13
-    for s in(-1,1): 
-        bpy.ops.mesh.primitive_cylinder_add(radius=.011,depth=6,location=(cx+s*w*.32,y+.05,top+2.99),vertices=48); o=bpy.context.object; o.data.materials.append(metal); [setattr(p,'use_smooth',True) for p in o.data.polygons if len(p.vertices)==4]
-    led=mat('led',lambda t,o:t.links.new(N(t,'ShaderNodeEmission',{0:(.1,1,.35,1),1:3}).outputs[0],o.inputs[0])); box('led',(cx+w*.47,y-.002,cz-h/2-ch*.55),(.011,.006,.011),led,0)
+    w=1.72; h=w*.75; cx=0 if port else .86; y=4.75 if port else 4.6; cz=1.56
+    beige=plastic((.71,.60,.41),.46); beige2=plastic((.60,.50,.335),.5); dk=plastic((.03,.03,.028),.5); keyc=plastic((.78,.70,.53),.5)
+    def cut(o,c):
+        m=o.modifiers.new('x','BOOLEAN'); m.object=c; m.operation='DIFFERENCE'; m.solver='EXACT'; c.hide_render=True
+    def frus(c,front,back,d,m,r=.03,seg=6):
+        import bmesh
+        x0,z0=front; x1,z1=back; me=D.meshes.new('f'); 
+        me.from_pydata([(-x0,-d/2,-z0),(x0,-d/2,-z0),(x0,-d/2,z0),(-x0,-d/2,z0),(-x1,d/2,-z1),(x1,d/2,-z1),(x1,d/2,z1),(-x1,d/2,z1)],[],[(0,1,2,3),(5,4,7,6),(4,0,3,7),(1,5,6,2),(3,2,6,7),(4,5,1,0)])
+        o=D.objects.new('f',me); S.collection.objects.link(o); o.location=c
+        if r:
+            b=o.modifiers.new('b','BEVEL'); b.width=r; b.segments=seg
+            for p in me.polygons:p.use_smooth=True
+            o.modifiers.new('w','WEIGHTED_NORMAL')
+        me.materials.append(m); return o
+    fy=y-.07                                            # front of the bezel; the glass sits at y
+    bw,bt,bb=.17,.16,.25; oz=cz+(bt-bb)/2; OW=w+2*bw; OH=h+bt+bb
+    head=box('head',(cx,fy+.15,oz),(OW,.3,OH),beige,.045,10)
+    head.modifiers.remove(head.modifiers['w']); cut(head,frus((cx,fy+.034,cz),(w/2+.045,h/2+.045),(w/2-.004,h/2-.004),.08,dk,0))
+    frus((cx,fy+.3+.45,oz+.02),(OW/2-.05,OH/2-.05),(OW/2-.38,OH/2-.30),.95,beige2,.06)
+    bz=oz-OH/2
+    box('groove',(cx,fy-.001,bz+.155),(OW-.09,.006,.007),dk,0)
+    for k in range(4): box('btn',(cx+w*.5-.62+k*.085,fy-.006,bz+.08),(.055,.03,.03),beige2,.006,3)
+    box('pwr',(cx+w*.5-.10,fy-.008,bz+.08),(.105,.035,.075),beige2,.012,4)
+    led=mat('led',lambda t,o:t.links.new(N(t,'ShaderNodeEmission',{0:(.15,1,.3,1),1:3}).outputs[0],o.inputs[0])); box('led',(cx+w*.5-.225,fy-.004,bz+.08),(.032,.012,.014),led,0)
+    def text(tx,x,z,sz,yy,m):
+        c=D.curves.new('t','FONT'); c.body=tx; c.size=sz; c.extrude=.002; o=D.objects.new('t',c); S.collection.objects.link(o); o.location=(x,yy,z); o.rotation_euler=(math.pi/2,0,0); c.materials.append(m)
+    text('BAICHENG 98',cx-w/2,bz+.062,.062,fy-.003,plastic((.16,.14,.11),.5))
+    # foot and case
+    CH=.50; case_top=CH
+    box('neck',(cx,fy+.55,(bz+case_top)/2),(.9,.6,bz-case_top+.04),beige2,.02,4)
+    box('foot',(cx,fy+.52,case_top+.02),(1.25,.95,.04),beige,.015,4)
+    CW=2.16; cy=fy-.02; pc=box('pc',(cx,cy+.75,CH/2+.012),(CW,1.5,CH-.024),beige,.028,8)
+    f=cy-.001; L=cx-CW/2; R=cx+CW/2
+    box('g1',(cx+.02,f,CH*.5),(.006,.006,CH-.09),dk,0)
+    for k,zz in((0,.355),(1,.165)):
+        box('bay',(cx+.55,f,zz),(.90,.012,.145),beige2,.006,3)
+    box('tray',(cx+.55,f-.008,.372),(.84,.014,.055),keyc,.008,3); box('ej',(cx+.90,f-.008,.313),(.07,.02,.022),keyc,.005,2); box('l1',(cx+.20,f-.007,.313),(.022,.01,.01),led,0)
+    box('slot',(cx+.55,f-.006,.185),(.62,.01,.013),dk,0); box('dip',(cx+.55,f-.006,.185),(.20,.012,.05),dk,.004,2); box('ej2',(cx+.86,f-.009,.135),(.075,.022,.026),keyc,.005,2)
+    bpy.ops.mesh.primitive_cylinder_add(radius=.058,depth=.05,location=(L+.20,f-.012,.30),rotation=(math.pi/2,0,0),vertices=64); o=bpy.context.object; o.data.materials.append(keyc); bb_=o.modifiers.new('b','BEVEL'); bb_.width=.008; bb_.segments=3
+    for q in o.data.polygons:q.use_smooth=len(q.vertices)==4
+    box('l2',(L+.345,f-.004,.315),(.035,.01,.012),led,0); box('l3',(L+.345,f-.004,.28),(.035,.01,.012),plastic((.5,.25,.05),.4),0)
+    for k in range(9): box('vent',(L+.68,f-.002,.13+k*.034),(.46,.008,.011),dk,0)
+    # keyboard and mouse on the floor in front
+    ky=cy-.72; kb=box('kb',(cx-.12,ky,.042),(1.62,.58,.07),beige,.022,5)
+    kr=D.objects.new('e',None)
+    for row in range(6):
+        ry=ky+.215-row*.083-(.02 if row else 0); rz=.090
+        if row==5: ks=[(.0,.10),(.11,.10),(.22,.10),(.33,.44),(.78,.10),(.89,.10),(1.0,.10)]
+        else: ks=[(k*.0747,.066) for k in range(15)]
+        ks=[(a_,b_) for a_,b_ in ks]+[(1.17+k*.0747,.066) for k in range(4)]
+        for a_,b_ in ks:
+            if row==0 and a_>1.15: continue
+            box('k',(cx-.12-.755+a_+b_/2,ry,rz),(b_,.066 if row else .05,.045),keyc if 1<=row<=4 and .07<a_<1.0 or row==5 and b_>.4 else beige2,.01,2)
+    bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(cx+(9 if port else .98),ky-.02,.02),segments=48,ring_count=24); ms=bpy.context.object; ms.scale=(.098,.17,.085); ms.data.materials.append(beige)
+    for q in ms.data.polygons:q.use_smooth=True
+    box('mb',(cx+.98,ky-.115,.086),(.004,.10,.05),dk,0)
     def sc(t,o):
         im=N(t,'ShaderNodeTexImage'); im.image=D.images.load('/home/claude/render/host.png') if not night else None
         col=im.outputs[0] if not night else N(t,'ShaderNodeRGB').outputs[0]
@@ -94,9 +143,6 @@ if tv:
     from bpy_extras.object_utils import world_to_camera_view as wc
     p=[wc(S,co,Vector((cx+i*w/2,y-.004,cz+j*h/2))) for i,j in((-1,1),(1,-1))]; print('RECT',[round(v,5) for v in(p[0].x,1-p[0].y,p[1].x,1-p[1].y)])
 
-if tv:
-    for o in D.objects:
-        if o.type=='MESH' and (o.name.startswith(('case','Cylinder','Plane.'))): o.visible_shadow=False
 if 'bx' in a:
     S.render.use_border=True; S.render.use_crop_to_border=False; S.render.film_transparent=False
     S.render.border_min_x=.72; S.render.border_max_x=1; S.render.border_min_y=0; S.render.border_max_y=.16
