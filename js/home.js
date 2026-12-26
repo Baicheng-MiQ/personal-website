@@ -1,13 +1,14 @@
 // Homepage: turns scrolling into the camera. p is how far the pinned scene has
 // been scrolled, in screen heights:
-//   0      Welcome           0.05 to 1.25  camera moves into the monitor
-//   1.3    Notepad opens     1.4 to 3      the story types itself
-//   3.55   night falls       4.15 to 8.3   one project at a time
+//   0      Welcome             0.05 to 1.25  camera moves into the monitor
+//   1.3    BBC News            2.45          UCL opens on top
+//   3.7    Notepad opens       3.8 to 5.4    the story types itself, then the boarding pass
+//   6.05   night falls         6.65 to 10.8  one project at a time
 const $ = (id) => document.getElementById(id), all = (s) => [...document.querySelectorAll(s)];
 const stage = $("stage"), flight = $("flight"), set = $("set");
 const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const clamp = (x) => Math.min(1, Math.max(0, x)), seg = (p, a, b) => clamp((p - a) / (b - a)), ease = (t) => t * t * (3 - 2 * t);
-const LENGTH = 8.3, TYPED = 3.1, FIRST = 4.15, EACH = 1.03;
+const LENGTH = 10.8, PRESS = 1.3, UCL = 2.45, ABOUT = 3.7, TYPED = 5.55, DUSK = 6.05, FIRST = 6.65, EACH = 1.03;
 
 // addresses the previous version of this site used
 const MOVED = { "#terminal": "/linux", "#mac": "/macos" };
@@ -26,7 +27,7 @@ for (const n of [...document.querySelector("#story p").childNodes]) {
   n.replaceWith(f);
 }
 
-const notes = all("#notes article"), screens = all(".ch"), tasks = all(".tasks .btn");
+const items = all("#magazine .item"), notes = all("#notes article"), screens = all(".ch"), tasks = all(".tasks .btn");
 // where the monitor's glass sits inside each render: left, top, right, bottom
 const RENDER = {
   wide: { ratio: 1.6, glass: [.5, .16764, .83266, .56683] },
@@ -57,22 +58,30 @@ const show = (el, on) => { el.style.visibility = on ? "visible" : "hidden"; el.s
 const where = () => clamp(-flight.getBoundingClientRect().top / (H * LENGTH)) * LENGTH;
 
 function draw() {
-  const p = where(), night = p > 2.5;
+  const p = where(), night = p > ABOUT;
   const z = night || calm ? 0 : ease(seg(p, .05, 1.25));
   set.style.transform = z ? `translate(${(W / 2 - cam.cx) * z}px,${(H / 2 - cam.cy) * z}px) scale(${cam.zoom ** z})` : "none";
   $("inner").style.opacity = night ? 0 : ease(seg(p, .5, 1.05));
   $("screens").style.visibility = night ? "visible" : "hidden";
   $("night").style.opacity = night ? 1 : 0;
-  $("world").style.opacity = seg(p, 1.2, 1.27) * (1 - ease(seg(p, 3.55, 4.1)));
+  $("world").style.opacity = seg(p, 1.2, 1.27) * (1 - ease(seg(p, DUSK, DUSK + .55)));
   show($("hello"), p < .12 && !minimised);
-  show($("story"), p > 1.3 && p < 3.6);
+  show($("prompt"), p < .12 && video.hidden);
+  if ($("belt").getAttribute("aria-pressed") !== "true") $("belt").classList.toggle("lit", p > .05 && p < 1.25);
+  const second = p >= UCL;
+  show($("press"), p > PRESS && p < ABOUT - .05);
+  $("ucl").hidden = !second; $("bbc").classList.toggle("back", second);
+  items.forEach((e, i) => e.classList.toggle("on", i === +second));
+  $("pressnext").hash = second ? "about" : "press2";
+  show($("me"), p > ABOUT && p < DUSK + .05);
+  $("pass").classList.toggle("y", p > TYPED - .1 && p < DUSK + .05);
   if (p > .2) stopVideo();
-  const n = Math.round(seg(p, 1.4, 3) * words.length);
+  const n = Math.round(seg(p, ABOUT + .1, TYPED - .15) * words.length);
   words.forEach((w, i) => { w.classList.toggle("y", i < n); w.classList.toggle("cur", i === n - 1 && n < words.length); });
   work = p < FIRST ? -1 : Math.min(notes.length - 1, Math.floor((p - FIRST) / EACH));
   notes.forEach((e, i) => e.classList.toggle("y", i === work));
   screens.forEach((e, i) => e.classList.toggle("y", night && i === Math.max(0, work)));
-  const at = $("shutdown").getBoundingClientRect().top < H / 2 ? -1 : $("logbook").getBoundingClientRect().top < H / 2 ? 3 : p > 3.6 ? 2 : p > .6 ? 1 : 0;
+  const at = $("shutdown").getBoundingClientRect().top < H / 2 ? -1 : $("logbook").getBoundingClientRect().top < H / 2 ? 4 : p > DUSK ? 3 : p > ABOUT ? 2 : p > .6 ? 1 : 0;
   tasks.forEach((t, i) => t.classList.toggle("dn", i === at));
 }
 
@@ -95,13 +104,15 @@ async function go(name) {
   if (name === "welcome") { minimised = false; jump(0); }
   else if (name === "about") {
     if (calm) return jump(TYPED);
-    if (where() < 1.2) await glide(1.35, 1700); else jump(1.35);
-    glide(TYPED, 2600, (t) => t);
-  } else if (/^work/.test(name)) jump(FIRST + EACH * ((+name.slice(4) || 1) - .72));
+    jump(ABOUT + .05); glide(TYPED, 2800, (t) => t);
+  } else if (name === "press") {
+    if (where() < 1.2 && !calm) glide(PRESS + .15, 1900); else jump(PRESS + .15);
+  } else if (name === "press2") jump(UCL + .1);
+  else if (/^work/.test(name)) jump(FIRST + EACH * ((+name.slice(4) || 1) - .72));
   else $(name)?.scrollIntoView({ behavior: "instant" });
 }
-// #dutyfree, #press, #log and #passenger are names from the previous version
-const ALIAS = { log: "logbook", press: "logbook", dutyfree: "logbook", passenger: "about", flight: "welcome" };
+// #dutyfree, #log and #passenger are names from the previous version
+const ALIAS = { log: "logbook", dutyfree: "logbook", passenger: "about", flight: "welcome" };
 const fromHash = () => { const h = location.hash.slice(1); return ALIAS[h] || h; };
 addEventListener("click", (e) => {
   const a = e.target.closest('a[href^="#"],a[href^="/#"]');
@@ -125,13 +136,17 @@ addEventListener("pointermove", (e) => {
 }, { passive: true });
 
 // ---------- the safety video: inside the monitor, with sound, only when asked ----------
-const video = $("video"), play = $("play");
-function stopVideo() { if (video.hidden) return; video.pause(); video.hidden = true; play.textContent = "Safety video"; }
-play.addEventListener("click", () => {
+const video = $("video"), play = $("play"), label = play.lastChild;
+function stopVideo() {
+  if (video.hidden) return;
+  video.pause(); video.hidden = true; label.data = "Safety video"; play.classList.remove("on"); draw();
+}
+function toggleVideo() {
   if (!video.hidden) return stopVideo();
-  video.hidden = false; video.currentTime = 0; play.textContent = "Stop video";
+  video.hidden = false; video.currentTime = 0; label.data = "Stop video"; play.classList.add("on"); draw();
   video.play().catch(stopVideo);
-});
+}
+for (const el of [play, $("prompt"), video]) el.addEventListener("click", toggleVideo);
 video.addEventListener("ended", stopVideo);
 
 let frame = 0;

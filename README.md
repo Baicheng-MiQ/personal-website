@@ -1,17 +1,18 @@
 # yinbaicheng.com
 
-Personal website of Baicheng Yin: a Windows 98 style desktop around one beige PC, standing on a tiled floor above the clouds. Plain HTML, CSS and JavaScript. No build step, cookies or trackers. Vercel deploys `main` to https://www.yinbaicheng.com.
+Personal website of Baicheng Yin: an airline run from a Windows 98 style desktop, around one beige PC and two cabin seats on a tiled floor above the clouds. Plain HTML, CSS and JavaScript. No build step, cookies or trackers. Vercel deploys `main` to https://www.yinbaicheng.com.
 
 | Page | Files |
 |---|---|
 | `/` | `index.html`, `css/home.css`, `js/home.js` |
 | `/linux` | `linux.html`, `css/program.css`, `js/linux.js`, `js/seatback.mjs` |
 | `/macos` | `macos.html`, `css/program.css`, `js/macos.js` |
-| all | `css/desktop.css` (windows, taskbar), `js/desktop.js` (Start menu, clock, dragging) |
+| all | `css/desktop.css` (windows, taskbar), `js/desktop.js` (Start menu, cabin signs, dragging), `js/chime.js` |
 
 ## Assets
 
 - `assets/scene/`: renders from `tools/scene/scene.py` (Blender's `bpy`), day and night, wide and tall. If the camera or monitor moves, copy the printed `RECT` into `RENDER` in `js/home.js`.
+- `assets/press/`: screenshots of the BBC News and UCL pages, taken 26 December 2026. The pages, photos and logos belong to the BBC and UCL.
 - `assets/safety-video.mp4`: the safety video, made with AI, with captions.
 - `mac/*.dsk`: the disk mounted on the Mac, from `tools/mac-disk/build_disk.py`. It is cached forever, so a new version needs a new file name.
 - `vm/`: third-party runtime for `/linux`.

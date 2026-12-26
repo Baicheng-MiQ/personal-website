@@ -1,4 +1,4 @@
-/* Baicheng 98: window chrome shared by every page.
+/* Baicheng Air 98: window chrome shared by every page.
    Everything is drawn on a coarse grid; --u is one 1998 pixel. */
 @font-face{font-family:MS;src:url(/assets/fonts/ms.woff2) format("woff2");font-weight:400;font-display:block}
 @font-face{font-family:MS;src:url(/assets/fonts/msb.woff2) format("woff2");font-weight:700;font-display:block}
@@ -19,7 +19,9 @@ button:active,.btn:active,.dn{box-shadow:var(--in)}
 .tb span{flex:1;overflow:hidden}
 .tb button{width:calc(var(--u)*16);height:calc(var(--u)*14);padding:0;flex:none;position:relative}
 .tb button::after{content:"";position:absolute;inset:calc(var(--u)*3) calc(var(--u)*4) calc(var(--u)*4);background:conic-gradient(#000 0 0) 0 100%/75% calc(var(--u)*2) no-repeat}
-.tb button.max::after{background:none;box-shadow:inset 0 0 0 var(--u) #000,inset 0 calc(var(--u)*2) #000}
+.back>.tb{background:linear-gradient(90deg,#808080,#b5b5b5);color:#dfdfdf}
+.btn.main,button.main{box-shadow:0 0 0 var(--u) #000,var(--btn);font-weight:700}
+.tip{background:#ffffe1;box-shadow:inset 0 0 0 var(--u) #000;padding:calc(var(--u)*5) calc(var(--u)*8)}
 .menu{display:flex;gap:calc(var(--u)*10);padding:calc(var(--u)*4) calc(var(--u)*6)}
 .menu u{text-underline-offset:var(--u);text-decoration-thickness:var(--u)}
 .well{background:#fff;box-shadow:var(--well);padding:calc(var(--u)*10)}
@@ -32,7 +34,13 @@ button:active,.btn:active,.dn{box-shadow:var(--in)}
 .tasks{flex:1 1 0!important;min-width:0;display:flex;gap:calc(var(--u)*3)}
 .tasks .btn{text-align:left;flex:0 1 calc(var(--u)*110);overflow:hidden;padding:0 calc(var(--u)*7);line-height:calc(var(--u)*22);height:100%}
 .tasks .btn.dn{font-weight:700;background:repeating-conic-gradient(#fff 0 25%,#c0c0c0 0 50%) 0 0/calc(var(--u)*2) calc(var(--u)*2)}
-#clock{padding:0 calc(var(--u)*8);line-height:calc(var(--u)*22);box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) #fff,inset var(--u) var(--u) #808080}
+#tray{display:flex;align-items:center;gap:calc(var(--u)*2);padding:0 calc(var(--u)*7) 0 calc(var(--u)*4);line-height:calc(var(--u)*22);box-shadow:inset calc(var(--u)*-1) calc(var(--u)*-1) #fff,inset var(--u) var(--u) #808080}
+#tray button{padding:calc(var(--u)*1);background:none;box-shadow:none;height:calc(var(--u)*18)}
+#tray svg{display:block;width:calc(var(--u)*16);height:calc(var(--u)*16);fill:#404040;shape-rendering:crispEdges}
+#tray .lit{background:#ffb000}#tray .lit svg{fill:#000}
+#clock{margin-left:calc(var(--u)*3)}
+#balloon{position:fixed;z-index:32;right:calc(var(--u)*6);bottom:calc(var(--bar) + var(--u)*4 + env(safe-area-inset-bottom));max-width:min(calc(var(--u)*190),calc(100vw - 24px));padding:calc(var(--u)*5) calc(var(--u)*7);background:#ffffe1;box-shadow:inset 0 0 0 var(--u) #000}
+#balloon[hidden]{display:none}
 #menu{position:fixed;z-index:31;left:calc(var(--u)*2);bottom:calc(var(--bar) - var(--u)*1 + env(safe-area-inset-bottom));display:flex;padding:calc(var(--u)*3);max-height:calc(100svh - var(--bar))}
 #menu[hidden]{display:none}
 #menu .side{width:calc(var(--u)*21);background:linear-gradient(#1084d0,#000080);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);font-weight:700;font-size:calc(var(--u)*11);padding:calc(var(--u)*7) calc(var(--u)*3)}
@@ -48,7 +56,7 @@ dl .hd{padding:calc(var(--u)*3) calc(var(--u)*8);background:var(--g);box-shadow:
 dd:not(.hd)+dt,dd:not(.hd)+dt+dd{border-top:var(--u) solid #dfdfdf}
 dd span{display:block;color:#555}
 video::cue{font-family:MS,Arial,sans-serif;background:#000}
-@media (max-width:1100px){:root{--u:1.5px}}
+@media (max-width:1100px),(max-height:700px){:root{--u:1.5px}}
 @media (min-width:2200px) and (min-height:1000px){:root{--u:3px}}
 @media (max-aspect-ratio:1/1){.tasks .btn.opt{display:none}}
-@media (max-width:560px){dl{grid-template-columns:calc(var(--u)*82) 1fr}.tasks .btn{padding:0 calc(var(--u)*5);flex:0 1 auto}}
+@media (max-width:560px){dl{grid-template-columns:calc(var(--u)*82) 1fr}.tasks .btn{padding:0 calc(var(--u)*5);flex:0 1 auto}#belt{display:none}#tray{padding-right:calc(var(--u)*5)}}

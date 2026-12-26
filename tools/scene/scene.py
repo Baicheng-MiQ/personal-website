@@ -1,6 +1,6 @@
 # Renders the homepage scene with Blender as a module (pip install bpy):
 #   python scene.py t=day|night p=0|1 tv=0|1 pct=80 spp=28 ev=.55 out=/abs/day.png
-# p=1 is the tall version for phones, tv=0 leaves out the computer. Prints RECT, the glass position.
+# p=1 is the tall version for phones, tv=0 leaves out the computer and seats. Prints RECT, the glass position.
 import bpy,os,sys,math,time
 from mathutils import Vector
 a=dict(x.split('=') for x in sys.argv[1:])
@@ -136,6 +136,37 @@ if tv:
     bpy.ops.mesh.primitive_uv_sphere_add(radius=1,location=(cx+(9 if port else .98),ky-.02,.02),segments=48,ring_count=24); ms=bpy.context.object; ms.scale=(.098,.17,.085); ms.data.materials.append(beige)
     for q in ms.data.polygons:q.use_smooth=True
     box('mb',(cx+.98,ky-.115,.086),(.004,.10,.05),dk,0)
+    if not port:
+        from mathutils import Matrix
+        def fabric(c1,c2):
+            def f(t,o):
+                p=N(t,'ShaderNodeTexCoord').outputs['Object']; n=N(t,'ShaderNodeTexNoise',{'Scale':160,'Detail':2,'Vector':p}).outputs[0]
+                c=N(t,'ShaderNodeMix',{0:n,6:(*c1,1),7:(*c2,1)},data_type='RGBA').outputs[2]
+                b=N(t,'ShaderNodeBsdfPrincipled',{'Base Color':c,'Roughness':.85,'Sheen Weight':.35}); bp=N(t,'ShaderNodeBump',{'Strength':.25,'Distance':.004,'Height':n}); t.links.new(bp.outputs[0],b.inputs['Normal']); t.links.new(b.outputs[0],o.inputs[0])
+            return mat('fab',f)
+        navy=fabric((.012,.035,.13),(.03,.075,.22)); linen=fabric((.80,.80,.78),(.92,.92,.90)); shell=plastic((.55,.57,.60),.4); arm=plastic((.10,.11,.13),.45); belt=plastic((.16,.17,.19),.6)
+        metal=mat('m',lambda t,o:t.links.new(N(t,'ShaderNodeBsdfPrincipled',{'Base Color':(.62,.62,.62,1),'Metallic':1,'Roughness':.28}).outputs[0],o.inputs[0]))
+        before=set(D.objects)
+        def cushion(c,s,m,r=.05,tilt=0,puff=1.0):
+            o=box('sq',(0,0,0),s,m,r,8); o.rotation_euler=(tilt,0,0); o.location=c; return o
+        for k in(0,1):
+            x=(k-.5)*.56
+            cushion((x,-.02,.40),(.50,.52,.15),navy,.06,math.radians(4))
+            cushion((x,.25,.80),(.50,.13,.76),navy,.06,math.radians(-9))
+            for q in(-1,1): cushion((x+q*.205,.195,.76),(.085,.10,.60),navy,.04,math.radians(-9))
+            cushion((x,.265,1.19),(.44,.145,.24),navy,.06,math.radians(-9))
+            cushion((x,.258,1.215),(.36,.160,.20),linen,.045,math.radians(-9))
+            cushion((x,.33,.78),(.50,.05,.84),shell,.03,math.radians(-9))
+            cushion((x-.10,-.03,.487),(.24,.045,.012),belt,.004,math.radians(4)); cushion((x+.12,-.05,.487),(.20,.045,.012),belt,.004,math.radians(4))
+            cushion((x+.015,-.04,.50),(.075,.06,.022),metal,.006,math.radians(4))
+        for x in(-.56,0,.56):
+            cushion((x,-.02,.63),(.055,.44,.05),arm,.02); cushion((x,.14,.50),(.045,.06,.24),arm,.015)
+        for x in(-.36,.36):
+            cushion((x,-.18,.16),(.045,.05,.33),metal,.012); cushion((x,.22,.16),(.045,.05,.33),metal,.012); cushion((x,.02,.02),(.06,.62,.035),metal,.012)
+        cushion((0,-.18,.30),(1.02,.05,.05),metal,.015); cushion((0,.18,.30),(1.02,.05,.05),metal,.015)
+        bpy.context.view_layer.update()
+        T=Matrix.Translation((-1.50,4.55,0))@Matrix.Rotation(math.radians(float(a.get('rot','24'))),4,'Z')@Matrix.Scale(float(a.get('ss','.80')),4)
+        for o in set(D.objects)-before: o.matrix_world=T@o.matrix_world
     def sc(t,o):
         im=N(t,'ShaderNodeTexImage'); im.image=D.images.load(os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../assets/scene/host.jpg')) if not night else None
         col=im.outputs[0] if not night else N(t,'ShaderNodeRGB').outputs[0]
@@ -148,5 +179,5 @@ if tv:
 
 if 'bx' in a:
     S.render.use_border=True; S.render.use_crop_to_border=False; S.render.film_transparent=False
-    S.render.border_min_x=.72; S.render.border_max_x=1; S.render.border_min_y=0; S.render.border_max_y=.16
+    S.render.border_min_x=0; S.render.border_max_x=.49; S.render.border_min_y=0; S.render.border_max_y=.56
 S.render.image_settings.file_format='PNG'; S.render.filepath=out; T0=time.time(); bpy.ops.render.render(write_still=True); print('TIME',round(time.time()-T0,1))
